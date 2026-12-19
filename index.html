@@ -1838,39 +1838,62 @@ W Bandingkan hidupmu sekitar 5 tahun lalu dengan sekarang (kebiasaan, tempat tin
 
 /* ================= Voice engine: natural Gemini TTS first, best browser voice as fallback ================= */
 const VOICEN=["Kore","Puck","Aoede","Charon","Zephyr","Fenrir","Leda","Orus","Callirrhoe","Achird"];
-const vs=()=>Object.assign({eng:"auto",a:"Kore",b:"Puck",bv:"",rate:.95,model:"gemini-2.5-flash-preview-tts"},S.voice||{});
+const TTSM_DEF=["gemini-3.8-flash-tts","gemini-3.8-flash-lite-tts","gemini-3.1-flash-tts-preview","gemini-2.5-flash-tts"];
+const vs=()=>Object.assign({eng:"auto",scope:"all",a:"Kore",b:"Puck",bv:"",rate:.95,models:TTSM_DEF.slice(),rpd:10},S.voice||{});
+const ptDay=()=>new Date().toLocaleDateString("en-CA",{timeZone:"America/Los_Angeles"});   /* Google resets daily quotas at midnight Pacific */
+const vUsed=m=>{const u=(S.voice&&S.voice.used)||{};return u.day===ptDay()?(u.n&&u.n[m])||0:0};
+function vBump(m){S.voice=S.voice||{};const u=S.voice.used=(S.voice.used&&S.voice.used.day===ptDay())?S.voice.used:{day:ptDay(),n:{}};u.n[m]=(u.n[m]||0)+1;save()}
+const vExh=m=>{const e=(S.voice&&S.voice.ex)||{};return e[m]===ptDay()||vUsed(m)>=vs().rpd};
+const TCOOL={},TBAD={};
+const vAvail=()=>vs().models.filter(m=>!vExh(m)&&!TBAD[m]&&!(TCOOL[m]>Date.now()));
 let TTS_COOL=0,VCTX=null,VSRC=[],VTOKEN=0,VWARN=0;
 const TTSC=new Map();
-const aiVoiceOn=()=>!!S.key&&vs().eng!=="browser"&&Date.now()>TTS_COOL;
+const aiVoiceOn=()=>!!S.key&&vs().eng!=="browser"&&vAvail().length>0;
 const vctx=()=>VCTX||(VCTX=new (window.AudioContext||window.webkitAudioContext)());
 function vToast(msg,ms){let t=document.getElementById("vtoast");if(!msg){if(t)t.remove();return}
   if(!t){t=document.createElement("div");t.id="vtoast";t.style.cssText="position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--g1);color:#f6ecda;padding:8px 14px;border-radius:999px;font-size:.82rem;font-weight:700;z-index:99;box-shadow:0 4px 18px rgba(0,0,0,.25);max-width:90vw;text-align:center"}
   if(!t.parentNode)document.body.appendChild(t);t.textContent=msg;if(ms)setTimeout(()=>{if(t.textContent===msg)vToast("")},ms)}
 function stopVoice(){VTOKEN++;VSRC.forEach(s=>{try{s.stop()}catch(e){}});VSRC=[];vToast("");window.speechSynthesis&&speechSynthesis.cancel()}
-function pcmBuf(b64,mime){const rate=+((/rate=(\d+)/.exec(mime||"")||[])[1]||24000),bin=atob(b64),n=bin.length>>1,buf=vctx().createBuffer(1,n,rate),ch=buf.getChannelData(0);
-  for(let i=0;i<n;i++){let v=bin.charCodeAt(2*i)|(bin.charCodeAt(2*i+1)<<8);if(v>=32768)v-=65536;ch[i]=v/32768}return buf}
+function pcmBuf(bytes,rate){const n=bytes.length>>1,buf=vctx().createBuffer(1,n,rate),ch=buf.getChannelData(0);
+  for(let i=0;i<n;i++){let v=bytes[2*i]|(bytes[2*i+1]<<8);if(v>=32768)v-=65536;ch[i]=v/32768}return buf}
+const b64bytes=b=>{const bin=atob(b),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u};
+/* permanent audio cache in IndexedDB so a sentence you have heard never costs quota again */
+const AC={p:null,open(){return this.p||(this.p=new Promise(res=>{try{const r=indexedDB.open("es_tts",1);r.onupgradeneeded=()=>{const st=r.result.createObjectStore("a");st.createIndex("t","t")};r.onsuccess=()=>res(r.result);r.onerror=()=>res(null)}catch(e){res(null)}}))},
+  async get(k){const d=await this.open();if(!d)return null;return new Promise(res=>{try{const q=d.transaction("a").objectStore("a").get(k);q.onsuccess=()=>res(q.result||null);q.onerror=()=>res(null)}catch(e){res(null)}})},
+  async set(k,v){const d=await this.open();if(!d)return;try{const tx=d.transaction("a","readwrite"),st=tx.objectStore("a");st.put(Object.assign({t:Date.now()},v),k);
+    const c=st.count();c.onsuccess=()=>{let over=c.result-250;if(over>0){const cur=st.index("t").openCursor();cur.onsuccess=()=>{const x=cur.result;if(x&&over-->0){x.delete();x.continue()}}}}}catch(e){}}};
 async function ttsReq(text,cfg,key){
   if(TTSC.has(key))return TTSC.get(key);
-  const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(vs().model)}:generateContent`,{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":S.key},body:JSON.stringify({contents:[{parts:[{text}]}],generationConfig:{responseModalities:["AUDIO"],speechConfig:cfg}})});
-  const d=await r.json().catch(()=>({}));
-  if(!r.ok){const e=new Error((d.error&&d.error.message)||("HTTP "+r.status));e.status=r.status;throw e}
-  const p=((d.candidates&&d.candidates[0]&&d.candidates[0].content&&d.candidates[0].content.parts)||[]).find(x=>x.inlineData);
-  if(!p)throw new Error("no audio came back");
-  const b=pcmBuf(p.inlineData.data,p.inlineData.mimeType);TTSC.set(key,b);if(TTSC.size>60)TTSC.delete(TTSC.keys().next().value);return b}
+  const hit=await AC.get(key);if(hit){const b=pcmBuf(new Uint8Array(hit.pcm),hit.rate);TTSC.set(key,b);return b}
+  let last=null;
+  for(const m of vAvail()){
+    let r,d;
+    try{r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent`,{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":S.key},body:JSON.stringify({contents:[{parts:[{text}]}],generationConfig:{responseModalities:["AUDIO"],speechConfig:cfg}})});d=await r.json().catch(()=>({}))}
+    catch(e){last=e;throw e}
+    if(!r.ok){const msg=(d.error&&d.error.message)||("HTTP "+r.status),e=new Error(msg);e.status=r.status;last=e;
+      if(r.status===429){if(/per day|daily|PerDay/i.test(msg)||/PerDay/i.test(JSON.stringify(d.error||{}))){S.voice=S.voice||{};(S.voice.ex=S.voice.ex||{})[m]=ptDay();save()}else TCOOL[m]=Date.now()+60000;continue}
+      if(r.status===404||r.status===400&&/not found|not supported|invalid model/i.test(msg)){TBAD[m]=1;continue}
+      throw e}
+    const p=((d.candidates&&d.candidates[0]&&d.candidates[0].content&&d.candidates[0].content.parts)||[]).find(x=>x.inlineData);
+    if(!p){last=new Error("no audio came back");continue}
+    const rate=+((/rate=(\d+)/.exec(p.inlineData.mimeType||"")||[])[1]||24000),bytes=b64bytes(p.inlineData.data),b=pcmBuf(bytes,rate);
+    vBump(m);AC.set(key,{pcm:bytes.buffer,rate});TTSC.set(key,b);if(TTSC.size>40)TTSC.delete(TTSC.keys().next().value);return b}
+  const e=new Error(vAvail().length||!last?"no TTS model is available":"all TTS models are out of quota right now");e.status=429;e.all=true;throw e}
 function playBuf(b,tok){if(tok!==VTOKEN)return;const c=vctx();if(c.state==="suspended")c.resume();const s=c.createBufferSource();s.buffer=b;s.connect(c.destination);VSRC.push(s);s.start()}
-function ttsWarn(e){vToast("");if(e.status===429)TTS_COOL=Date.now()+60000;
-  if(!VWARN||e.status===429){VWARN=1;vToast("Natural voice unavailable ("+String(e.message).slice(0,70)+"). Using the browser voice.",5000)}}
+function ttsWarn(e){vToast("");if(!VWARN||!e.all){VWARN=1;vToast(e.all?"Natural voice quota used up on all models. Using the browser voice until it resets.":"Natural voice unavailable ("+String(e.message).slice(0,70)+"). Using the browser voice.",5000)}}
 /* browser fallback: pick the best English voices, one per speaker */
 const enVoices=()=>(window.speechSynthesis?speechSynthesis.getVoices():[]).filter(v=>/^en/i.test(v.lang));
 const vScore=v=>(/natural|neural/i.test(v.name)?60:0)+(/online/i.test(v.name)?30:0)+(/google/i.test(v.name)?20:0)+(/samantha|ava|allison|aria|jenny|guy|zira|serena|daniel|karen|siri|enhanced|premium/i.test(v.name)?15:0)+(/en[-_]US/i.test(v.lang)?5:0);
 function pickVoices(){const L=enVoices().sort((a,b)=>vScore(b)-vScore(a)),A=L.find(v=>v.name===vs().bv)||L[0]||null,B=L.find(v=>v!==A&&A&&v.lang===A.lang&&vScore(v)>=10)||L.find(v=>v!==A)||null;return[A,B]}
-function browserSay(lines,rate){if(!window.speechSynthesis)return alert("This browser does not support speech.");
+let VQN=0;
+function quotaNote(){if(S.key&&vs().eng!=="browser"&&!vAvail().length&&!VQN){VQN=1;vToast("Natural voice quota is used up on all models today. Using the browser voice.",5000)}}
+function browserSay(lines,rate){quotaNote();if(!window.speechSynthesis)return alert("This browser does not support speech.");
   const[A,B]=pickVoices(),sp=rate||vs().rate;
   lines.forEach(l=>{const u=new SpeechSynthesisUtterance(l[1]),two=l[0]==="B",vo=two&&B?B:A;if(vo){u.voice=vo;u.lang=vo.lang}else u.lang="en-US";u.rate=sp;u.pitch=two&&!B?1.2:1;speechSynthesis.speak(u)})}
 const vcfg=n=>({voiceConfig:{prebuiltVoiceConfig:{voiceName:n}}});
 async function say(t,rate){
   stopVoice();const tok=VTOKEN,slow=!!rate&&rate<.8;
-  if(aiVoiceOn()){const v=vs();
+  if(aiVoiceOn()&&vs().scope!=="long"){const v=vs();
     try{vToast("Loading voice…");
       const b=await ttsReq((slow?"Say slowly and clearly, with natural intonation: ":"Say in a warm, natural, relaxed conversational tone: ")+t,vcfg(v.a),v.a+"|"+(slow?"s":"n")+"|"+t);
       if(tok!==VTOKEN)return;vToast("");playBuf(b,tok);return}
@@ -1887,7 +1910,7 @@ async function playLines(lines,o){
       if(tok!==VTOKEN)return;vToast("");playBuf(b,tok);return}
     catch(e){if(tok!==VTOKEN)return;ttsWarn(e)}}
   browserSay(lines,slow?.7:null)}
-function readVoice(){const g=id=>document.getElementById(id);if(!g("ve"))return;S.voice={eng:g("ve").value,a:g("va").value,b:g("vb").value,bv:g("vbv").value,rate:+g("vr").value,model:(g("vm").value.trim()||"gemini-2.5-flash-preview-tts")}}
+function readVoice(){const g=id=>document.getElementById(id);if(!g("ve"))return;S.voice={eng:g("ve").value,a:g("va").value,b:g("vb").value,bv:g("vbv").value,rate:+g("vr").value,scope:g("vs").value,rpd:Math.max(1,+g("vl").value||10),models:(g("vm").value.split(/[\n,]+/).map(x=>x.trim()).filter(Boolean).length?g("vm").value.split(/[\n,]+/).map(x=>x.trim()).filter(Boolean):TTSM_DEF.slice()),used:(S.voice&&S.voice.used),ex:(S.voice&&S.voice.ex)}}
 function voiceCard(){const v=vs(),sel=(id,arr,cur)=>`<select id="${id}">${arr.map(x=>`<option value="${esc(x[0])}" ${x[0]===cur?"selected":""}>${esc(x[1])}</option>`).join("")}</select>`;
   return card(`<h3>Voice</h3><p class="muted">The natural voice uses your Gemini key (a text-to-speech model). If it is unavailable or over quota, the app falls back to the best voice your browser has.</p>
   <label>Engine</label>${sel("ve",[["auto","Natural AI voice (when a key is set)"],["browser","Browser voice only"]],v.eng)}
@@ -1895,8 +1918,11 @@ function voiceCard(){const v=vs(),sel=(id,arr,cur)=>`<select id="${id}">${arr.ma
   <label class="mt-8" style="display:block">AI voice · speaker B (dialogues)</label>${sel("vb",VOICEN.map(x=>[x,x]),v.b)}
   <label class="mt-8" style="display:block">Browser voice (fallback)</label>${sel("vbv",[["","Auto (best available)"]].concat(enVoices().map(x=>[x.name,x.name+" · "+x.lang])),v.bv)}
   <label class="mt-8" style="display:block">Browser speed: <b id="vrv">${v.rate}</b></label><input type="range" id="vr" min="0.7" max="1.15" step="0.05" value="${v.rate}" oninput="document.getElementById('vrv').textContent=this.value">
-  <label class="mt-8" style="display:block">Text-to-speech model</label><input type="text" id="vm" value="${esc(v.model)}">
-  <div class="btn-row mt-8">${btn("▶ Test voice",()=>{readVoice();save();say("Hey! This is how I sound. Let's practice some English together.")},"btn-sm")}${btn("Test dialogue",()=>{readVoice();save();playLines([["A","Hey, did you see the game last night?"],["B","Yeah! I couldn't believe that last goal."]])},"btn-sm")}</div>`)}
+  <label class="mt-8" style="display:block">Use the natural voice for</label>${sel("vs",[["all","Everything (sentences, dialogues, readings)"],["long","Dialogues and readings only (saves quota)"]],v.scope)}
+  <label class="mt-8" style="display:block">TTS models, in order of priority (one per line). When one runs out of quota the next is used automatically.</label><textarea id="vm" rows="4" style="font-family:monospace;font-size:.85rem">${esc(v.models.join("\n"))}</textarea>
+  <label class="mt-8" style="display:block">Daily requests per model (your quota): </label><input type="number" id="vl" min="1" max="1000" value="${v.rpd}">
+  <div class="sentence-block mt-8"><b>Today's use</b> <span class="muted">(resets at midnight Pacific time, about 16:00 WITA)</span>${v.models.map(m=>`<div>${vExh(m)?"⛔":"✅"} ${esc(m)} · ${vUsed(m)}/${v.rpd}${TBAD[m]?" · not available":""}</div>`).join("")}</div>
+  <div class="btn-row mt-8">${btn("▶ Test voice",()=>{readVoice();save();say("Hey! This is how I sound. Let's practice some English together.")},"btn-sm")}${btn("Reset today's counters",()=>{S.voice=S.voice||{};S.voice.used=null;S.voice.ex={};Object.keys(TCOOL).forEach(k=>delete TCOOL[k]);Object.keys(TBAD).forEach(k=>delete TBAD[k]);save();render()},"btn-sm")}${btn("Test dialogue",()=>{readVoice();save();playLines([["A","Hey, did you see the game last night?"],["B","Yeah! I couldn't believe that last goal."]])},"btn-sm")}</div>`)}
 if(window.speechSynthesis)speechSynthesis.onvoiceschanged=()=>{if(V==="settings")render()};
 
 /* ================= PATHS: Built-in (A2->B1) and AI paths. Small steps, mistake book, time target ================= */
