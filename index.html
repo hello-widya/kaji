@@ -1,42 +1,52 @@
 <!DOCTYPE html>
-<html lang="id" data-theme="light">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>English Studio</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
   <style>
     :root {
-      --bg: #f4f5f9;
-      --surface: #ffffff;
-      --surface-2: #f8f9fc;
-      --text: #181a24;
-      --muted: #646b7e;
-      --border: #e4e7f0;
-      --primary: #db2777;
-      --primary-2: #7c3aed;
-      --primary-soft: #fdf2f8;
-      --success: #16a34a;
-      --success-soft: #dcfce7;
-      --warn: #d97706;
-      --warn-soft: #fef3c7;
-      --danger: #dc2626;
-      --danger-soft: #fee2e2;
+      --bg: #f3eadb;
+      --surface: #fcf7ee;
+      --surface-2: #f6eee0;
+      --text: #2a1c15;
+      --muted: #7b6757;
+      --border: #e4d6c1;
+      --primary: #6b4130;
+      --primary-2: #3f2619;
+      --g1: #3f2619;
+      --g2: #6d4430;
+      --primary-soft: #efe2cf;
+      --success: #4d7c3f;
+      --success-soft: #e3ecd5;
+      --warn: #b86f1e;
+      --warn-soft: #f6e4c3;
+      --danger: #b3402c;
+      --danger-soft: #f4d9d1;
       --radius: 14px;
       --sidebar-w: 256px;
-      --shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
+      --shadow: 0 4px 18px rgba(63, 38, 25, 0.08);
     }
 
     [data-theme="dark"] {
-      --bg: #0f1117;
-      --surface: #181b24;
-      --surface-2: #202432;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --border: #2c3142;
-      --primary-soft: rgba(219, 39, 119, 0.16);
-      --success-soft: rgba(22, 163, 74, 0.18);
-      --warn-soft: rgba(217, 119, 6, 0.18);
-      --danger-soft: rgba(220, 38, 38, 0.18);
+      --bg: #1a120e;
+      --surface: #241a15;
+      --surface-2: #2e211b;
+      --text: #f4e9d8;
+      --muted: #b9a38e;
+      --border: #3d2d24;
+      --primary: #dcb98f;
+      --primary-2: #c79d6f;
+      --g1: #5a3a2b;
+      --g2: #86573c;
+      --primary-soft: rgba(220, 185, 143, 0.14);
+      --success: #9cc486;
+      --success-soft: rgba(156, 196, 134, 0.16);
+      --warn: #e0a95a;
+      --warn-soft: rgba(224, 169, 90, 0.16);
+      --danger: #e08a76;
+      --danger-soft: rgba(224, 138, 118, 0.16);
       --shadow: none;
     }
 
@@ -73,19 +83,14 @@
     .brand-icon {
       width: 34px; height: 34px;
       border-radius: 10px;
-      background: linear-gradient(135deg, var(--primary), var(--primary-2));
-      color: #fff;
-      font-weight: 800;
-      display: grid;
-      place-items: center;
-      font-size: 1rem;
+      background: url(data:image/png;base64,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) center/cover no-repeat;
     }
     .brand-title { font-weight: 800; font-size: 1.05rem; letter-spacing: -0.02em; }
     .brand-sub { font-size: 0.72rem; color: var(--muted); font-weight: 600; }
 
     .timer-widget {
-      background: linear-gradient(135deg, var(--primary-2), var(--primary));
-      color: #fff;
+      background: linear-gradient(135deg, var(--g1), var(--g2));
+      color: #f6ecda;
       border-radius: 12px;
       padding: 12px;
       margin-bottom: 14px;
@@ -143,7 +148,7 @@
       border-radius: 999px;
       font-weight: 700;
     }
-    .nav-item.active .nav-badge { background: rgba(219,39,119,0.14); color: var(--primary); }
+    .nav-item.active .nav-badge { background: var(--primary-soft); color: var(--primary); }
 
     .sidebar-footer {
       margin-top: auto;
@@ -193,8 +198,8 @@
     }
 
     .hero {
-      background: linear-gradient(125deg, var(--primary), var(--primary-2));
-      color: #fff;
+      background: linear-gradient(125deg, var(--g1), var(--g2));
+      color: #f6ecda;
       border-radius: 18px;
       padding: 24px 26px;
       margin-bottom: 20px;
@@ -269,7 +274,7 @@
     }
     .progress-fill {
       height: 100%;
-      background: linear-gradient(90deg, var(--primary), var(--primary-2));
+      background: linear-gradient(90deg, var(--g1), var(--g2));
       transition: width 0.3s ease;
     }
 
@@ -287,8 +292,8 @@
     }
     .btn:hover { background: var(--surface-2); }
     .btn-primary {
-      background: linear-gradient(135deg, var(--primary), var(--primary-2));
-      color: #fff;
+      background: linear-gradient(135deg, var(--g1), var(--g2));
+      color: #f6ecda;
       border: none;
     }
     .btn-primary:hover { opacity: 0.92; }
@@ -337,7 +342,7 @@
       font-size: 0.9rem;
     }
     .msg-ai { background: var(--surface); border: 1px solid var(--border); align-self: flex-start; border-bottom-left-radius: 4px; }
-    .msg-user { background: var(--primary); color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; }
+    .msg-user { background: var(--g1); color: #f6ecda; align-self: flex-end; border-bottom-right-radius: 4px; }
     .msg-feedback {
       margin-top: 6px;
       padding-top: 6px;
@@ -400,14 +405,14 @@
     /* jalur harian */
     .chips { display: flex; flex-wrap: wrap; gap: 8px; }
     .chip { padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font: inherit; font-weight: 700; font-size: 0.85rem; cursor: pointer; }
-    .chip.on { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .chip.on { background: var(--g1); color: #f6ecda; border-color: var(--g1); }
     .dots { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
     .dot { width: 28px; height: 28px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 800; border: 1px solid var(--border); background: var(--surface-2); color: var(--muted); cursor: pointer; }
     .dot.done { background: var(--success-soft); color: var(--success); border-color: var(--success); }
     .dot.now { background: var(--primary-soft); color: var(--primary); border-color: var(--primary); }
     .bar2 { height: 9px; border-radius: 99px; background: var(--surface-2); border: 1px solid var(--border); position: relative; overflow: hidden; }
     .bar2 i { position: absolute; left: 0; top: 0; bottom: 0; display: block; }
-    .bar2 .b1 { background: rgba(219, 39, 119, 0.3); }
+    .bar2 .b1 { background: var(--primary-soft); border-right: 1px solid var(--primary); }
     .bar2 .b2 { background: var(--primary); }
     .plan-item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; margin-bottom: 8px; background: var(--surface-2); }
     .plan-item b { flex: 1; font-size: 0.9rem; }
@@ -421,33 +426,32 @@
   <!-- SIDEBAR -->
   <aside class="sidebar" id="sidebar">
     <div class="brand">
-      <div class="brand-icon">S</div>
+      <div class="brand-icon" role="img" aria-label="English Studio"></div>
       <div>
         <div class="brand-title" id="brandTitle">English Studio</div>
-        <div class="brand-sub">Belajar Inggris, sedikit demi sedikit</div>
+        <div class="brand-sub">Learn English, a little every day</div>
       </div>
     </div>
 
     <div class="timer-widget">
-      <div class="timer-label">Focus Timer · <input id="mins" type="number" min="1" max="600" onchange="setMins(this.value)" style="width:56px;border:0;border-radius:6px;padding:2px 4px;color:#181a24"> menit</div>
+      <div class="timer-label">Focus Timer · <input id="mins" type="number" min="1" max="600" onchange="setMins(this.value)" style="width:56px;border:0;border-radius:6px;padding:2px 4px;color:#181a24"> min</div>
       <div class="timer-row">
         <span class="timer-val" id="timerDisplay">15:00</span>
         <div class="timer-btns">
-          <button id="timerToggle" onclick="toggleTimer()">Mulai</button>
+          <button id="timerToggle" onclick="toggleTimer()">Start</button>
           <button onclick="resetTimer()">↻</button>
         </div>
       </div>
       <div class="timer-btns" style="margin-top:6px"><button onclick="setMins(5)">5</button> <button onclick="setMins(10)">10</button> <button onclick="setMins(15)">15</button> <button onclick="setMins(30)">30</button> <button onclick="setMins(60)">60</button></div>
     </div>
 
-    <div class="nav-section">Belajar</div>
-    <button class="nav-item active" data-view="home" onclick="go('home')">🏠 Hari ini</button>
-    <button class="nav-item" data-view="jalur" onclick="go('jalur')">🧭 Jalur A2 → B1 <span class="nav-badge" id="navPathPct">0%</span></button>
-    <button class="nav-item" data-view="errbook" onclick="go('errbook')">📕 Buku Kesalahan <span class="nav-badge" id="navErrCount">0</span></button>
-    <button class="nav-item" data-view="target" onclick="go('target')">🎯 Target waktu</button>
-    <button class="nav-item" data-view="kursus" onclick="go('kursus')">🤖 Kursus AI</button>
+    <div class="nav-section">Learn</div>
+    <button class="nav-item active" data-view="home" onclick="go('home')">🏠 Today</button>
+    <button class="nav-item" data-view="jalur" onclick="go('jalur')">🧭 <span id="navPathLbl">Built-in Path</span> <span class="nav-badge" id="navPathPct">0%</span></button>
+    <button class="nav-item" data-view="errbook" onclick="go('errbook')">📕 Mistake Book <span class="nav-badge" id="navErrCount">0</span></button>
+    <button class="nav-item" data-view="target" onclick="go('target')">🎯 Time Target</button>
 
-    <div class="nav-section">Latihan bebas</div>
+    <div class="nav-section">Free Practice</div>
     <button class="nav-item" data-view="reading" onclick="go('reading', this)">📖 Reading</button>
     <button class="nav-item" data-view="listening" onclick="go('listening', this)">🎧 Listening</button>
     <button class="nav-item" data-view="shadowing" onclick="go('shadowing', this)">🎙️ Shadowing Lab</button>
@@ -455,15 +459,16 @@
     <button class="nav-item" data-view="vocab" onclick="go('vocab', this)">🃏 Vocab & SRS <span class="nav-badge" id="navDueCount">0</span></button>
     <button class="nav-item" data-view="speaking" onclick="go('speaking', this)">💬 Live Speaking</button>
     <button class="nav-item" data-view="writing" onclick="go('writing', this)">✍️ Writing & Diary</button>
-    <button class="nav-item" data-view="exam" onclick="go('exam', this)">📝 Quiz & Simulasi</button>
+    <button class="nav-item" data-view="exam" onclick="go('exam', this)">📝 Quiz & Simulation</button>
 
-    <div class="nav-section">Kurikulum lama</div>
+    <div class="nav-section">Legacy</div>
     <button class="nav-item" data-view="roadmap" onclick="go('roadmap', this)">🗺️ Roadmap A0–C2 <span class="nav-badge" id="navRoadmapPct">0%</span></button>
 
     <div class="sidebar-footer">
+      <div class="mode-switch" title="Switch between the built-in path and AI-generated paths"><button id="mdB" onclick="setMode('builtin')">📚 Built-in</button><button id="mdA" onclick="setMode('ai')">✨ With AI</button></div>
       <div class="btn-row" style="margin-top:6px;">
-        <button class="btn btn-sm" style="flex:1;" onclick="toggleTheme()">🌓 Tema</button>
-        <button class="btn btn-sm" style="flex:1;" onclick="go('settings', null)">⚙️ Atur</button>
+        <button class="btn btn-sm" style="flex:1;" onclick="toggleTheme()">🌓 Theme</button>
+        <button class="btn btn-sm" style="flex:1;" onclick="go('settings', null)">⚙️ Settings</button>
       </div>
     </div>
   </aside>
@@ -1376,7 +1381,7 @@ const PT=[["A1", "She ___ a teacher.", "is", "am", "are"], ["A1", "I ___ coffee 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const KEY="speaklab_v2";
-let S={level:"A1",topic:"all",theme:"light",done:{},steps:{},cards:{},key:"",model:"gemini-3.5-flash-lite",diary:[],scores:{},ps:{},mem:{},log:{},wlog:{},goal:{},fm:0,uname:"",courses:[],path:"b",gmodel:""};
+let S={level:"A1",topic:"all",theme:"light",done:{},steps:{},cards:{},key:"",model:"gemini-3.5-flash-lite",diary:[],scores:{},ps:{},mem:{},log:{},wlog:{},goal:{},fm:0,uname:"",courses:[],path:"b",gmodel:"",mode:"builtin",lastAI:"",gen:{},voice:{},plv:""};
 try{const v2=localStorage.getItem(KEY);if(v2)Object.assign(S,JSON.parse(v2));else{const o=JSON.parse(localStorage.getItem("speaklab_v1")||"{}");["cards","diary","key","model","theme"].forEach(k=>{if(o[k])S[k]=o[k]})}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
@@ -1384,21 +1389,20 @@ let V="home",U={},ACT=[];
 const act=fn=>"onclick=\"ACT["+(ACT.push(fn)-1)+"]()\"";
 const btn=(label,fn,cls="")=>`<button class="btn ${cls}" ${act(fn)}>${label}</button>`;
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-function say(t,rate=.95){if(!window.speechSynthesis)return alert("Browser ini tidak mendukung suara.");speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);const v=speechSynthesis.getVoices().filter(v=>v.lang.startsWith("en"));u.voice=v.find(x=>/natural|neural|online|premium|enhanced/i.test(x.name))||v.find(x=>/google/i.test(x.name))||v[0]||null;u.lang="en-US";u.rate=rate;speechSynthesis.speak(u)}
 const spk=t=>btn("🔊",()=>say(t),"btn-sm")+btn("🐢",()=>say(t,.65),"btn-sm");
 const hero=(tag,title,p,extra="")=>`<div class="hero"><div class="hero-tag">${tag}</div><h1>${title}</h1><p>${p}</p>${extra}</div>`;
 const card=h=>`<div class="card">${h}</div>`;
 const norm=s=>String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[’‘]/g,"'").replace(/won't/g,"will not").replace(/can't/g,"cannot").replace(/n't/g," not").replace(/'m/g," am").replace(/'re/g," are").replace(/'ll/g," will").replace(/'ve/g," have").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
 
 /* ---- navigasi, timer, tema ---- */
-function go(v){V=v;U={};window.speechSynthesis&&speechSynthesis.cancel();$("#sidebar").classList.remove("open");render();scrollTo(0,0)}
+function go(v){V=v;U={};stopVoice();$("#sidebar").classList.remove("open");render();scrollTo(0,0)}
 const brandName=()=>S.uname?S.uname+"'s Lab":"English Studio";
 function paintBrand(){const n=brandName();$("#brandTitle").textContent=n;$("#brandTitle2").textContent=n;document.title=n}
 function saveName(v){S.uname=String(v||"").trim().slice(0,24);S.nameSkip=1;save();paintBrand();render()}
 function render(){ACT=[];paintBrand();$("#viewContainer").innerHTML=VIEWS[V]();
   document.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.view===(NAVV[V]||V)));
   $("#navRoadmapPct").textContent=Math.round(Object.keys(S.done).length/CUR.length*100)+"%";$("#navDueCount").textContent=due().length;
-  $("#navPathPct").textContent=pathPct()+"%";$("#navErrCount").textContent=dueKeys().length;
+  $("#navPathPct").textContent=pathPct()+"%";$("#navPathLbl").textContent=S.mode==="ai"?"AI Path":"Built-in Path";$("#mdB").classList.toggle("active",S.mode!=="ai");$("#mdA").classList.toggle("active",S.mode==="ai");$("#navErrCount").textContent=dueKeys().length;
   if(V==="target")tgUpd();
   const c=$("#chat");if(c)c.scrollTop=c.scrollHeight;
   if((V==="step"||V==="review")&&U.a&&Object.keys(U.a).length){const f=document.querySelector("#viewContainer input[type=text]:not([disabled])");if(f){f.scrollIntoView({block:"center"});f.focus({preventScroll:true})}}}
@@ -1408,40 +1412,40 @@ const dialog=(d,showId)=>d[3].map(l=>`<div class="sentence-block"><b>${l[0]}:</b
 /* ---- soal ---- */
 function question(q,id,onAns,opt){
   U.a=U.a||{};opt=opt||(q._k?{k:q._k,src:q._s}:null);const r=U.a[id];
-  const text=q.t==="x"?"Perbaiki kalimat ini: "+q.s:q.t==="o"?"Susun jadi kalimat":q.t==="d"?"Dengarkan, lalu ketik kalimatnya":q.t==="t"?"Terjemahkan ke bahasa Inggris: "+q.q:q.q;
+  const text=q.t==="x"?"Fix this sentence: "+q.s:q.t==="o"?"Put the words in order":q.t==="d"?"Listen, then type the sentence":q.t==="t"?"Translate into English: "+q.q:q.q;
   const key=q.t==="m"?q.o[q.a]:String(q.a).split("|")[0];
   const done=(ok,val)=>{U.a[id]={ok,val};track(q,ok,opt);onAns&&onAns(ok);render()};
   let body;
   if(q.t==="m"){const ord=(U.ord=U.ord||{})[id]||(U.ord[id]=shuffle(q.o.map((o,i)=>i)));body=ord.map(j=>`<button class="quiz-opt ${r?(j===q.a?"correct":j===r.val?"wrong":""):""}" ${r?"":act(()=>done(j===q.a,j))}>${esc(q.o[j])}</button>`).join("")}
   else{const words=q.t==="o"?((U.ord=U.ord||{})[id]||(U.ord[id]=shuffle(key.split(" ")))):null;
     const check=()=>{const v=$("#in_"+id).value.trim();if(!v)return;const keys=String(q.a).split("|");const full=q.t==="f"?keys.map(k=>q.q.replace(/\s*\([^)]*\)\s*$/,"").replace(/_{3,}/,k)):[];done(keys.concat(full).some(k=>norm(k)===norm(v)),v)};
-    body=(q.t==="d"?`<div class="btn-row mb-12">${window.speechSynthesis?spk(q.a):`<span class="muted">Suara tidak tersedia. Salin kalimatnya: ${esc(q.a)}</span>`}</div>`:"")+(words?`<p class="muted">${words.map(esc).join(" / ")}</p>`:"")+`<input type="text" id="in_${id}" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(r?r.val:"")}" ${r?"disabled":`onkeydown="if(event.key==='Enter')ACT[${ACT.push(check)-1}]()"`} placeholder="Jawabanmu">`+(r?"":`<div class="mt-8">${btn("Cek",check,"btn-sm")}</div>`)}
-  return `<div class="sentence-block"><h3>${esc(text)}</h3>${body}${r?`<div class="mt-8"><span class="badge ${r.ok?"badge-success":"badge-warn"}">${r.ok?"Benar":"Jawaban: "+esc(key)}</span> <span class="muted">${esc(q.w||"")}</span>${!r.ok&&(q.t==="t"||q.t==="x")?" "+btn("Maksudku sama, hitung benar",()=>{r.ok=true;redeem(q,opt);render()},"btn-sm"):""}</div>`:""}</div>`}
+    body=(q.t==="d"?`<div class="btn-row mb-12">${window.speechSynthesis?spk(q.a):`<span class="muted">Speech is unavailable. Copy the sentence: ${esc(q.a)}</span>`}</div>`:"")+(words?`<p class="muted">${words.map(esc).join(" / ")}</p>`:"")+`<input type="text" id="in_${id}" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(r?r.val:"")}" ${r?"disabled":`onkeydown="if(event.key==='Enter')ACT[${ACT.push(check)-1}]()"`} placeholder="Your answer">`+(r?"":`<div class="mt-8">${btn("Check",check,"btn-sm")}</div>`)}
+  return `<div class="sentence-block"><h3>${esc(text)}</h3>${body}${r?`<div class="mt-8"><span class="badge ${r.ok?"badge-success":"badge-warn"}">${r.ok?"Correct":"Answer: "+esc(key)}</span> <span class="muted">${esc(q.w||"")}</span>${!r.ok&&(q.t==="t"||q.t==="x")?" "+btn("I meant the same, count it correct",()=>{r.ok=true;redeem(q,opt);render()},"btn-sm"):""}</div>`:""}</div>`}
 
 /* ---- reading & listening ---- */
 function listening(){
   const i=U.id;
-  if(i==null)return hero("Listening","Dengar dulu, teks belakangan",CUR.length+" percakapan, A0 sampai C2.")+DAYS.map((d,j)=>`<div class="card card-click" ${act(()=>{U={id:j};render()})}><h3>${S.scores["l"+j]?"✅ ":""}${esc(d[0])}</h3><div class="muted">${esc(d[1])}</div></div>`).join("");
+  if(i==null)return hero("Listening","Listen first, read the text later",CUR.length+" conversations, A0 to C2.")+DAYS.map((d,j)=>`<div class="card card-click" ${act(()=>{U={id:j};render()})}><h3>${S.scores["l"+j]?"✅ ":""}${esc(d[0])}</h3><div class="muted">${esc(d[1])}</div></div>`).join("");
   const d=DAYS[i],k=U.k??(U.k=Math.random()*d[3].length|0);
-  const playAll=()=>{speechSynthesis.cancel();d[3].forEach(l=>{const u=new SpeechSynthesisUtterance(l[1]);u.lang="en-US";u.rate=.9;u.pitch=l[0]==="A"?1:1.25;speechSynthesis.speak(u)})};
+  const playAll=()=>playLines(d[3].map(l=>[l[0],l[1]]));
   const opts=U.opts||(U.opts=shuffle(d[3].map((l,j)=>j)).filter(j=>j!==k).slice(0,2).concat(k));U.o2=U.o2||shuffle(opts);
-  return btn("‹ Kembali",()=>{U={};render()},"btn-sm")+card(`<h2 class="mt-8">${esc(d[0])}</h2><p class="muted mb-12">1. Putar tanpa lihat teks. 2. Jawab. 3. Baru buka teks.</p>${btn("▶ Putar percakapan",playAll,"btn-primary")}`)
-  +card(question({t:"m",q:`Apa bahasa Inggrisnya "${d[3][k][2]}" yang kamu dengar?`,o:U.o2.map(j=>d[3][j][1]),a:U.o2.indexOf(k)},"l",ok=>{if(ok){S.scores["l"+i]=1;save()}}))
-  +card(btn(U.tx?"Sembunyikan teks":"Buka teks",()=>{U.tx=!U.tx;render()})+(U.tx?`<div class="mt-8">${dialog(d,true)}</div>`:""))}
+  return btn("‹ Back",()=>{U={};render()},"btn-sm")+card(`<h2 class="mt-8">${esc(d[0])}</h2><p class="muted mb-12">1. Play it without the text. 2. Answer. 3. Only then open the text.</p>${btn("▶ Play conversation",playAll,"btn-primary")}`)
+  +card(question({t:"m",q:`Which sentence means "${d[3][k][2]}"?`,o:U.o2.map(j=>d[3][j][1]),a:U.o2.indexOf(k)},"l",ok=>{if(ok){S.scores["l"+i]=1;save()}}))
+  +card(btn(U.tx?"Hide text":"Show text",()=>{U.tx=!U.tx;render()})+(U.tx?`<div class="mt-8">${dialog(d,true)}</div>`:""))}
 
 /* ---- shadowing ---- */
 function shadowing(){
   const i=U.d??curDay(),j=U.j||0,t=DAYS[i][3][j][1];
-  const rec=()=>{const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R)return alert("Perekam suara butuh Chrome atau Edge.");const r=new R();r.lang="en-US";r.onresult=e=>{const heard=e.results[0][0].transcript,bag=norm(heard).split(" ");U.res={heard,w:t.split(" ").map(w=>[w,norm(w).split(" ").every(p=>bag.includes(p))])};render()};r.onerror=e=>alert("Mikrofon: "+e.error);r.start()};
-  return hero("Shadowing Lab","Tiru irama dan nadanya","Putar, lalu ucapkan persis seperti yang kamu dengar.")+card(`<select id="sd">${DAYS.map((d,n)=>`<option value="${n}" ${n===i?"selected":""}>${CUR[n].lv} · ${esc(d[0])}</option>`).join("")}</select><div class="mt-8">${btn("Ganti",()=>{U={d:+$("#sd").value};render()},"btn-sm")}</div>`)
-  +card(`<div class="flashcard" style="cursor:default"><div class="fc-word">${U.res?U.res.w.map(w=>`<span class="${w[1]?"word-hit":"word-miss"}">${esc(w[0])}</span>`).join(" "):esc(t)}</div><div class="fc-ex">${esc(DAYS[i][3][j][2])}</div></div><div class="btn-row">${spk(t)}${btn("🎙️ Rekam",rec,"btn-primary")}${btn("Berikutnya →",()=>{U={d:i,j:(j+1)%DAYS[i][3].length};render()})}</div>${U.res?`<p class="muted mt-8">Terdengar: ${esc(U.res.heard)}</p>`:""}`)}
+  const rec=()=>{const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R)return alert("Recording needs Chrome or Edge.");const r=new R();r.lang="en-US";r.onresult=e=>{const heard=e.results[0][0].transcript,bag=norm(heard).split(" ");U.res={heard,w:t.split(" ").map(w=>[w,norm(w).split(" ").every(p=>bag.includes(p))])};render()};r.onerror=e=>alert("Microphone: "+e.error);r.start()};
+  return hero("Shadowing Lab","Copy the rhythm and melody","Play it, then say it exactly as you heard it.")+card(`<select id="sd">${DAYS.map((d,n)=>`<option value="${n}" ${n===i?"selected":""}>${CUR[n].lv} · ${esc(d[0])}</option>`).join("")}</select><div class="mt-8">${btn("Change",()=>{U={d:+$("#sd").value};render()},"btn-sm")}</div>`)
+  +card(`<div class="flashcard" style="cursor:default"><div class="fc-word">${U.res?U.res.w.map(w=>`<span class="${w[1]?"word-hit":"word-miss"}">${esc(w[0])}</span>`).join(" "):esc(t)}</div><div class="fc-ex">${esc(DAYS[i][3][j][2])}</div></div><div class="btn-row">${spk(t)}${btn("🎙️ Record",rec,"btn-primary")}${btn("Next →",()=>{U={d:i,j:(j+1)%DAYS[i][3].length};render()})}</div>${U.res?`<p class="muted mt-8">Heard: ${esc(U.res.heard)}</p>`:""}`)}
 
 /* ---- grammar ---- */
 function grammar(){
   const l=LESSONS.find(x=>x.id===U.id);
-  if(l){const qs=l.q.filter(q=>q.t!=="w");return btn("‹ Kembali",()=>{U={q:U.q};render()},"btn-sm")+card(`<span class="badge badge-primary">${l.lv}</span><h2 class="mt-8">${esc(l.t)}</h2><p>${esc(l.ex).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\*(.+?)\*/g,"<i>$1</i>").replace(/\n/g,"<br>")}</p>`)+card("<h2>Contoh</h2>"+l.ph.map(p=>`<div class="sentence-block">${esc(p[0])} ${spk(p[0])}<div class="sentence-id">${esc(p[1])}</div></div>`).join(""))+card("<h2>Latihan</h2>"+qs.map((q,n)=>question(q,"g"+n)).join(""))}
+  if(l){const qs=l.q.filter(q=>q.t!=="w");return btn("‹ Back",()=>{U={q:U.q};render()},"btn-sm")+card(`<span class="badge badge-primary">${l.lv}</span><h2 class="mt-8">${esc(l.t)}</h2><p>${esc(l.ex).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\*(.+?)\*/g,"<i>$1</i>").replace(/\n/g,"<br>")}</p>`)+card("<h2>Examples</h2>"+l.ph.map(p=>`<div class="sentence-block">${esc(p[0])} ${spk(p[0])}<div class="sentence-id">${esc(p[1])}</div></div>`).join(""))+card("<h2>Practice</h2>"+qs.map((q,n)=>question(q,"g"+n)).join(""))}
   const find=(U.q||"").toLowerCase(),list=LESSONS.filter(x=>(x.t+" "+x.g).toLowerCase().includes(find));
-  return hero("Grammar Lookup",LESSONS.length+" materi","Cari topik, baca, lalu latihan.")+card(`<input type="text" id="gq" value="${esc(U.q||"")}" placeholder="Cari: past, article, preposition..." onchange="U.q=this.value;render()">`)+["A1","A2","B1","B2"].map(lv=>{const a=list.filter(x=>x.lv===lv);return a.length?`<h2>${lv}</h2><div class="grid-2">${a.map(x=>`<div class="card card-click" ${act(()=>{U={id:x.id,q:U.q};render()})}><h3>${esc(x.t)}</h3><div class="muted">${esc(x.g)}</div></div>`).join("")}</div>`:""}).join("")}
+  return hero("Grammar Lookup",LESSONS.length+" lessons","Search a topic, read, then practice.")+card(`<input type="text" id="gq" value="${esc(U.q||"")}" placeholder="Search: past, article, preposition..." onchange="U.q=this.value;render()">`)+["A1","A2","B1","B2"].map(lv=>{const a=list.filter(x=>x.lv===lv);return a.length?`<h2>${lv}</h2><div class="grid-2">${a.map(x=>`<div class="card card-click" ${act(()=>{U={id:x.id,q:U.q};render()})}><h3>${esc(x.t)}</h3><div class="muted">${esc(x.g)}</div></div>`).join("")}</div>`:""}).join("")}
 
 /* ---- vocab ---- */
 function addCard(en,id,ex){if(!S.cards[en])S.cards[en]={id,ex:ex||"",box:0,due:today()}}
@@ -1449,9 +1453,9 @@ const due=()=>Object.keys(S.cards).filter(k=>S.cards[k].due<=today());
 function vocab(){
   const q=due(),k=q[0],c=S.cards[k],left=WORDS.filter(w=>!S.cards[w[0]]);
   const rate=ok=>{c.box=ok?Math.min(c.box+1,5):0;const d=new Date();d.setDate(d.getDate()+(ok?[1,1,3,7,14,30][c.box]:1));c.due=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");save();U={};render()};
-  return hero("Vocab & SRS",q.length+" kartu hari ini",Object.keys(S.cards).length+" kartu tersimpan · "+left.length+" kata belum diambil")
-  +(k?card(`<div class="flashcard" ${act(()=>{U.flip=!U.flip;render()})}><div class="fc-word">${U.flip?esc(k):esc(c.id)}</div>${U.flip?`<div class="fc-ex">${esc(c.ex)}</div>`:`<div class="fc-sub">Ucapkan Inggrisnya, lalu ketuk</div>`}</div>${U.flip?`<div class="btn-row">${spk(k)}${btn("Lupa",()=>rate(false),"btn-danger")}${btn("Ingat",()=>rate(true),"btn-success")}</div>`:""}`):card("<b>Tidak ada kartu jatuh tempo.</b>"))
-  +(left.length?card(btn("+ Tambah 10 kata baru",()=>{left.slice(0,10).forEach(w=>addCard(w[0],w[1],w[2]));save();render()},"btn-primary")):"")}
+  return hero("Vocab & SRS",q.length+" cards today",Object.keys(S.cards).length+" cards saved · "+left.length+" words not added yet")
+  +(k?card(`<div class="flashcard" ${act(()=>{U.flip=!U.flip;render()})}><div class="fc-word">${U.flip?esc(k):esc(c.id)}</div>${U.flip?`<div class="fc-ex">${esc(c.ex)}</div>`:`<div class="fc-sub">Say it in English, then tap</div>`}</div>${U.flip?`<div class="btn-row">${spk(k)}${btn("Forgot",()=>rate(false),"btn-danger")}${btn("Got it",()=>rate(true),"btn-success")}</div>`:""}`):card("<b>No cards due.</b>"))
+  +(left.length?card(btn("+ Add 10 new words",()=>{left.slice(0,10).forEach(w=>addCard(w[0],w[1],w[2]));save();render()},"btn-primary")):"")}
 
 /* ---- AI ---- */
 async function ai(system,contents){
@@ -1459,26 +1463,26 @@ async function ai(system,contents){
   const d=await r.json();if(!r.ok)throw new Error(d.error?.message||r.status);
   return d.candidates?.[0]?.content?.parts?.map(p=>p.text).join("")||"(tidak ada jawaban)"}
 const chats={};
-const noKey=()=>card(`<b>AI belum aktif.</b><p class="muted">Isi API key Gemini di Atur.</p>${btn("Buka Atur",()=>go("settings"),"btn-sm")}`);
+const noKey=()=>card(`<b>AI is not active.</b><p class="muted">Add your Gemini API key in Settings.</p>${btn("Open Settings",()=>go("settings"),"btn-sm")}`);
 function speaking(){
   const i=U.sc??curDay(),d=DAYS[i],h=chats[i]=chats[i]||[{role:"model",text:d[3][0][1]}];
   const send=async()=>{const t=$("#ci").value.trim();if(!t||U.busy)return;const sc=i;h.push({role:"user",text:t});U.busy=1;U.sc=sc;render();
     try{const reply=await ai(`You are role-playing with an Indonesian learner practising spoken English. Situation: ${d[1]}. Talk like a real person: contractions, react first, 1-2 short sentences, at most one question, no emojis or lists. Give natural chances to use: ${d[4].map(x=>x[1]).join(" / ")}. If the learner starts with HELP:, answer in casual Indonesian. Only when their last message has a real mistake, add a new line starting with "✏️" followed by ONLY the corrected version of the learner's sentence, then " :: " and a very short reason in casual Indonesian.`,[{role:"user",parts:[{text:"(start)"}]}].concat(h.map(m=>({role:m.role,parts:[{text:m.text}]}))));h.push({role:"model",text:reply});{const fx=reply.split("✏️")[1];if(fx){const p=fx.split("\n")[0].split("::"),c=p[0].trim().replace(/^["“”]+|["“”]+$/g,"");if(c&&c.length<250&&norm(c)!==norm(t))track({t:"x",s:t,a:c,w:(p[1]||"").trim()},false,{k:"s"+hash(norm(t)),src:"Speaking"})}}if(h.filter(m=>m.role==="user").length>=4)mark(sc,"c")}
-    catch(e){h.pop();alert("AI gagal: "+e.message)}U.busy=0;if(V==="speaking")render()};
-  return hero("Live Speaking",esc(d[0]),esc(d[1])+". Balas 4 kali untuk menyelesaikan langkah chat.")+(S.key?"":noKey())
-  +card(`<div class="chat-box" id="chat">${h.map(m=>{const [main,...fb]=m.text.split("✏️");return `<div class="msg ${m.role==="user"?"msg-user":"msg-ai"}">${esc(main)}${fb.length?`<div class="msg-feedback">✏️ ${esc(fb.join("").replace("::","—"))}</div>`:""}${m.role==="model"?" "+btn("🔊",()=>say(main),"btn-sm"):""}</div>`}).join("")}${U.busy?'<div class="msg msg-ai">…</div>':""}</div>${S.key?`<input type="text" id="ci" placeholder="Balas dalam bahasa Inggris (HELP: kalau macet)" onkeydown="if(event.key==='Enter')ACT[${ACT.push(send)-1}]()"><div class="btn-row mt-8">${btn("Kirim",send,"btn-primary")}${btn("Ulang chat",()=>{delete chats[i];render()})}</div>`:""}`)
-  +card("<h3>Contekan</h3>"+d[4].map(x=>`<div class="sentence-block">${esc(x[1])}<div class="sentence-id">${esc(x[0])}</div></div>`).join(""))}
+    catch(e){h.pop();alert("AI failed: "+e.message)}U.busy=0;if(V==="speaking")render()};
+  return hero("Live Speaking",esc(d[0]),esc(d[1])+". Reply 4 times to complete the chat step.")+(S.key?"":noKey())
+  +card(`<div class="chat-box" id="chat">${h.map(m=>{const [main,...fb]=m.text.split("✏️");return `<div class="msg ${m.role==="user"?"msg-user":"msg-ai"}">${esc(main)}${fb.length?`<div class="msg-feedback">✏️ ${esc(fb.join("").replace("::","—"))}</div>`:""}${m.role==="model"?" "+btn("🔊",()=>say(main),"btn-sm"):""}</div>`}).join("")}${U.busy?'<div class="msg msg-ai">…</div>':""}</div>${S.key?`<input type="text" id="ci" placeholder="Reply in English (HELP: if you are stuck)" onkeydown="if(event.key==='Enter')ACT[${ACT.push(send)-1}]()"><div class="btn-row mt-8">${btn("Send",send,"btn-primary")}${btn("Restart chat",()=>{delete chats[i];render()})}</div>`:""}`)
+  +card("<h3>Cheat sheet</h3>"+d[4].map(x=>`<div class="sentence-block">${esc(x[1])}<div class="sentence-id">${esc(x[0])}</div></div>`).join(""))}
 
 /* ---- writing ---- */
 function writing(){
-  const d=DAYS[curDay()],prompt=`Tulis 3-4 kalimat bahasa Inggris tentang: ${d[1]}.`;
+  const d=DAYS[curDay()],prompt=`Write 3-4 English sentences about: ${d[1]}.`;
   const keep=fb=>{const t=U.draft;S.diary.unshift({date:today(),text:t,fb:fb||""});S.diary=S.diary.slice(0,30);save()};
   const read=()=>{U.draft=$("#wr").value.trim();return U.draft};
-  return hero("Writing & Diary","Catatan harian",prompt)+card(`<textarea id="wr" oninput="U.draft=this.value">${esc(U.draft||"")}</textarea><div class="btn-row mt-8">${btn("Simpan",()=>{if(read()){keep();U={};render()}})}${S.key?btn(U.busy?"Mengecek…":"Koreksi AI",async()=>{if(!read()||U.busy)return;U.busy=1;render();const mine=U;try{{const r=await aiCorrect(mine.draft,"Tulisan");mine.fb=r.raw+(r.fixes.length?"\n\n📕 "+r.fixes.length+" kesalahan masuk Buku Kesalahan.":"")}S.diary.unshift({date:today(),text:mine.draft,fb:mine.fb});save()}catch(e){alert("AI gagal: "+e.message)}mine.busy=0;if(V==="writing")render()},"btn-primary"):""}</div>${U.fb?`<div class="sentence-block mt-8" style="white-space:pre-wrap">${esc(U.fb)}</div>`:""}`)+(S.key?"":noKey())
+  return hero("Writing & Diary","Daily notes",prompt)+card(`<textarea id="wr" oninput="U.draft=this.value">${esc(U.draft||"")}</textarea><div class="btn-row mt-8">${btn("Save",()=>{if(read()){keep();U={};render()}})}${S.key?btn(U.busy?"Checking…":"AI correction",async()=>{if(!read()||U.busy)return;U.busy=1;render();const mine=U;try{{const r=await aiCorrect(mine.draft,"Writing");mine.fb=r.raw+(r.fixes.length?"\n\n📕 "+r.fixes.length+" mistakes added to your Mistake Book.":"")}S.diary.unshift({date:today(),text:mine.draft,fb:mine.fb});save()}catch(e){alert("AI failed: "+e.message)}mine.busy=0;if(V==="writing")render()},"btn-primary"):""}</div>${U.fb?`<div class="sentence-block mt-8" style="white-space:pre-wrap">${esc(U.fb)}</div>`:""}`)+(S.key?"":noKey())
   +S.diary.map(x=>card(`<span class="badge">${x.date}</span><p>${esc(x.text)}</p>${x.fb?`<p class="muted" style="white-space:pre-wrap">${esc(x.fb)}</p>`:""}`)).join("")}
 
 /* ---- quiz ---- */
-function settings(){return hero("Atur","Pengaturan","API key disimpan hanya di browser ini. Jangan bagikan.")+card(`<h3>Namamu</h3><input type="text" id="n0" maxlength="24" value="${esc(S.uname)}" placeholder="Kosongkan untuk English Studio"><h3 class="mt-14">API key Gemini</h3><input type="password" id="k" value="${esc(S.key)}"><h3 class="mt-14">Model</h3><input type="text" id="m" value="${esc(S.model)}"><div class="mt-8">${btn("Simpan",()=>{S.uname=$("#n0").value.trim().slice(0,24);paintBrand();S.key=$("#k").value.trim();S.model=$("#m").value.trim();save();alert("Tersimpan.")},"btn-primary")}</div>`)}
+function settings(){return hero("Settings","Settings","Your API key is stored only in this browser. Do not share it.")+card(`<h3>Your name</h3><input type="text" id="n0" maxlength="24" value="${esc(S.uname)}" placeholder="Leave empty for English Studio"><h3 class="mt-14">Gemini API key</h3><input type="password" id="k" value="${esc(S.key)}"><h3 class="mt-14">Model</h3><input type="text" id="m" value="${esc(S.model)}"><div class="mt-8">${btn("Save",()=>{S.uname=$("#n0").value.trim().slice(0,24);paintBrand();S.key=$("#k").value.trim();S.model=$("#m").value.trim();readVoice();save();alert("Saved.")},"btn-primary")}</div>`)+voiceCard()}
 
 const VIEWS={placement,dashboard,roadmap,reading,listening,shadowing,grammar,vocab,speaking,writing,exam,settings};
 
@@ -1495,35 +1499,35 @@ const open_=i=>S.done[i]||i<=curDay();
 function mark(i,k){const s=S.steps[i]=S.steps[i]||{};s[k]=1;if(k==="b")CUR[i].words.forEach(w=>addCard(w[0],w[1]));if(s.a&&s.b&&s.q&&s.c&&!S.done[i])S.done[i]=today();save()}
 const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\*(.+?)\*/g,"<i>$1</i>").replace(/\n/g,"<br>");
 function dashboard(){
-  if(!S.placed&&!U.skip)return hero("Mulai di sini","Kamu mulai dari level mana?","30 soal, sekitar 8 menit. Hasilnya perkiraan.")+card(`<div class="btn-row">${btn("Ikut placement test",()=>go("placement"),"btn-primary")}${btn("Mulai dari nol (A0)",()=>{S.placed=1;S.start="A0";save();render()})}</div>`);
+  if(!S.placed&&!U.skip)return hero("Start here","Which level do you start from?","30 questions, about 8 minutes. The result is an estimate.")+card(`<div class="btn-row">${btn("Take the placement test",()=>go("placement"),"btn-primary")}${btn("Start from zero (A0)",()=>{S.placed=1;S.start="A0";save();render()})}</div>`);
   const i=U.day??curDay(),u=CUR[i],d=DAYS[i],s=S.steps[i]||{},op=U.open??["a","b","q","c"].find(k=>!s[k]);
   const sec=(k,t,m,body)=>card(`<h3 style="cursor:pointer" ${act(()=>{U={day:i,open:op===k?"-":k};render()})}>${s[k]?"✅":"⬜"} ${t} <span class="badge">${m}</span></h3>${op===k?body():""}`);
-  const fin=k=>btn("Sudah, lanjut ✓",()=>{mark(i,k);U={day:i};render()},"btn-primary");
+  const fin=k=>btn("Done, continue ✓",()=>{mark(i,k);U={day:i};render()},"btn-primary");
   const inLv=CUR.map((x,n)=>n).filter(n=>CUR[n].lv===u.lv),dn=inLv.filter(n=>S.done[n]).length;
-  return hero(`Level ${u.lv} · modul ${inLv.indexOf(i)+1} dari ${inLv.length}`,esc(u.t),esc(u.goal),`<div class="progress-track"><div class="progress-fill" style="width:${dn/inLv.length*100}%"></div></div>`)
-  +(S.done[i]?card(`<b>Modul selesai 🎉</b><div class="mt-8">${btn("Modul berikutnya →",()=>{U={};render()},"btn-primary")}</div>`):"")
-  +sec("a","1. Dengar & tiru","4 menit",()=>dialog(d,U.tr)+`<div class="btn-row">${btn(U.tr?"Sembunyikan arti":"Lihat arti",()=>{U.tr=!U.tr;U.day=i;U.open="a";render()})}${fin("a")}</div>`)
-  +sec("b","2. Ucapkan sendiri","4 menit",()=>d[4].map((x,j)=>`<div class="sentence-block">${esc(x[0])}<div class="mt-8">${(U.show||{})[j]?`<b>${esc(x[1])}</b> ${spk(x[1])}`:btn("Lihat jawaban",()=>{(U.show=U.show||{})[j]=1;U.day=i;U.open="b";render()},"btn-sm")}</div></div>`).join("")+"<h3>Kosakata</h3>"+u.words.map(w=>`<div class="sentence-block"><b>${esc(w[0])}</b> ${spk(w[0])}<div class="sentence-id">${esc(w[1])}</div></div>`).join("")+fin("b"))
-  +sec("q","3. Grammar & latihan","5 menit",()=>{const n=Object.keys(U.a||{}).length,ok=Object.values(U.a||{}).filter(a=>a.ok).length,all=n===u.q.length,pass=all&&ok/n>=.7;
-      return `<p class="mb-12">${md(u.g)}</p>`+u.q.map((q,j)=>question(q,"m"+j,()=>{U.day=i;U.open="q"})).join("")+(all?(pass?fin("q"):`<p class="muted">Benar ${ok}/${n}. Perlu 70%.</p>`+btn("Ulangi",()=>{U={day:i,open:"q"};render()})):"")})
-  +sec("c","4. Misi ngobrol","3 menit",()=>`<p class="mb-12">${esc(u.mission)}</p><div class="btn-row">${btn("Buka chat",()=>{go("speaking");U.sc=i;render()},"btn-primary")}${fin("c")}</div>`);
+  return hero(`Level ${u.lv} · module ${inLv.indexOf(i)+1} of ${inLv.length}`,esc(u.t),esc(u.goal),`<div class="progress-track"><div class="progress-fill" style="width:${dn/inLv.length*100}%"></div></div>`)
+  +(S.done[i]?card(`<b>Module complete 🎉</b><div class="mt-8">${btn("Next module →",()=>{U={};render()},"btn-primary")}</div>`):"")
+  +sec("a","1. Listen & repeat","4 min",()=>dialog(d,U.tr)+`<div class="btn-row">${btn(U.tr?"Hide translation":"Show translation",()=>{U.tr=!U.tr;U.day=i;U.open="a";render()})}${fin("a")}</div>`)
+  +sec("b","2. Say it yourself","4 min",()=>d[4].map((x,j)=>`<div class="sentence-block">${esc(x[0])}<div class="mt-8">${(U.show||{})[j]?`<b>${esc(x[1])}</b> ${spk(x[1])}`:btn("Show answer",()=>{(U.show=U.show||{})[j]=1;U.day=i;U.open="b";render()},"btn-sm")}</div></div>`).join("")+"<h3>Vocabulary</h3>"+u.words.map(w=>`<div class="sentence-block"><b>${esc(w[0])}</b> ${spk(w[0])}<div class="sentence-id">${esc(w[1])}</div></div>`).join("")+fin("b"))
+  +sec("q","3. Grammar & practice","5 min",()=>{const n=Object.keys(U.a||{}).length,ok=Object.values(U.a||{}).filter(a=>a.ok).length,all=n===u.q.length,pass=all&&ok/n>=.7;
+      return `<p class="mb-12">${md(u.g)}</p>`+u.q.map((q,j)=>question(q,"m"+j,()=>{U.day=i;U.open="q"})).join("")+(all?(pass?fin("q"):`<p class="muted">Correct ${ok}/${n}. You need 70%.</p>`+btn("Retry",()=>{U={day:i,open:"q"};render()})):"")})
+  +sec("c","4. Chat mission","3 min",()=>`<p class="mb-12">${esc(u.mission)}</p><div class="btn-row">${btn("Open chat",()=>{go("speaking");U.sc=i;render()},"btn-primary")}${fin("c")}</div>`);
 }
-function roadmap(){const cur=curDay();return hero("Learning Roadmap","A0 sampai C2",CUR.length+" modul. Level kamu mulai di "+(S.start||"A0")+".",`<div class="level-pills">${btn("Placement test",()=>go("placement"),"btn-sm")}</div>`)+LV.map(lv=>{const ids=CUR.map((x,n)=>n).filter(n=>CUR[n].lv===lv),dn=ids.filter(n=>S.done[n]).length,show=(U.lv??CUR[cur].lv)===lv;
+function roadmap(){const cur=curDay();return hero("Learning Roadmap","A0 to C2",CUR.length+" modules. You start at "+(S.start||"A0")+".",`<div class="level-pills">${btn("Placement test",()=>go("placement"),"btn-sm")}</div>`)+LV.map(lv=>{const ids=CUR.map((x,n)=>n).filter(n=>CUR[n].lv===lv),dn=ids.filter(n=>S.done[n]).length,show=(U.lv??CUR[cur].lv)===lv;
   return card(`<h2 style="cursor:pointer" ${act(()=>{U={lv:show?"-":lv};render()})}>${lv} <span class="badge">${dn}/${ids.length}</span> ${show?"▾":"▸"}</h2>`+(show?ids.map(n=>`<div class="sentence-block" style="cursor:pointer;${open_(n)?"":"opacity:.5"}" ${open_(n)?act(()=>{go("modul");U={day:n};render()}):""}><b>${S.done[n]?"✅":open_(n)?"▶":"🔒"} ${esc(CUR[n].t)}</b><div class="muted">${esc(CUR[n].goal)}</div></div>`).join(""):""))}).join("")}
 function placement(){
-  if(U.i==null)return hero("Placement Test","30 soal dari A1 sampai C2","Jangan menebak. Pilih Tidak tahu kalau ragu.")+card(btn("Mulai",()=>{U={i:0,hit:{}};render()},"btn-primary"));
+  if(U.i==null)return hero("Placement Test","30 questions from A1 to C2","Do not guess. Choose I don't know if unsure.")+card(btn("Start",()=>{U={i:0,hit:{}};render()},"btn-primary"));
   if(U.i>=PT.length){const lv=LV.slice(1).find(l=>(U.hit[l]||0)<4)||"C2",start=lv==="A1"&&(U.hit.A1||0)<2?"A0":lv;
-    return hero("Hasil","Mulai dari "+start,"Perkiraan dari soal pilihan ganda. Speaking tidak ikut diukur.")+card(LV.slice(1).map(l=>`<div>${l}: ${U.hit[l]||0}/5</div>`).join("")+`<div class="mt-14">${btn("Pakai level ini",()=>{S.start=start;S.placed=1;save();go("roadmap")},"btn-primary")}</div>`)}
+    return hero("Result","Start from "+start,"An estimate from multiple-choice questions. Speaking is not measured.")+card(LV.slice(1).map(l=>`<div>${l}: ${U.hit[l]||0}/5</div>`).join("")+`<div class="mt-14">${btn("Use this level",()=>{S.start=start;S.placed=1;save();go("roadmap")},"btn-primary")}</div>`)}
   const p=PT[U.i],o=U.o||(U.o=shuffle([0,1,2]));
   const ans=ok=>{if(ok)U.hit[p[0]]=(U.hit[p[0]]||0)+1;U.i++;U.o=null;render()};
-  return card(`<span class="badge">${U.i+1}/${PT.length}</span><h2 class="mt-8">${esc(p[1])}</h2>${o.map(j=>`<button class="quiz-opt" ${act(()=>ans(j===0))}>${esc(p[2+j])}</button>`).join("")}${btn("Tidak tahu",()=>ans(false),"btn-sm")}`)}
+  return card(`<span class="badge">${U.i+1}/${PT.length}</span><h2 class="mt-8">${esc(p[1])}</h2>${o.map(j=>`<button class="quiz-opt" ${act(()=>ans(j===0))}>${esc(p[2+j])}</button>`).join("")}${btn("I don't know",()=>ans(false),"btn-sm")}`)}
 function exam(){
-  if(!U.qs)return hero("Quiz","10 soal acak","Pilih level.",`<div class="level-pills">${LV.map(l=>`<button class="level-pill ${S.level===l?"active":""}" ${act(()=>{S.level=l;save();render()})}>${l}</button>`).join("")}</div>`)+card(btn("Mulai quiz",()=>{U={qs:shuffle(CUR.filter(u=>u.lv===S.level).flatMap(u=>u.q.filter(q=>q.t==="m"||q.t==="f"))).slice(0,10),ok:0};render()},"btn-primary"));
-  const n=Object.keys(U.a||{}).length;return card(`<h2>Level ${S.level} · ${n}/${U.qs.length}</h2>${U.qs.map((q,i)=>question(q,"e"+i,ok=>{if(ok)U.ok++})).join("")}${n===U.qs.length?`<div class="stat-val">${Math.round(U.ok/n*100)}%</div>`:""}<div class="mt-8">${btn("Quiz baru",()=>{U={};render()})}</div>`)}
+  if(!U.qs)return hero("Quiz","10 random questions","Pick a level.",`<div class="level-pills">${LV.map(l=>`<button class="level-pill ${S.level===l?"active":""}" ${act(()=>{S.level=l;save();render()})}>${l}</button>`).join("")}</div>`)+card(btn("Start quiz",()=>{U={qs:shuffle(CUR.filter(u=>u.lv===S.level).flatMap(u=>u.q.filter(q=>q.t==="m"||q.t==="f"))).slice(0,10),ok:0};render()},"btn-primary"));
+  const n=Object.keys(U.a||{}).length;return card(`<h2>Level ${S.level} · ${n}/${U.qs.length}</h2>${U.qs.map((q,i)=>question(q,"e"+i,ok=>{if(ok)U.ok++})).join("")}${n===U.qs.length?`<div class="stat-val">${Math.round(U.ok/n*100)}%</div>`:""}<div class="mt-8">${btn("New quiz",()=>{U={};render()})}</div>`)}
 function reading(){
   const r=READINGS.find(x=>x.id===U.id);
-  if(!r)return hero("Reading","Baca pelan, pahami","Satu atau lebih bacaan per level.")+READINGS.slice().sort((a,b)=>LV.indexOf(a.level)-LV.indexOf(b.level)).map(x=>`<div class="card card-click" ${act(()=>{U={id:x.id};render()})}><span class="badge badge-primary">${x.level}</span><h3 class="mt-8">${S.scores[x.id]?"✅ ":""}${esc(x.title)}</h3></div>`).join("");
-  return btn("‹ Kembali",()=>{U={};render()},"btn-sm")+card(`<h2 class="mt-8">${esc(r.title)}</h2>${r.sentences.map(s=>`<div class="sentence-block">${esc(s.en)} ${spk(s.en)}${U.tr?`<div class="sentence-id">${esc(s.id)}</div>`:""}</div>`).join("")}${btn(U.tr?"Sembunyikan arti":"Lihat arti",()=>{U.tr=!U.tr;render()})}`)+card(question({t:"m",q:r.quiz.q,o:r.quiz.opts,a:r.quiz.ans},"r",ok=>{if(ok){S.scores[r.id]=1;save()}}))}
+  if(!r)return hero("Reading","Read slowly, understand","One or more texts per level.")+READINGS.slice().sort((a,b)=>LV.indexOf(a.level)-LV.indexOf(b.level)).map(x=>`<div class="card card-click" ${act(()=>{U={id:x.id};render()})}><span class="badge badge-primary">${x.level}</span><h3 class="mt-8">${S.scores[x.id]?"✅ ":""}${esc(x.title)}</h3></div>`).join("");
+  return btn("‹ Back",()=>{U={};render()},"btn-sm")+card(`<h2 class="mt-8">${esc(r.title)}</h2>${r.sentences.map(s=>`<div class="sentence-block">${esc(s.en)} ${spk(s.en)}${U.tr?`<div class="sentence-id">${esc(s.id)}</div>`:""}</div>`).join("")}${btn(U.tr?"Hide translation":"Show translation",()=>{U.tr=!U.tr;render()})}`)+card(question({t:"m",q:r.quiz.q,o:r.quiz.opts,a:r.quiz.ans},"r",ok=>{if(ok){S.scores[r.id]=1;save()}}))}
 
 /* ===== Jalur A2 -> B1 (sehari-hari). Format baris: A/B dialog, P frasa, C paham, F isian, T terjemah, W tulis ===== */
 const EV_RAW=String.raw`
@@ -1825,19 +1829,82 @@ T Sekarang aku sudah terbiasa bangun pagi.|Now I am used to waking up early ;; I
 W Bandingkan hidupmu sekitar 5 tahun lalu dengan sekarang (kebiasaan, tempat tinggal, teman, hobi). Tulis 4-6 kalimat. ## 35 ## used to@@used to (kebiasaan lampau)@@2 ;; anymore|no longer|still|now@@anymore / no longer / still / now@@1 ## Five years ago I used to live with my parents. I used to play games every night, but I don't play them anymore. Now I'm used to working from home, and I still talk to my old friends every week.
 `;
 
-/* ================= JALUR: bawaan A2->B1 dan kursus AI. Langkah kecil, buku kesalahan, target waktu ================= */
+/* ================= Voice engine: natural Gemini TTS first, best browser voice as fallback ================= */
+const VOICEN=["Kore","Puck","Aoede","Charon","Zephyr","Fenrir","Leda","Orus","Callirrhoe","Achird"];
+const vs=()=>Object.assign({eng:"auto",a:"Kore",b:"Puck",bv:"",rate:.95,model:"gemini-2.5-flash-preview-tts"},S.voice||{});
+let TTS_COOL=0,VCTX=null,VSRC=[],VTOKEN=0,VWARN=0;
+const TTSC=new Map();
+const aiVoiceOn=()=>!!S.key&&vs().eng!=="browser"&&Date.now()>TTS_COOL;
+const vctx=()=>VCTX||(VCTX=new (window.AudioContext||window.webkitAudioContext)());
+function vToast(msg,ms){let t=document.getElementById("vtoast");if(!msg){if(t)t.remove();return}
+  if(!t){t=document.createElement("div");t.id="vtoast";t.style.cssText="position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--g1);color:#f6ecda;padding:8px 14px;border-radius:999px;font-size:.82rem;font-weight:700;z-index:99;box-shadow:0 4px 18px rgba(0,0,0,.25);max-width:90vw;text-align:center"}
+  if(!t.parentNode)document.body.appendChild(t);t.textContent=msg;if(ms)setTimeout(()=>{if(t.textContent===msg)vToast("")},ms)}
+function stopVoice(){VTOKEN++;VSRC.forEach(s=>{try{s.stop()}catch(e){}});VSRC=[];vToast("");window.speechSynthesis&&speechSynthesis.cancel()}
+function pcmBuf(b64,mime){const rate=+((/rate=(\d+)/.exec(mime||"")||[])[1]||24000),bin=atob(b64),n=bin.length>>1,buf=vctx().createBuffer(1,n,rate),ch=buf.getChannelData(0);
+  for(let i=0;i<n;i++){let v=bin.charCodeAt(2*i)|(bin.charCodeAt(2*i+1)<<8);if(v>=32768)v-=65536;ch[i]=v/32768}return buf}
+async function ttsReq(text,cfg,key){
+  if(TTSC.has(key))return TTSC.get(key);
+  const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(vs().model)}:generateContent`,{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":S.key},body:JSON.stringify({contents:[{parts:[{text}]}],generationConfig:{responseModalities:["AUDIO"],speechConfig:cfg}})});
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok){const e=new Error((d.error&&d.error.message)||("HTTP "+r.status));e.status=r.status;throw e}
+  const p=((d.candidates&&d.candidates[0]&&d.candidates[0].content&&d.candidates[0].content.parts)||[]).find(x=>x.inlineData);
+  if(!p)throw new Error("no audio came back");
+  const b=pcmBuf(p.inlineData.data,p.inlineData.mimeType);TTSC.set(key,b);if(TTSC.size>60)TTSC.delete(TTSC.keys().next().value);return b}
+function playBuf(b,tok){if(tok!==VTOKEN)return;const c=vctx();if(c.state==="suspended")c.resume();const s=c.createBufferSource();s.buffer=b;s.connect(c.destination);VSRC.push(s);s.start()}
+function ttsWarn(e){vToast("");if(e.status===429)TTS_COOL=Date.now()+60000;
+  if(!VWARN||e.status===429){VWARN=1;vToast("Natural voice unavailable ("+String(e.message).slice(0,70)+"). Using the browser voice.",5000)}}
+/* browser fallback: pick the best English voices, one per speaker */
+const enVoices=()=>(window.speechSynthesis?speechSynthesis.getVoices():[]).filter(v=>/^en/i.test(v.lang));
+const vScore=v=>(/natural|neural/i.test(v.name)?60:0)+(/online/i.test(v.name)?30:0)+(/google/i.test(v.name)?20:0)+(/samantha|ava|allison|aria|jenny|guy|zira|serena|daniel|karen|siri|enhanced|premium/i.test(v.name)?15:0)+(/en[-_]US/i.test(v.lang)?5:0);
+function pickVoices(){const L=enVoices().sort((a,b)=>vScore(b)-vScore(a)),A=L.find(v=>v.name===vs().bv)||L[0]||null,B=L.find(v=>v!==A&&A&&v.lang===A.lang&&vScore(v)>=10)||L.find(v=>v!==A)||null;return[A,B]}
+function browserSay(lines,rate){if(!window.speechSynthesis)return alert("This browser does not support speech.");
+  const[A,B]=pickVoices(),sp=rate||vs().rate;
+  lines.forEach(l=>{const u=new SpeechSynthesisUtterance(l[1]),two=l[0]==="B",vo=two&&B?B:A;if(vo){u.voice=vo;u.lang=vo.lang}else u.lang="en-US";u.rate=sp;u.pitch=two&&!B?1.2:1;speechSynthesis.speak(u)})}
+const vcfg=n=>({voiceConfig:{prebuiltVoiceConfig:{voiceName:n}}});
+async function say(t,rate){
+  stopVoice();const tok=VTOKEN,slow=!!rate&&rate<.8;
+  if(aiVoiceOn()){const v=vs();
+    try{vToast("Loading voice…");
+      const b=await ttsReq((slow?"Say slowly and clearly, with natural intonation: ":"Say in a warm, natural, relaxed conversational tone: ")+t,vcfg(v.a),v.a+"|"+(slow?"s":"n")+"|"+t);
+      if(tok!==VTOKEN)return;vToast("");playBuf(b,tok);return}
+    catch(e){if(tok!==VTOKEN)return;ttsWarn(e)}}
+  browserSay([["A",t]],rate)}
+async function playLines(lines,o){
+  stopVoice();const tok=VTOKEN,slow=!!(o&&o.slow);
+  if(aiVoiceOn()){const v=vs(),two=new Set(lines.map(l=>l[0])).size>1;
+    try{vToast("Loading voice…");let b;
+      if(two){const P={A:"Maya",B:"Leo"},script=lines.map(l=>P[l[0]==="B"?"B":"A"]+": "+l[1]).join("\n");
+        b=await ttsReq("Read this conversation as two real people chatting naturally"+(slow?", slowly and clearly":"")+":\n"+script,{multiSpeakerVoiceConfig:{speakerVoiceConfigs:[{speaker:"Maya",voiceConfig:vcfg(v.a)},{speaker:"Leo",voiceConfig:vcfg(v.b)}]}},"m|"+v.a+v.b+(slow?"s":"n")+"|"+script)}
+      else{const txt=lines.map(l=>l[1]).join(" ");
+        b=await ttsReq((slow?"Read slowly and clearly":"Read this aloud naturally, like a friendly person")+": "+txt,vcfg(v.a),v.a+"|p"+(slow?"s":"n")+"|"+txt)}
+      if(tok!==VTOKEN)return;vToast("");playBuf(b,tok);return}
+    catch(e){if(tok!==VTOKEN)return;ttsWarn(e)}}
+  browserSay(lines,slow?.7:null)}
+function readVoice(){const g=id=>document.getElementById(id);if(!g("ve"))return;S.voice={eng:g("ve").value,a:g("va").value,b:g("vb").value,bv:g("vbv").value,rate:+g("vr").value,model:(g("vm").value.trim()||"gemini-2.5-flash-preview-tts")}}
+function voiceCard(){const v=vs(),sel=(id,arr,cur)=>`<select id="${id}">${arr.map(x=>`<option value="${esc(x[0])}" ${x[0]===cur?"selected":""}>${esc(x[1])}</option>`).join("")}</select>`;
+  return card(`<h3>Voice</h3><p class="muted">The natural voice uses your Gemini key (a text-to-speech model). If it is unavailable or over quota, the app falls back to the best voice your browser has.</p>
+  <label>Engine</label>${sel("ve",[["auto","Natural AI voice (when a key is set)"],["browser","Browser voice only"]],v.eng)}
+  <label class="mt-8" style="display:block">AI voice · speaker A (also used for single sentences)</label>${sel("va",VOICEN.map(x=>[x,x]),v.a)}
+  <label class="mt-8" style="display:block">AI voice · speaker B (dialogues)</label>${sel("vb",VOICEN.map(x=>[x,x]),v.b)}
+  <label class="mt-8" style="display:block">Browser voice (fallback)</label>${sel("vbv",[["","Auto (best available)"]].concat(enVoices().map(x=>[x.name,x.name+" · "+x.lang])),v.bv)}
+  <label class="mt-8" style="display:block">Browser speed: <b id="vrv">${v.rate}</b></label><input type="range" id="vr" min="0.7" max="1.15" step="0.05" value="${v.rate}" oninput="document.getElementById('vrv').textContent=this.value">
+  <label class="mt-8" style="display:block">Text-to-speech model</label><input type="text" id="vm" value="${esc(v.model)}">
+  <div class="btn-row mt-8">${btn("▶ Test voice",()=>{readVoice();save();say("Hey! This is how I sound. Let's practice some English together.")},"btn-sm")}${btn("Test dialogue",()=>{readVoice();save();playLines([["A","Hey, did you see the game last night?"],["B","Yeah! I couldn't believe that last goal."]])},"btn-sm")}</div>`)}
+if(window.speechSynthesis)speechSynthesis.onvoiceschanged=()=>{if(V==="settings")render()};
+
+/* ================= PATHS: Built-in (A2->B1) and AI paths. Small steps, mistake book, time target ================= */
 const STEPDEF={
-  dlg:{n:"Dialog dan pemahaman",min:5,pass:.66,ic:"🎧",it:"c",how:"Baca atau dengarkan dialog, lalu jawab pertanyaan pemahaman."},
-  phr:{n:"Frasa baru",min:5,pass:.66,ic:"💬",it:"p",how:"Pelajari frasanya. Setelah lulus, frasa masuk kartu Vocab & SRS."},
-  dict:{n:"Dikte ketik",min:4,pass:.75,ic:"⌨️",it:"d",how:"Putar kalimat, lalu ketik persis yang kamu dengar. Boleh putar berkali-kali."},
-  read:{n:"Bacaan",min:6,pass:.66,ic:"📖",it:"r",how:"Baca teksnya, lalu jawab soal. Kata-kata penting masuk kartu Vocab & SRS."},
-  fill:{n:"Lengkapi kalimat",min:4,pass:.66,ic:"✏️",it:"f",how:"Isi bagian yang kosong. Boleh ketik jawabannya saja atau seluruh kalimat."},
-  ord:{n:"Susun kalimat",min:4,pass:.6,ic:"🧩",it:"o",how:"Susun kata yang acak jadi kalimat yang benar, lalu ketik."},
-  tr:{n:"Terjemah ke Inggris",min:5,pass:.6,ic:"🔁",it:"t",how:"Terjemahkan ke bahasa Inggris. Kalau jawabanmu berbeda tapi benar, tekan 'Maksudku sama'."},
-  retell:{n:"Ceritakan ulang",min:6,pass:1,ic:"🗣️",it:"",how:"Tulis ulang isi bacaan dengan kata-katamu sendiri, lalu kirim ke AI untuk dikoreksi."},
-  role:{n:"Roleplay dengan AI",min:7,pass:1,ic:"🎭",it:"",how:"Ngobrol sesuai skenario. Pakai kalimat target modul ini."},
-  wr:{n:"Tulis sendiri",min:6,pass:1,ic:"📝",it:"",how:"Tulis dengan kata-katamu sendiri. Syaratnya dicek otomatis."},
-  rev:{n:"Cek akhir",min:4,pass:.5,ic:"✅",it:"",how:"6 soal campuran: kesalahan lama dan inti modul ini."}};
+  dlg:{n:"Dialogue & comprehension",min:5,pass:.66,ic:"🎧",it:"c",how:"Read or listen to the dialogue, then answer the comprehension questions."},
+  phr:{n:"New phrases",min:5,pass:.66,ic:"💬",it:"p",how:"Study the phrases. Once you pass, they are added to your Vocab & SRS cards."},
+  dict:{n:"Dictation",min:4,pass:.75,ic:"⌨️",it:"d",how:"Play the sentence, then type exactly what you hear. Replay as often as you like."},
+  read:{n:"Reading",min:6,pass:.66,ic:"📖",it:"r",how:"Read the text, then answer the questions. Key words go to your Vocab & SRS cards."},
+  fill:{n:"Fill in the blank",min:4,pass:.66,ic:"✏️",it:"f",how:"Fill in the blank. You can type just the missing word or the whole sentence."},
+  ord:{n:"Sentence order",min:4,pass:.6,ic:"🧩",it:"o",how:"Put the scrambled words in the right order and type the sentence."},
+  tr:{n:"Translate to English",min:5,pass:.6,ic:"🔁",it:"t",how:"Translate into English. If your answer differs but is also correct, press 'I meant the same'."},
+  retell:{n:"Retell",min:6,pass:1,ic:"🗣️",it:"",how:"Retell the reading in your own words, then send it to AI for correction."},
+  role:{n:"Roleplay with AI",min:7,pass:1,ic:"🎭",it:"",how:"Chat through the scenario and use this module's target phrases."},
+  wr:{n:"Free writing",min:6,pass:1,ic:"📝",it:"",how:"Write in your own words. The requirements are checked automatically."},
+  rev:{n:"Final check",min:4,pass:.5,ic:"✅",it:"",how:"6 mixed questions: older mistakes plus the core of this module."}};
 const DEFSTEPS=["dlg","phr","dict","fill","ord","tr","wr","rev"];
 const AISTEPS=["dlg","phr","dict","read","fill","ord","tr","retell","role","wr","rev"];
 const EV=EV_RAW.trim().split(/^#/m).filter(Boolean).map(b=>{
@@ -1850,28 +1917,32 @@ const EV=EV_RAW.trim().split(/^#/m).filter(Boolean).map(b=>{
     else if(k==="F"||k==="T"){const p=v.split("|"),r=[p[0],p[1].split(" ;; ").join("|"),p[2]||""];(k==="F"?m.fill:m.tr).push(r)}
     else if(k==="W"){const p=v.split(" ## ");m.wr={p:p[0],min:+p[1],ch:p[2].split(" ;; ").map(c=>{const x=c.split("@@");return[x[0],x[1],+(x[2]||1)]}),ex:p[3]||""}}});
   return m});
-const SRCN={grammar:"Grammar",exam:"Quiz",reading:"Reading",listening:"Listening",modul:"Roadmap A0-C2",speaking:"Speaking",writing:"Tulisan",step:"Jalur",review:"Review",placement:"Placement"};
-const NAVV={step:"home",review:"home",modul:"roadmap"};
+const SRCN={grammar:"Grammar",exam:"Quiz",reading:"Reading",listening:"Listening",modul:"Roadmap A0-C2",speaking:"Speaking",writing:"Writing",step:"Path",review:"Review",placement:"Placement"};
+const NAVV={step:"home",review:"home",modul:"roadmap",kursus:"jalur"};
 const IV=[1,2,4,8,16,32];
 const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 function hash(s){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return(h>>>0).toString(36)}
 const snap=q=>{const o={};["t","q","s","o","a","w"].forEach(k=>{if(q[k]!==undefined)o[k]=q[k]});return o};
 const qKey=q=>"x"+hash((q.t||"")+"|"+(q.q||q.s||"")+"|"+q.a);
-function nav(v,u){V=v;U=u||{};window.speechSynthesis&&speechSynthesis.cancel();$("#sidebar").classList.remove("open");render();scrollTo(0,0)}
+function nav(v,u){V=v;U=u||{};stopVoice();$("#sidebar").classList.remove("open");render();scrollTo(0,0)}
 
-/* ---- jalur aktif ---- */
-const curCourse=()=>(S.courses||[]).find(c=>c.id===S.path)||null;
-const MODS=()=>{const c=curCourse();return c?c.mods:EV};
-const ST=(m,s)=>STEPDEF[m.steps[s]];
-const pathName=()=>{const c=curCourse();return c?"Kursus AI · "+c.topic+" ("+c.lv+")":"Bawaan A2 → B1"};
-function setPath(id){S.path=id;S.fm=0;save();go("home")}
+/* ---- mode and active path: progress of Built-in and AI paths is stored separately (S.ps is keyed by module id) ---- */
+const curCourse=()=>S.mode==="ai"?(S.courses||[]).find(c=>c.id===S.path)||null:null;
+const MODS=()=>{const c=curCourse();return c?c.mods:(S.mode==="ai"?[]:EV)};
+const aiEmpty=()=>S.mode==="ai"&&!curCourse();
+const pathName=()=>{const c=curCourse();return c?"AI Path · "+c.topic+" ("+c.lv+")":S.mode==="ai"?"AI Path":"Built-in Path"};
+function setMode(m){
+  if(m==="ai"){S.mode="ai";const ok=(S.courses||[]).some(c=>c.id===S.lastAI);S.path=ok?S.lastAI:((S.courses||[])[0]?S.courses[0].id:"b")}
+  else{if(S.mode==="ai"&&S.path!=="b")S.lastAI=S.path;S.mode="builtin";S.path="b"}
+  S.fm=0;save();go("home")}
+function setPath(id){S.mode="ai";S.path=id;S.lastAI=id;S.fm=0;save();go("home")}
 
-/* ---- buku kesalahan + spaced review (satu penyimpanan: S.mem) ---- */
+/* ---- mistake book + spaced review (one store: S.mem) ---- */
 function track(q,ok,opt){
   const own=opt&&opt.k;if(ok&&!own)return;
   const k=own||qKey(q),t=today();let m=S.mem[k];
   if(m&&m.last===t)return;
-  if(!m)m=S.mem[k]={q:snap(q),box:0,w:0,src:(opt&&opt.src)||SRCN[V]||"Latihan",due:t,last:"",first:t};
+  if(!m)m=S.mem[k]={q:snap(q),box:0,w:0,src:(opt&&opt.src)||SRCN[V]||"Practice",due:t,last:"",first:t};
   if(ok){m.box=Math.min(m.box+1,5);m.due=addDays(IV[m.box])}
   else{m.box=0;m.w++;m.due=addDays(1);S.wlog[t]=(S.wlog[t]||0)+1}
   m.last=t;save()}
@@ -1886,13 +1957,13 @@ async function aiCorrect(text,src){
   fixes.forEach(f=>track({t:"x",s:f[0],a:f[1],w:f[2]},false,{k:"a"+hash(norm(f[0])+"|"+norm(f[1])),src}));
   return{raw,fixes}}
 
-/* ---- posisi, item, rencana (berlaku untuk jalur aktif) ---- */
+/* ---- position, items, plan (for the active path) ---- */
 const sd=(m,s)=>!!(S.ps[m.id]||{})[s];
 const stepDone=(mi,s)=>sd(MODS()[mi],s);
 const stepsDone=mi=>MODS()[mi].steps.filter((_,s)=>stepDone(mi,s)).length;
 const pathPctOf=M=>{let a=0,b=0;M.forEach(m=>m.steps.forEach((_,s)=>{b++;if(sd(m,s))a++}));return b?Math.round(a/b*100):0};
 const pathPct=()=>pathPctOf(MODS());
-function curPos(){const M=MODS(),st=(S.fm||0)%M.length;for(let k=0;k<M.length;k++){const mi=(st+k)%M.length;for(let s=0;s<M[mi].steps.length;s++)if(!sd(M[mi],s))return{m:mi,s}}return null}
+function curPos(){const M=MODS();if(!M.length)return null;const st=(S.fm||0)%M.length;for(let k=0;k<M.length;k++){const mi=(st+k)%M.length;for(let s=0;s<M[mi].steps.length;s++)if(!sd(M[mi],s))return{m:mi,s}}return null}
 function nextPos(p){const M=MODS();let m=p.m,s=p.s;for(let n=0;n<M.length*14;n++){s++;if(s>=M[m].steps.length){s=0;m=(m+1)%M.length}if(!sd(M[m],s))return{m,s}}return null}
 const remMin=()=>Math.round(MODS().reduce((a,m)=>a+m.steps.reduce((b,k,s)=>b+(sd(m,s)?0:STEPDEF[k].min),0),0)*1.15);
 function dictLines(m){let c=m.dlg.filter(l=>{const n=l[1].split(/\s+/).length;return n>=5&&n<=11&&!/\d/.test(l[1])});
@@ -1900,11 +1971,11 @@ function dictLines(m){let c=m.dlg.filter(l=>{const n=l[1].split(/\s+/).length;re
   if(c.length<=4)return c;const o=[];for(let i=0;i<4;i++)o.push(c[Math.floor(i*c.length/4)]);return o}
 function ordLines(m){let c=m.phr.filter(p=>p[2].split(/\s+/).length>=5).map(p=>[p[2],p[3]]);
   if(c.length<5)c=c.concat(m.dlg.filter(l=>{const n=l[1].split(/\s+/).length;return n>=5&&n<=9&&!c.some(x=>x[0]===l[1])}).map(l=>[l[1],l[2]]));return c.slice(0,5)}
-function itemsOf(m,kind){const i=MODS().indexOf(m),s_=(i>=0?"Modul "+(i+1)+" · ":"")+m.t;return itemsRaw(m,kind).map(q=>(q._s=s_,q))}
+function itemsOf(m,kind){const i=MODS().indexOf(m),s_=(i>=0?"Module "+(i+1)+" · ":"")+m.t;return itemsRaw(m,kind).map(q=>(q._s=s_,q))}
 function itemsRaw(m,kind){const id=m.id;
   if(kind==="c")return m.cq.map((q,i)=>Object.assign({},q,{_k:id+":c:"+i}));
   if(kind==="r")return(m.rq||[]).map((q,i)=>Object.assign({},q,{_k:id+":r:"+i}));
-  if(kind==="p")return m.phr.map((p,i)=>({t:"m",q:'Mana yang artinya "'+p[1]+'"?',o:[p[0]].concat(shuffle(m.phr.filter((_,j)=>j!==i)).slice(0,2).map(x=>x[0])),a:0,w:p[0]+" = "+p[1],_k:id+":p:"+i}));
+  if(kind==="p")return m.phr.map((p,i)=>({t:"m",q:'Which phrase means "'+p[1]+'"?',o:[p[0]].concat(shuffle(m.phr.filter((_,j)=>j!==i)).slice(0,2).map(x=>x[0])),a:0,w:p[0]+" = "+p[1],_k:id+":p:"+i}));
   if(kind==="d")return dictLines(m).map((l,i)=>({t:"d",a:l[1],w:l[2],_k:id+":d:"+i}));
   if(kind==="f")return m.fill.map((f,i)=>({t:"f",q:f[0],a:f[1],w:f[2],_k:id+":f:"+i}));
   if(kind==="o")return ordLines(m).map((l,i)=>({t:"o",a:l[0],w:l[1],_k:id+":o:"+i}));
@@ -1915,6 +1986,7 @@ function revItems(m){
   const pool=shuffle(itemsOf(m,"f").concat(itemsOf(m,"t"),itemsOf(m,"c"))).filter(q=>!old.some(o=>o._k===q._k));
   return old.concat(pool.slice(0,6-old.length))}
 const mkItems=(m,s)=>m.steps[s]==="rev"?revItems(m):itemsOf(m,ST(m,s).it);
+const ST=(m,s)=>STEPDEF[m.steps[s]];
 function modStat(m){if(!m.ready)return{n:1,trained:0,mastered:0};const ks=[].concat(...["c","r","p","d","f","o","t"].map(k=>itemsOf(m,k).map(q=>q._k)));
   const n=ks.length,mem=ks.map(k=>S.mem[k]).filter(Boolean);
   return{n,trained:mem.filter(x=>x.box>=1).length,mastered:mem.filter(x=>x.box>=3).length}}
@@ -1933,170 +2005,171 @@ function finishStep(sc){const m=MODS()[U.m],T=ST(m,U.s);(S.ps[m.id]=S.ps[m.id]||
   if(m.steps[U.s]==="phr")m.phr.forEach(p=>addCard(p[0],p[1],p[2]));
   if(m.steps[U.s]==="read"&&m.rd)(m.rd.words||[]).forEach(w=>addCard(w[0],w[1],w[2]));save();advance()}
 const weekMin=()=>{let s=0,d=0;for(let i=0;i<7;i++){const v=S.log[addDays(-i)]||0;s+=v;if(v)d++}return[s,d]};
-const fmtDate=d=>d.toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"});
+const fmtDate=d=>d.toLocaleDateString("en-US",{day:"numeric",month:"long",year:"numeric"});
 const parseD=s=>{const p=s.split("-");return new Date(+p[0],+p[1]-1,+p[2])};
 function goalNow(){const g=S.goal;if(!g||!g.end)return null;const days=Math.round((parseD(g.end)-parseD(today()))/864e5),rem=remMin(),sd2=Math.max(1,Math.round(Math.max(days,1)*(g.dpw||6)/7));return{end:g.end,days,rem,per:rem?Math.ceil(rem/sd2):0,late:days<0}}
-function playLines(lines){speechSynthesis.cancel();lines.forEach(l=>{const u=new SpeechSynthesisUtterance(l[1]);u.lang="en-US";u.rate=.9;u.pitch=l[0]==="A"?1:1.25;speechSynthesis.speak(u)})}
+const noSpeech=()=>alert("This browser does not support speech.");
 
-/* ---- Hari ini ---- */
+/* ---- Today ---- */
 function home(){
+  if(aiEmpty())return kursus();
   const M=MODS(),mins=S.mins||15,tm=S.log[today()]||0,pos=curPos(),want=tm>=mins?10:Math.max(5,mins-tm),plan=buildPlan(want),[wm,wd]=weekMin(),gn=goalNow(),openN=openErr().length;
-  const hd=pos?hero("Hari ini","Lanjut: "+esc(M[pos.m].t),`Modul ${pos.m+1} dari ${M.length} · langkah ${pos.s+1}: ${ST(M[pos.m],pos.s).n}. Sisa langkah disimpan, besok lanjut dari sini.`,`<div class="progress-track"><div class="progress-fill" style="width:${pathPct()}%"></div></div>`):hero("Hari ini","Jalur ini selesai 🎉","Sekarang yang paling berguna: review kartu dan kesalahan, menulis bebas di Writing & Diary, atau buat kursus AI baru.");
-  return hd
-  +(S.uname||S.nameSkip?"":card(`<h3>Siapa namamu?</h3><p class="muted">Namanya dipakai untuk judul app, misalnya <b>Dina's Lab</b>.</p><input type="text" id="nm" maxlength="24" placeholder="Namamu" onkeydown="if(event.key==='Enter')saveName(this.value)"><div class="btn-row mt-8">${btn("Simpan",()=>saveName($("#nm").value),"btn-primary btn-sm")}${btn("Nanti saja",()=>{S.nameSkip=1;save();render()},"btn-sm")}</div>`))
-  +card(`<div class="btn-row"><span class="muted">Jalur aktif:</span> <b>${esc(pathName())}</b> ${btn("Ganti jalur",()=>go("kursus"),"btn-sm")}</div>`)
-  +card(`<h3>Berapa menit kamu punya hari ini?</h3><div class="chips mt-8">${[10,15,20,30,45].map(v=>`<button class="chip ${mins===v?"on":""}" ${act(()=>{setMins(v);render()})}>${v} mnt</button>`).join("")}</div><p class="muted mt-8">Angka lain? Ubah di kotak Focus Timer. Kamu sudah belajar ${tm} menit hari ini${tm>=mins?" — target hari ini tercapai 🎉":""}.</p><div class="progress-track"><div class="progress-fill" style="width:${Math.min(100,tm/mins*100)}%"></div></div>`)
-  +card(`<h3>${tm>=mins?"Mau nambah?":"Rencana sesi"} <span class="badge">± ${plan.reduce((a,t)=>a+t.min,0)} menit</span></h3>`+(plan.length?plan.map(t=>t.t==="rev"?`<div class="plan-item"><span>🔁</span><b>Review ${t.keys.length} soal yang jatuh tempo</b><span class="muted">± ${t.min} mnt</span></div>`:`<div class="plan-item"><span>${ST(M[t.m],t.s).ic}</span><b>Modul ${t.m+1} · ${ST(M[t.m],t.s).n}</b><span class="muted">± ${t.min} mnt</span></div>`).join("")+`<div class="mt-8">${btn("▶ Mulai sesi",()=>startPlan(buildPlan(want)),"btn-primary")}</div><p class="muted mt-8">Boleh berhenti kapan saja. Langkah yang sudah lulus tersimpan.</p>`:`<p class="muted">Tidak ada langkah atau review yang menunggu. Coba Writing & Diary atau Live Speaking.</p>`))
-  +`<div class="grid-4"><div class="card"><div class="stat-val">${wm}</div><div class="stat-lbl">menit, 7 hari terakhir (perkiraan)</div></div><div class="card"><div class="stat-val">${wd}/7</div><div class="stat-lbl">hari belajar minggu ini</div></div><div class="card"><div class="stat-val">${masteredN()}</div><div class="stat-lbl">soal dikuasai (benar 3 kali)</div></div><div class="card card-click" ${act(()=>go("errbook"))}><div class="stat-val">${openN}</div><div class="stat-lbl">kesalahan belum dikuasai</div></div></div>`
-  +card(`<h3>Aku sekarang bisa...</h3>`+M.map((m,i)=>[m,stepsDone(i)===m.steps.length]).map(([m,d])=>`<div class="sentence-block" style="${d?"":"opacity:.55"}">${d?"✅":"⬜"} ${esc(m.goal)}</div>`).join(""))
-  +card(gn?`<h3>Target waktu</h3><p>Selesai <b>${fmtDate(parseD(gn.end))}</b>. ${gn.late?"Tanggalnya sudah lewat. Tidak apa-apa, geser saja targetnya.":gn.rem?`Dari sisa ${gn.rem} menit, kamu perlu <b>± ${gn.per} menit per hari belajar</b>. Dihitung ulang tiap hari dari sisa, jadi kalau kemarin bolos, angkanya menyesuaikan.`:"Semua langkah selesai."}</p><div class="btn-row">${btn("Atur target",()=>go("target"),"btn-sm")}${gn.per?btn("Pakai "+gn.per+" menit jadi waktu harian",()=>{setMins(gn.per);render()},"btn-sm"):""}</div>`:`<h3>Target waktu</h3><p class="muted">Mau selesai dalam 4 minggu? Geser kalkulator dan lihat berapa menit per hari.</p>${btn("Buka kalkulator",()=>go("target"),"btn-sm")}`)}
+  const stats=`<div class="grid-4"><div class="card"><div class="stat-val">${wm}</div><div class="stat-lbl">minutes, last 7 days (est.)</div></div><div class="card"><div class="stat-val">${wd}/7</div><div class="stat-lbl">study days this week</div></div><div class="card"><div class="stat-val">${masteredN()}</div><div class="stat-lbl">items mastered (3 correct)</div></div><div class="card card-click" ${act(()=>go("errbook"))}><div class="stat-val">${openN}</div><div class="stat-lbl">open mistakes</div></div></div>`;
+  const hd=pos?hero("Today · "+pathName(),"Continue: "+esc(M[pos.m].t),`Module ${pos.m+1} of ${M.length} · step ${pos.s+1}: ${ST(M[pos.m],pos.s).n}. Unfinished steps are saved, so tomorrow you pick up right here.`,`<div class="progress-track"><div class="progress-fill" style="width:${pathPct()}%"></div></div>`):hero("Today · "+pathName(),"Path complete 🎉","Best next steps: review your cards and mistakes, write freely in Writing & Diary, or create a new AI path.");
+  return stats+hd
+  +card(`<h3>${tm>=mins?"Want more?":"Session plan"} <span class="badge">~ ${plan.reduce((a,t)=>a+t.min,0)} min</span></h3><p class="muted">Studied ${tm} min today · session length ${mins} min (change it in the Focus Timer).</p><div class="progress-track mb-12"><div class="progress-fill" style="width:${Math.min(100,tm/mins*100)}%"></div></div>`+(plan.length?plan.map(t=>t.t==="rev"?`<div class="plan-item"><span>🔁</span><b>Review ${t.keys.length} due items</b><span class="muted">~ ${t.min} min</span></div>`:`<div class="plan-item"><span>${ST(M[t.m],t.s).ic}</span><b>Module ${t.m+1} · ${ST(M[t.m],t.s).n}</b><span class="muted">~ ${t.min} min</span></div>`).join("")+`<div class="mt-8">${btn("▶ Start session",()=>startPlan(buildPlan(want)),"btn-primary")}</div><p class="muted mt-8">Stop any time. Steps you pass are saved.</p>`:`<p class="muted">Nothing is waiting. Try Writing & Diary or Live Speaking.</p>`))
+  +(S.uname||S.nameSkip?"":card(`<h3>What's your name?</h3><p class="muted">Your name becomes the app title, for example <b>Dina's Lab</b>.</p><input type="text" id="nm" maxlength="24" placeholder="Your name" onkeydown="if(event.key==='Enter')saveName(this.value)"><div class="btn-row mt-8">${btn("Save",()=>saveName($("#nm").value),"btn-primary btn-sm")}${btn("Later",()=>{S.nameSkip=1;save();render()},"btn-sm")}</div>`))
+  +card(gn?`<h3>Time Target</h3><p>Finish by <b>${fmtDate(parseD(gn.end))}</b>. ${gn.late?"That date has passed. No problem, just move the target.":gn.rem?`From the remaining ${gn.rem} min you need <b>~${gn.per} min per study day</b>. It is recalculated daily from what is left, so a skipped day simply adjusts the number.`:"All steps complete."}</p><div class="btn-row">${btn("Edit target",()=>go("target"),"btn-sm")}${gn.per?btn("Use "+gn.per+" min as daily session",()=>{setMins(gn.per);render()},"btn-sm"):""}</div>`:`<h3>Time Target</h3><p class="muted">Want to finish in 4 weeks? Drag the calculator and see how many minutes a day that takes.</p>${btn("Open calculator",()=>go("target"),"btn-sm")}`)}
 
-/* ---- Jalur ---- */
+/* ---- Path ---- */
 function jalur(){
+  if(aiEmpty())return kursus();
   const M=MODS(),pos=curPos(),c=curCourse();
   const tot=M.reduce((a,m)=>a+m.steps.reduce((b,k)=>b+STEPDEF[k].min,0),0);
-  return hero(c?"Kursus AI · "+c.lv:"Jalur belajar",c?esc(c.topic):"A2 → B1, tema sehari-hari",`${M.length} modul · ± ${tot} menit seluruhnya. Ketuk angka langkah untuk membukanya. `+(c?"Modul dibuat AI saat kamu sampai di sana.":""),`<div class="progress-track"><div class="progress-fill" style="width:${pathPct()}%"></div></div><div class="level-pills">${btn("Ganti jalur",()=>go("kursus"),"btn-sm")}</div>`)
+  const can=card(`<h3 style="cursor:pointer" ${act(()=>{U.can=!U.can;render()})}>🏁 I can now… ${U.can?"▾":"▸"}</h3>`+(U.can?M.map((m,i)=>`<div class="sentence-block" style="${stepsDone(i)===m.steps.length?"":"opacity:.55"}">${stepsDone(i)===m.steps.length?"✅":"⬜"} ${esc(m.goal)}</div>`).join(""):'<p class="muted">The goals you unlock as you finish each module.</p>'));
+  return hero(c?"AI Path · "+c.lv:"Built-in Path",c?esc(c.topic):"A2 → B1 · Everyday English",`${M.length} modules · ~${tot} min in total. Tap a step number to open it.`+(c?" Modules are generated by AI when you reach them.":""),`<div class="progress-track"><div class="progress-fill" style="width:${pathPct()}%"></div></div>`+(c?`<div class="level-pills">${btn("Manage AI paths",()=>go("kursus"),"btn-sm")}</div>`:""))
+  +can
   +M.map((m,i)=>{const st=modStat(m),dn=stepsDone(i),n=m.steps.length,cur=pos&&pos.m===i,pm=Math.round(st.mastered/st.n*100),pt=Math.round(st.trained/st.n*100);
-    return card(`<div class="btn-row"><span class="badge badge-primary">${m.lv}</span><span class="badge">Modul ${i+1}</span>${cur?'<span class="badge badge-warn">Berikutnya</span>':""}${!m.ready?'<span class="badge">Belum dibuat</span>':""}${dn===n?'<span class="badge badge-success">Semua langkah selesai</span>':""}</div><h3 class="mt-8">${esc(m.t)}</h3><div class="muted">${esc(m.goal)}</div>${m.ready?"":`<div class="muted">Fokus: ${esc(m.focus||"")}</div>`}
+    return card(`<div class="btn-row"><span class="badge badge-primary">${m.lv}</span><span class="badge">Module ${i+1}</span>${cur?'<span class="badge badge-warn">Up next</span>':""}${!m.ready?'<span class="badge">Not generated yet</span>':""}${dn===n?'<span class="badge badge-success">All steps done</span>':""}</div><h3 class="mt-8">${esc(m.t)}</h3><div class="muted">${esc(m.goal)}</div>${m.ready?"":`<div class="muted">Focus: ${esc(m.focus||"")}</div>`}
     <div class="dots">${m.steps.map((k,s)=>`<span class="dot ${stepDone(i,s)?"done":cur&&pos.s===s?"now":""}" title="${esc(STEPDEF[k].n)}" ${act(()=>openFrom(i,s))}>${s+1}</span>`).join("")}</div>
-    <div class="bar2"><i class="b1" style="width:${pt}%"></i><i class="b2" style="width:${pm}%"></i></div><div class="muted mt-8">Dikuasai ${pm}% · sudah dicoba ${pt}%. Persen dikuasai naik lewat review di hari-hari berikutnya.</div>
-    <div class="btn-row mt-8">${btn(dn===n?"Ulang dari awal":"Lanjut dari sini",()=>{S.fm=i;save();openFrom(i,dn===n?0:m.steps.findIndex((_,s)=>!stepDone(i,s)))},"btn-primary btn-sm")}${m.ready?btn(U.gn===i?"Tutup catatan":"Catatan grammar",()=>{U.gn=U.gn===i?-1:i;render()},"btn-sm"):""}</div>${U.gn===i&&m.ready?`<div class="sentence-block mt-8">${md(m.g)}</div>`:""}`)}).join("")}
+    <div class="bar2"><i class="b1" style="width:${pt}%"></i><i class="b2" style="width:${pm}%"></i></div><div class="muted mt-8">Mastered ${pm}% · tried ${pt}%. Mastery grows through reviews on later days.</div>
+    <div class="btn-row mt-8">${btn(dn===n?"Start over":"Continue from here",()=>{S.fm=i;save();openFrom(i,dn===n?0:m.steps.findIndex((_,s)=>!stepDone(i,s)))},"btn-primary btn-sm")}${m.ready?btn(U.gn===i?"Hide notes":"Grammar notes",()=>{U.gn=U.gn===i?-1:i;render()},"btn-sm"):""}</div>${U.gn===i&&m.ready?`<div class="sentence-block mt-8">${md(m.g)}</div>`:""}`)}).join("")}
 
-/* ---- Langkah ---- */
+/* ---- Step ---- */
 const wrCfg=(m,k)=>k==="retell"?m.rt:m.wr;
 function wrCheck(cfg,txt){const t=txt.replace(/[’‘]/g,"'"),words=(t.match(/[A-Za-z']+/g)||[]).length;
   const rs=(cfg.ch||[]).map(c=>{let n=0;try{n=(t.match(new RegExp(c[0],"gi"))||[]).length}catch(e){n=1}return[c[1],n>=c[2],c[2]>1?n+"/"+c[2]:""]});
   return{words,rs,ok:words>=cfg.min&&rs.every(r=>r[1])}}
-function wrHtml(cfg,txt){const c=wrCheck(cfg,txt);return `<span class="badge ${c.words>=cfg.min?"badge-success":"badge-warn"}">${c.words}/${cfg.min} kata</span> `+c.rs.map(r=>`<span class="badge ${r[1]?"badge-success":"badge-warn"}">${r[1]?"✓":"○"} ${esc(r[0])} ${r[2]}</span>`).join(" ")}
-function wrSaveBtn(cfg,txt){const c=wrCheck(cfg,txt);if(!c.ok)return'<span class="muted">Lengkapi syarat di atas dulu.</span>';
-  if(U.needAI&&!(U.fb||U.aiFail))return'<span class="muted">Kirim ke AI dulu untuk dikoreksi, lalu tombol selesai muncul.</span>';
-  return btn("Simpan tulisan dan selesai ✓",()=>{S.diary.unshift({date:today(),text:U.draft,fb:U.fb||""});S.diary=S.diary.slice(0,30);finishStep(1)},"btn-primary")}
+function wrHtml(cfg,txt){const c=wrCheck(cfg,txt);return `<span class="badge ${c.words>=cfg.min?"badge-success":"badge-warn"}">${c.words}/${cfg.min} words</span> `+c.rs.map(r=>`<span class="badge ${r[1]?"badge-success":"badge-warn"}">${r[1]?"✓":"○"} ${esc(r[0])} ${r[2]}</span>`).join(" ")}
+function wrSaveBtn(cfg,txt){const c=wrCheck(cfg,txt);if(!c.ok)return'<span class="muted">Meet the requirements above first.</span>';
+  if(U.needAI&&!(U.fb||U.aiFail))return'<span class="muted">Send it to AI for correction first, then the finish button appears.</span>';
+  return btn("Save and finish ✓",()=>{S.diary.unshift({date:today(),text:U.draft,fb:U.fb||""});S.diary=S.diary.slice(0,30);finishStep(1)},"btn-primary")}
 function wrUpd(el){U.draft=el.value;const m=MODS()[U.m],cfg=wrCfg(m,m.steps[U.s]);$("#wrst").innerHTML=wrHtml(cfg,U.draft);$("#wrfin").innerHTML=wrSaveBtn(cfg,U.draft)}
 const nt=s=>norm(s).replace(/\b(i|you|he|she|we|they|it|that|there) d\b/g,"$1 would").replace(/\blet s\b/g,"let us");
 const hasTarget=(txt,t)=>{const core=nt(String(t).split(/\.\.\.|…|\.\./)[0]);return core.length>=3&&(" "+nt(txt)+" ").includes(" "+core+" ")};
-function genScreen(m){return card(`<h3>Modul ini belum dibuat</h3><p>${esc(m.goal)}</p><p class="muted">Fokus: ${esc(m.focus||"")}. AI membuat dialog, bacaan, soal, dan skenario roleplay untuk modul ini, lalu memeriksanya sebelum disimpan. Biasanya 20 sampai 60 detik.</p>`+(U.gen?`<p><b>⏳ ${esc(U.gmsg||"Membuat…")}</b></p>`:btn("Buat modul sekarang",()=>genModuleUI(U.m),"btn-primary"))+(U.gerr?`<p style="color:var(--danger)">${esc(U.gerr)}</p>`:""))}
-async function genModuleUI(mi){const mine=U,c=curCourse();mine.gen=1;mine.gerr="";mine.gmsg="Menyiapkan…";render();
+function genScreen(m){return card(`<h3>This module hasn't been generated yet</h3><p>${esc(m.goal)}</p><p class="muted">Focus: ${esc(m.focus||"")}. AI writes the dialogue, reading, exercises and roleplay scenario for this module, then the app checks them before saving. This usually takes 20 to 60 seconds.</p>`+(U.gen?`<p><b>⏳ ${esc(U.gmsg||"Working…")}</b></p>`:btn("Generate module now",()=>genModuleUI(U.m),"btn-primary"))+(U.gerr?`<p style="color:var(--danger)">${esc(U.gerr)}</p>`:""))}
+async function genModuleUI(mi){const mine=U,c=curCourse();mine.gen=1;mine.gerr="";mine.gmsg="Getting ready…";render();
   try{await makeModule(c,mi,msg=>{mine.gmsg=msg;if(V==="step"&&U===mine)render()});mine.it=null}catch(e){mine.gerr=e.message}
   mine.gen=0;if(U===mine)render()}
 function step(){
   const M=MODS(),m=M[U.m],s=U.s,T=ST(m,s),k=m.steps[s];
-  const head=btn("‹ Keluar",()=>go(U.from==="jalur"?"jalur":"home"),"btn-sm")
-    +hero(`Modul ${U.m+1} dari ${M.length} · ${m.lv}`,esc(m.t),m.ready?`Langkah ${s+1}/${m.steps.length}: ${T.ic} ${T.n} · ± ${T.min} menit. ${T.how}`:"Modul ini perlu dibuat dulu oleh AI.",`<div class="dots">${m.steps.map((x,j)=>`<span class="dot ${stepDone(U.m,j)?"done":j===s?"now":""}">${j+1}</span>`).join("")}</div>`);
+  const head=btn("‹ Exit",()=>go(U.from==="jalur"?"jalur":"home"),"btn-sm")
+    +hero(`Module ${U.m+1} of ${M.length} · ${m.lv}`,esc(m.t),m.ready?`Step ${s+1}/${m.steps.length}: ${T.ic} ${T.n} · ~${T.min} min. ${T.how}`:"This module needs to be generated by AI first.",`<div class="dots">${m.steps.map((x,j)=>`<span class="dot ${stepDone(U.m,j)?"done":j===s?"now":""}">${j+1}</span>`).join("")}</div>`);
   if(!m.ready)return head+genScreen(m);
   if(!U.it){U.it=mkItems(m,s)}
   const last=!(U.plan&&U.plan.length);
   const retry=()=>{U.a={};U.ord={};U.it=null;render()};
-  const foot=()=>{const n=U.it.length,a=U.a||{},an=Object.keys(a).length;if(an<n)return `<p class="muted">${an}/${n} terjawab</p>`;
+  const foot=()=>{const n=U.it.length,a=U.a||{},an=Object.keys(a).length;if(an<n)return `<p class="muted">${an}/${n} answered</p>`;
     const ok=Object.values(a).filter(x=>x.ok).length,sc=ok/n,need=Math.ceil(T.pass*n-1e-9);
-    return sc>=T.pass?card(`<b>${ok}/${n} benar ✅</b><div class="mt-8">${btn(last?"Selesai ✓":"Lanjut ▶",()=>finishStep(sc),"btn-primary")}</div>`):card(`<b>${ok}/${n} benar.</b> Perlu minimal ${need}. Yang salah sudah masuk Buku Kesalahan.<div class="mt-8">${btn("Ulangi langkah ini",retry,"btn-primary")}</div>`)};
+    return sc>=T.pass?card(`<b>${ok}/${n} correct ✅</b><div class="mt-8">${btn(last?"Done ✓":"Next ▶",()=>finishStep(sc),"btn-primary")}</div>`):card(`<b>${ok}/${n} correct.</b> You need at least ${need}. Wrong answers are now in your Mistake Book.<div class="mt-8">${btn("Retry this step",retry,"btn-primary")}</div>`)};
   const qs=(title)=>card(`<h3>${title}</h3>`+U.it.map((q,j)=>question(q,"q"+j)).join(""))+foot();
-  const note=card(`<h3 style="cursor:pointer" ${act(()=>{U.gn=!U.gn;render()})}>📘 Catatan grammar ${U.gn?"▾":"▸"}</h3>${U.gn?`<p>${md(m.g)}</p>`:""}`);
+  const note=card(`<h3 style="cursor:pointer" ${act(()=>{U.gn=!U.gn;render()})}>📘 Grammar notes ${U.gn?"▾":"▸"}</h3>${U.gn?`<p>${md(m.g)}</p>`:""}`);
   let body="";
-  if(k==="dlg")body=card(`<h3>Fokus modul ini</h3><p>${md(m.g)}</p>`)+card(`<h3>Dialog</h3><div class="btn-row">${btn("▶ Putar dialog",()=>window.speechSynthesis?playLines(m.dlg):alert("Browser ini tidak mendukung suara."),"btn-primary")}${btn(U.tr?"Sembunyikan arti":"Lihat arti",()=>{U.tr=!U.tr;render()})}</div><div class="mt-8">${dialog([0,0,0,m.dlg],U.tr)}</div>`)+qs("Cek pemahaman");
-  else if(k==="phr")body=card(`<h3>${m.phr.length} frasa</h3>`+m.phr.map(p=>`<div class="sentence-block"><b>${esc(p[0])}</b> <span style="float:right">${spk(p[0])}</span><div class="sentence-id">${esc(p[1])}</div><div class="mt-8">${esc(p[2])} ${spk(p[2])}</div><div class="muted">${esc(p[3])}</div></div>`).join(""))+qs("Cek frasa");
-  else if(k==="dict")body=qs("Dikte");
-  else if(k==="read")body=card(`<h3>${esc(m.rd.title)}</h3><div class="btn-row">${btn("▶ Putar bacaan",()=>window.speechSynthesis?playLines(m.rd.s.map(x=>["A",x[0]])):alert("Browser ini tidak mendukung suara."),"btn-primary btn-sm")}${btn(U.tr?"Sembunyikan arti":"Lihat arti",()=>{U.tr=!U.tr;render()},"btn-sm")}</div><div class="mt-8">${m.rd.s.map(x=>`<div class="sentence-block">${esc(x[0])}${U.tr?`<div class="sentence-id">${esc(x[1])}</div>`:""}</div>`).join("")}</div>`+((m.rd.words||[]).length?`<h3 class="mt-8">Kata penting</h3>`+m.rd.words.map(w=>`<div class="sentence-block"><b>${esc(w[0])}</b> ${spk(w[0])} <span class="muted">· ${esc(w[1])}</span></div>`).join(""):""))+qs("Cek bacaan");
+  if(k==="dlg")body=card(`<h3>Focus of this module</h3><p>${md(m.g)}</p>`)+card(`<h3>Dialogue</h3><div class="btn-row">${btn("▶ Play dialogue",()=>window.speechSynthesis?playLines(m.dlg):noSpeech(),"btn-primary")}${btn(U.tr?"Hide translation":"Show translation",()=>{U.tr=!U.tr;render()})}</div><div class="mt-8">${dialog([0,0,0,m.dlg],U.tr)}</div>`)+qs("Comprehension check");
+  else if(k==="phr")body=card(`<h3>${m.phr.length} phrases</h3>`+m.phr.map(p=>`<div class="sentence-block"><b>${esc(p[0])}</b> <span style="float:right">${spk(p[0])}</span><div class="sentence-id">${esc(p[1])}</div><div class="mt-8">${esc(p[2])} ${spk(p[2])}</div><div class="muted">${esc(p[3])}</div></div>`).join(""))+qs("Phrase check");
+  else if(k==="dict")body=qs("Dictation");
+  else if(k==="read")body=card(`<h3>${esc(m.rd.title)}</h3><div class="btn-row">${btn("▶ Play reading",()=>window.speechSynthesis?playLines(m.rd.s.map(x=>["A",x[0]])):noSpeech(),"btn-primary btn-sm")}${btn(U.tr?"Hide translation":"Show translation",()=>{U.tr=!U.tr;render()},"btn-sm")}</div><div class="mt-8">${m.rd.s.map(x=>`<div class="sentence-block">${esc(x[0])}${U.tr?`<div class="sentence-id">${esc(x[1])}</div>`:""}</div>`).join("")}</div>`+((m.rd.words||[]).length?`<h3 class="mt-8">Key words</h3>`+m.rd.words.map(w=>`<div class="sentence-block"><b>${esc(w[0])}</b> ${spk(w[0])} <span class="muted">· ${esc(w[1])}</span></div>`).join(""):""))+qs("Reading check");
   else if(k==="fill"||k==="tr"||k==="ord")body=note+qs(T.n);
   else if(k==="wr"||k==="retell"){const cfg=wrCfg(m,k),d=U.draft||"";U.needAI=k==="retell"&&!!S.key;
-    const aiBtn=S.key?btn(U.busy?"Mengecek…":(U.needAI?"Kirim ke AI untuk dikoreksi":"Koreksi AI (opsional)"),async()=>{if(!U.draft||!U.draft.trim()||U.busy)return;U.busy=1;const mine=U;render();try{const r=await aiCorrect(mine.draft,k==="retell"?"Ceritakan ulang":"Tulisan");mine.fb=r.raw;mine.nfix=r.fixes.length}catch(e){mine.aiFail=1;alert("AI gagal: "+e.message+". Kamu tetap boleh menyelesaikan langkah ini.")}mine.busy=0;if(V==="step"&&U===mine)render()},"btn-sm"):"";
-    body=note+(k==="retell"?card(`<h3 style="cursor:pointer" ${act(()=>{U.rd=!U.rd;render()})}>📖 Lihat bacaan lagi ${U.rd?"▾":"▸"}</h3>${U.rd?m.rd.s.map(x=>`<div class="sentence-block">${esc(x[0])}</div>`).join(""):'<p class="muted">Coba ceritakan dulu tanpa melihat.</p>'}`):"")
-      +card(`<h3>${esc(cfg.p)}</h3><textarea id="wr" rows="7" placeholder="Tulis di sini..." oninput="wrUpd(this)">${esc(d)}</textarea><div id="wrst" class="mt-8">${wrHtml(cfg,d)}</div><div class="btn-row mt-8"><span id="wrfin">${wrSaveBtn(cfg,d)}</span>${aiBtn}</div>${U.fb?`<div class="sentence-block mt-8" style="white-space:pre-wrap">${esc(U.fb)}</div><p class="muted">${U.nfix?"📕 "+U.nfix+" kesalahan masuk Buku Kesalahan.":""}</p>`:""}${cfg.ex?`<details class="mt-8"><summary class="muted">Contoh (jangan disalin, ya)</summary><p>${esc(cfg.ex)}</p></details>`:""}`)+(S.key?"":`<p class="muted">Isi API key Gemini di Atur kalau mau tulisanmu dikoreksi AI.</p>`)}
+    const aiBtn=S.key?btn(U.busy?"Checking…":(U.needAI?"Send to AI for correction":"AI correction (optional)"),async()=>{if(!U.draft||!U.draft.trim()||U.busy)return;U.busy=1;const mine=U;render();try{const r=await aiCorrect(mine.draft,k==="retell"?"Retell":"Writing");mine.fb=r.raw;mine.nfix=r.fixes.length}catch(e){mine.aiFail=1;alert("AI failed: "+e.message+". You can still finish this step.")}mine.busy=0;if(V==="step"&&U===mine)render()},"btn-sm"):"";
+    body=note+(k==="retell"?card(`<h3 style="cursor:pointer" ${act(()=>{U.rd=!U.rd;render()})}>📖 Show the reading again ${U.rd?"▾":"▸"}</h3>${U.rd?m.rd.s.map(x=>`<div class="sentence-block">${esc(x[0])}</div>`).join(""):'<p class="muted">Try retelling it first without looking.</p>'}`):"")
+      +card(`<h3>${esc(cfg.p)}</h3><textarea id="wr" rows="7" placeholder="Write here..." oninput="wrUpd(this)">${esc(d)}</textarea><div id="wrst" class="mt-8">${wrHtml(cfg,d)}</div><div class="btn-row mt-8"><span id="wrfin">${wrSaveBtn(cfg,d)}</span>${aiBtn}</div>${U.fb?`<div class="sentence-block mt-8" style="white-space:pre-wrap">${esc(U.fb)}</div><p class="muted">${U.nfix?"📕 "+U.nfix+" mistakes added to your Mistake Book.":""}</p>`:""}${cfg.ex?`<details class="mt-8"><summary class="muted">Example (don't copy it)</summary><p>${esc(cfg.ex)}</p></details>`:""}`)+(S.key?"":`<p class="muted">Add your Gemini API key in Settings to get AI corrections.</p>`)}
   else if(k==="role"){const rp=m.rp,msgs=U.rm=U.rm||[{role:"model",text:rp.opening}],users=msgs.filter(x=>x.role==="user"),used=rp.targets.map(t=>[t,users.some(u=>hasTarget(u.text,t))]),nu=used.filter(x=>x[1]).length,ok=(users.length>=5&&nu>=Math.min(2,rp.targets.length))||users.length>=8;
     const send=async()=>{const t=$("#rpi").value.trim();if(!t||U.busy)return;msgs.push({role:"user",text:t});U.busy=1;const mine=U;render();
       try{const reply=await ai(`You are role-playing with an Indonesian learner at CEFR level ${m.lv}. You play: ${rp.role}. Scene: ${rp.scene}. Talk like a real person: contractions, react first, 1-2 short sentences at ${m.lv} level, at most one question, no emojis or lists. Create natural chances for the learner to use: ${rp.targets.join(" / ")}. If the learner starts with HELP:, answer in casual Indonesian. Only when their last message has a real mistake, add a new line starting with "✏️" followed by ONLY the corrected version of the learner's sentence, then " :: " and a very short reason in casual Indonesian.`,[{role:"user",parts:[{text:"(start)"}]}].concat(msgs.map(x=>({role:x.role,parts:[{text:x.text}]}))));
         msgs.push({role:"model",text:reply});const fx=reply.split("✏️")[1];if(fx){const p=fx.split("\n")[0].split("::"),c=p[0].trim().replace(/^["“”]+|["“”]+$/g,"");if(c&&c.length<250&&norm(c)!==norm(t))track({t:"x",s:t,a:c,w:(p[1]||"").trim()},false,{k:"s"+hash(norm(t)),src:"Roleplay"})}}
-      catch(e){msgs.pop();alert("AI gagal: "+e.message)}mine.busy=0;if(V==="step"&&U===mine)render()};
-    body=card(`<h3>Skenario</h3><p>${esc(rp.scene)}</p><p class="muted">Kamu ngobrol dengan: ${esc(rp.role)}. Balas minimal 5 kali dan pakai minimal 2 kalimat target. Awali dengan HELP: kalau macet.</p><div>${used.map(x=>`<span class="badge ${x[1]?"badge-success":"badge-warn"}">${x[1]?"✓":"○"} ${esc(x[0])}</span>`).join(" ")}</div>`)
-      +(S.key?card(`<div class="chat-box" id="chat">${msgs.map(x=>{const [main,...fb]=x.text.split("✏️");return `<div class="msg ${x.role==="user"?"msg-user":"msg-ai"}">${esc(main)}${fb.length?`<div class="msg-feedback">✏️ ${esc(fb.join("").replace("::","—"))}</div>`:""}${x.role==="model"?" "+btn("🔊",()=>say(main),"btn-sm"):""}</div>`}).join("")}${U.busy?'<div class="msg msg-ai">…</div>':""}</div><input type="text" id="rpi" placeholder="Balas dalam bahasa Inggris" onkeydown="if(event.key==='Enter')ACT[${ACT.push(send)-1}]()"><div class="btn-row mt-8">${btn("Kirim",send,"btn-primary")}<span class="muted">${users.length} balasan · ${nu}/${rp.targets.length} target dipakai</span></div>`):noKey())
-      +(ok?card(`<b>Skenario selesai ✅</b><div class="mt-8">${btn(last?"Selesai ✓":"Lanjut ▶",()=>finishStep(1),"btn-primary")}</div>`):"")}
-  else if(k==="rev")body=qs("Cek akhir: soal campuran");
+      catch(e){msgs.pop();alert("AI failed: "+e.message)}mine.busy=0;if(V==="step"&&U===mine)render()};
+    body=card(`<h3>Scenario</h3><p>${esc(rp.scene)}</p><p class="muted">You're talking with: ${esc(rp.role)}. Reply at least 5 times and use at least 2 target phrases. Start a message with HELP: if you get stuck (AI answers in Indonesian).</p><div>${used.map(x=>`<span class="badge ${x[1]?"badge-success":"badge-warn"}">${x[1]?"✓":"○"} ${esc(x[0])}</span>`).join(" ")}</div>`)
+      +(S.key?card(`<div class="chat-box" id="chat">${msgs.map(x=>{const [main,...fb]=x.text.split("✏️");return `<div class="msg ${x.role==="user"?"msg-user":"msg-ai"}">${esc(main)}${fb.length?`<div class="msg-feedback">✏️ ${esc(fb.join("").replace("::","—"))}</div>`:""}${x.role==="model"?" "+btn("🔊",()=>say(main),"btn-sm"):""}</div>`}).join("")}${U.busy?'<div class="msg msg-ai">…</div>':""}</div><input type="text" id="rpi" placeholder="Reply in English" onkeydown="if(event.key==='Enter')ACT[${ACT.push(send)-1}]()"><div class="btn-row mt-8">${btn("Send",send,"btn-primary")}<span class="muted">${users.length} replies · ${nu}/${rp.targets.length} target phrases used</span></div>`):noKey())
+      +(ok?card(`<b>Scenario complete ✅</b><div class="mt-8">${btn(last?"Done ✓":"Next ▶",()=>finishStep(1),"btn-primary")}</div>`):"")}
+  else if(k==="rev")body=qs("Final check: mixed questions");
   return head+body}
 
 /* ---- Review ---- */
 function review(){
   const L=U.rv||[];
   const back=()=>{const plan=U.plan||[],t=plan.shift();if(t)runTask(t,plan,U.from);else go(U.from==="exam"?"errbook":"home")};
-  if(!L.length)return hero("Review","Tidak ada yang perlu direview","Mantap. Lanjut ke langkah berikutnya atau latihan bebas.")+card(btn("Kembali",back,"btn-primary"));
+  if(!L.length)return hero("Review","Nothing to review","Great. Move on to the next step or free practice.")+card(btn("Back",back,"btn-primary"));
   const i=U.i||0;
   if(i>=L.length){if(!U.cred){U.cred=1;S.log[today()]=(S.log[today()]||0)+(U.time||Math.max(1,Math.round(L.length*.4)));save()}
-    return hero("Review selesai",`${U.ok||0} dari ${L.length} benar`,"Yang benar jadwalnya diundur. Yang salah muncul lagi besok.")+card(btn(U.plan&&U.plan.length?"Lanjut ▶":"Selesai ✓",back,"btn-primary"))}
+    return hero("Review done",`${U.ok||0} of ${L.length} correct`,"Correct ones are pushed further out. Wrong ones come back tomorrow.")+card(btn(U.plan&&U.plan.length?"Next ▶":"Done ✓",back,"btn-primary"))}
   const k=L[i],m=S.mem[k];if(!m){U.i=i+1;return review()}
   const q=Object.assign({},m.q,{_k:k}),r=(U.a||{})["rv"+i];
-  return btn("‹ Keluar",()=>go(U.from==="exam"?"errbook":"home"),"btn-sm")+hero("Review",`Soal ${i+1} dari ${L.length}`,"Jawab dari ingatan. Hasilnya menentukan kapan soal ini muncul lagi.")
-    +card(`<span class="badge">${esc(m.src||"")}</span>`+question(q,"rv"+i,ok=>{if(ok)U.ok=(U.ok||0)+1})+(r?`<div class="mt-8">${btn("Berikutnya →",()=>{U.i=i+1;render()},"btn-primary")}</div>`:""))}
+  return btn("‹ Exit",()=>go(U.from==="exam"?"errbook":"home"),"btn-sm")+hero("Review",`Question ${i+1} of ${L.length}`,"Answer from memory. The result decides when this question returns.")
+    +card(`<span class="badge">${esc(m.src||"")}</span>`+question(q,"rv"+i,ok=>{if(ok)U.ok=(U.ok||0)+1})+(r?`<div class="mt-8">${btn("Next →",()=>{U.i=i+1;render()},"btn-primary")}</div>`:""))}
 
-/* ---- Buku Kesalahan ---- */
-const qShow=q=>q.t==="m"?q.q:q.t==="f"?q.q:q.t==="x"?q.s:q.t==="o"?"Susun: "+String(q.a).split("|")[0]:q.t==="d"?"Dikte: "+q.a:q.t==="t"?q.q:q.q||"";
+/* ---- Mistake Book ---- */
+const qShow=q=>q.t==="m"?q.q:q.t==="f"?q.q:q.t==="x"?q.s:q.t==="o"?"Order: "+String(q.a).split("|")[0]:q.t==="d"?"Dictation: "+q.a:q.t==="t"?q.q:q.q||"";
 const qAns=q=>q.t==="m"?q.o[q.a]:String(q.a).split("|")[0];
 function errbook(){
   const all=Object.keys(S.mem).filter(k=>S.mem[k].w>0),op=openErr(),fx=all.filter(k=>S.mem[k].box>=3),dq=dueKeys(),
     wk=[0,1,2,3].map(w=>{let n=0;for(let i=w*7;i<w*7+7;i++)n+=S.wlog[addDays(-i)]||0;return n}),mx=Math.max(1,...wk),
     show=all.sort((a,b)=>(S.mem[b].last||"")<(S.mem[a].last||"")?-1:1).slice(0,U.all?500:25);
-  return hero("Buku Kesalahan",`${op.length} yang masih perlu diperkuat`,`Setiap jawaban salah (di soal mana pun, dikoreksi AI, atau percakapan) masuk ke sini dan muncul lagi sebagai review. ${fx.length} sudah dikuasai.`)
-  +card(`<div class="btn-row">${btn("Review yang jatuh tempo ("+dq.length+")",()=>nav("review",{rv:dq.slice(0,15),i:0,ok:0,from:"exam"}),dq.length?"btn-primary":"")}${btn("Latih 10 kesalahan terbuka",()=>nav("review",{rv:op.slice(0,10),i:0,ok:0,from:"exam"}),op.length?"":"")}</div>`)
-  +card(`<h3>Tren: jumlah jawaban salah per minggu</h3>`+["Minggu ini","1 minggu lalu","2 minggu lalu","3 minggu lalu"].map((l,i)=>`<div class="btn-row" style="flex-wrap:nowrap;margin-bottom:6px"><span class="muted" style="width:110px">${l}</span><div class="bar2" style="flex:1"><i class="b2" style="width:${wk[i]/mx*100}%"></i></div><b style="width:28px;text-align:right">${wk[i]}</b></div>`).join("")+`<p class="muted">Lebih banyak latihan bisa membuat angka naik dulu. Yang penting angkanya turun seiring minggu.</p>`)
+  return hero("Mistake Book",`${op.length} still need practice`,`Every wrong answer (in any exercise, AI correction or conversation) lands here and returns as a review. ${fx.length} mastered so far.`)
+  +card(`<div class="btn-row">${btn("Review due items ("+dq.length+")",()=>nav("review",{rv:dq.slice(0,15),i:0,ok:0,from:"exam"}),dq.length?"btn-primary":"")}${btn("Practice 10 open mistakes",()=>nav("review",{rv:op.slice(0,10),i:0,ok:0,from:"exam"}),op.length?"":"")}</div>`)
+  +card(`<h3>Trend: wrong answers per week</h3>`+["This week","1 week ago","2 weeks ago","3 weeks ago"].map((l,i)=>`<div class="btn-row" style="flex-wrap:nowrap;margin-bottom:6px"><span class="muted" style="width:110px">${l}</span><div class="bar2" style="flex:1"><i class="b2" style="width:${wk[i]/mx*100}%"></i></div><b style="width:28px;text-align:right">${wk[i]}</b></div>`).join("")+`<p class="muted">More practice can make the number rise at first. What matters is that it falls over the weeks.</p>`)
   +(show.length?show.map(k=>{const m=S.mem[k],q=m.q,mod=findMod(k);
-    return card(`<div class="btn-row"><span class="badge">${esc(m.src||"")}</span><span class="badge ${m.box>=3?"badge-success":"badge-warn"}">${m.box>=3?"Dikuasai":"Perlu diperkuat"}</span><span class="muted">salah ${m.w}× · muncul lagi ${m.due}</span></div><p class="mt-8">${esc(qShow(q))}</p><div class="sentence-id">Jawaban: ${esc(qAns(q))}</div>${q.w?`<div class="muted">${esc(q.w)}</div>`:""}${mod&&mod.g?`<div class="mt-8">${btn(U.ex===k?"Tutup catatan":"Lihat catatan grammar",()=>{U.ex=U.ex===k?null:k;render()},"btn-sm")}</div>${U.ex===k?`<div class="sentence-block mt-8">${md(mod.g)}</div>`:""}`:""}`)}).join("")+(all.length>25&&!U.all?card(btn("Tampilkan semua ("+all.length+")",()=>{U.all=1;render()},"btn-sm")):""):card("<b>Belum ada kesalahan tercatat.</b><p class='muted'>Begitu kamu salah menjawab, soalnya muncul di sini dengan jawaban yang benar.</p>"))}
+    return card(`<div class="btn-row"><span class="badge">${esc(m.src||"")}</span><span class="badge ${m.box>=3?"badge-success":"badge-warn"}">${m.box>=3?"Mastered":"Needs work"}</span><span class="muted">wrong ${m.w}× · next review ${m.due}</span></div><p class="mt-8">${esc(qShow(q))}</p><div class="sentence-id">Answer: ${esc(qAns(q))}</div>${q.w?`<div class="muted">${esc(q.w)}</div>`:""}${mod&&mod.g?`<div class="mt-8">${btn(U.ex===k?"Hide grammar notes":"Show grammar notes",()=>{U.ex=U.ex===k?null:k;render()},"btn-sm")}</div>${U.ex===k?`<div class="sentence-block mt-8">${md(mod.g)}</div>`:""}`:""}`)}).join("")+(all.length>25&&!U.all?card(btn("Show all ("+all.length+")",()=>{U.all=1;render()},"btn-sm")):""):card("<b>No mistakes recorded yet.</b><p class='muted'>As soon as you answer something wrong, it shows up here with the correct answer.</p>"))}
 
-/* ---- Target waktu ---- */
+/* ---- Time Target ---- */
 function tgUpd(){const rem=remMin(),w=+$("#tgW").value,d=+$("#tgD").value,pm=+$("#tgP").value;
   $("#tgWv").textContent=w;$("#tgDv").textContent=d;$("#tgPv").textContent=pm;
-  $("#tgR").textContent=rem?"± "+Math.ceil(rem/(w*d))+" menit per hari belajar":"Semua langkah selesai 🎉";
+  $("#tgR").textContent=rem?"~ "+Math.ceil(rem/(w*d))+" min per study day":"All steps complete 🎉";
   const sd2=Math.ceil(rem/pm),end=new Date();end.setDate(end.getDate()+Math.ceil(sd2/d*7));
-  $("#tgR2").textContent=rem?"Selesai sekitar "+fmtDate(end)+" ("+Math.ceil(sd2/d*10)/10+" minggu)":"Semua langkah selesai 🎉"}
+  $("#tgR2").textContent=rem?"Done around "+fmtDate(end)+" ("+Math.ceil(sd2/d*10)/10+" weeks)":"All steps complete 🎉"}
 function tgSave(){S.goal=Object.assign(S.goal||{},{weeks:+$("#tgW").value,dpw:+$("#tgD").value,pm:+$("#tgP").value});save()}
 function target(){
   const rem=remMin(),g=S.goal||{},w=g.weeks||4,d=g.dpw||6,pm=g.pm||20,gn=goalNow();
-  return hero("Target waktu","Berapa menit sehari?","Geser slider untuk melihat hitungannya. Angkanya menghitung sisa langkah di jalur aktif ("+esc(pathName())+"). Ini ukuran menyelesaikan materi di app, bukan jaminan level sungguhan.")
-  +card(`<h3>Sisa belajar: ± ${rem} menit <span class="badge">${(rem/60).toFixed(1)} jam</span></h3><p class="muted">Sudah termasuk ± 15% untuk review.</p>`)
-  +card(`<h3>1. Aku mau selesai dalam...</h3><label>Jangka waktu: <b id="tgWv">${w}</b> minggu</label><input type="range" id="tgW" min="1" max="16" value="${w}" oninput="tgUpd()" onchange="tgSave()"><label>Hari belajar per minggu: <b id="tgDv">${d}</b></label><input type="range" id="tgD" min="1" max="7" value="${d}" oninput="tgUpd()" onchange="tgSave()"><div class="big mt-8" id="tgR"></div><div class="btn-row mt-8">${btn("Pasang target ini",()=>{tgSave();S.goal.end=addDays(S.goal.weeks*7);save();render()},"btn-primary btn-sm")}${btn("Pakai jadi waktu sesi harian",()=>{setMins(Math.max(5,Math.ceil(remMin()/(+$("#tgW").value*+$("#tgD").value))));alert("Waktu sesi harian: "+S.mins+" menit.")},"btn-sm")}</div>`)
-  +card(`<h3>2. Aku cuma punya waktu...</h3><label>Menit per hari belajar: <b id="tgPv">${pm}</b></label><input type="range" id="tgP" min="5" max="90" step="5" value="${pm}" oninput="tgUpd()" onchange="tgSave()"><div class="big mt-8" id="tgR2"></div><div class="mt-8">${btn("Pakai jadi waktu sesi harian",()=>{setMins(+$("#tgP").value);alert("Waktu sesi harian: "+S.mins+" menit.")},"btn-sm")}</div>`)
-  +(gn?card(`<h3>Targetmu saat ini</h3><p>Selesai <b>${fmtDate(parseD(gn.end))}</b>. ${gn.late?"Tanggalnya sudah lewat, geser saja di atas.":gn.rem?"Perlu <b>± "+gn.per+" menit per hari belajar</b> dari sisa sekarang.":"Semua langkah selesai."}</p>${btn("Hapus target",()=>{S.goal.end=null;save();render()},"btn-sm")}`):"")}
+  return hero("Time Target","How many minutes a day?","Drag the sliders to see the math. It counts what is left in your active path ("+esc(pathName())+"). This measures finishing the material in the app, not a guarantee of a real CEFR level.")
+  +card(`<h3>Remaining: ~ ${rem} min <span class="badge">${(rem/60).toFixed(1)} h</span></h3><p class="muted">Includes ~15% for review.</p>`)
+  +card(`<h3>1. I want to finish within…</h3><label>Time frame: <b id="tgWv">${w}</b> weeks</label><input type="range" id="tgW" min="1" max="16" value="${w}" oninput="tgUpd()" onchange="tgSave()"><label>Study days per week: <b id="tgDv">${d}</b></label><input type="range" id="tgD" min="1" max="7" value="${d}" oninput="tgUpd()" onchange="tgSave()"><div class="big mt-8" id="tgR"></div><div class="btn-row mt-8">${btn("Set this target",()=>{tgSave();S.goal.end=addDays(S.goal.weeks*7);save();render()},"btn-primary btn-sm")}${btn("Use as daily session length",()=>{setMins(Math.max(5,Math.ceil(remMin()/(+$("#tgW").value*+$("#tgD").value))));alert("Daily session length: "+S.mins+" min.")},"btn-sm")}</div>`)
+  +card(`<h3>2. I only have…</h3><label>Minutes per study day: <b id="tgPv">${pm}</b></label><input type="range" id="tgP" min="5" max="90" step="5" value="${pm}" oninput="tgUpd()" onchange="tgSave()"><div class="big mt-8" id="tgR2"></div><div class="mt-8">${btn("Use as daily session length",()=>{setMins(+$("#tgP").value);alert("Daily session length: "+S.mins+" min.")},"btn-sm")}</div>`)
+  +(gn?card(`<h3>Your current target</h3><p>Finish by <b>${fmtDate(parseD(gn.end))}</b>. ${gn.late?"That date has passed, just move it above.":gn.rem?"You need <b>~"+gn.per+" min per study day</b> from what is left now.":"All steps complete."}</p>${btn("Remove target",()=>{S.goal.end=null;save();render()},"btn-sm")}`):"")}
 
-/* ================= KURSUS AI ================= */
+/* ================= AI PATHS ================= */
 const LVHINT={A0:"Absolute beginner: sentences of 3-6 words, the verb be and have, this/that, numbers, very common words only.",A1:"Beginner: short simple sentences, present simple, basic questions, there is/are, very common words.",A2:"Elementary: simple everyday English, past simple, going to, basic modals, comparatives, common phrasal verbs.",B1:"Intermediate: connected everyday English, present perfect, conditionals 0 and 1, passive basics, giving opinions and reasons.",B2:"Upper-intermediate: fluent natural English, conditionals 2 and 3, reported speech, nuance and register, longer reasoning.",C1:"Advanced: precise idiomatic English, inversion, cleft sentences, hedging, register shifts, collocations.",C2:"Proficient: subtle nuance, irony, rhetoric, rare idioms and stylistic choices; text must sound fully native."};
-const TOPICS=["Ngobrol soal game dan hobi","Pesan makanan dan kafe","Traveling dan transportasi","Teman online dan chat santai","Kesehatan dan olahraga","Film, musik, dan drama","Belanja online dan komplain","Kehidupan kota dan tetangga","Teknologi dan media sosial","Cerita masa kecil dan keluarga"];
+const TOPICS=["Games and hobbies","Ordering food and cafes","Travel and transport","Online friends and casual chat","Health and fitness","Movies, music and drama","Online shopping and complaints","City life and neighbors","Technology and social media","Childhood and family stories"];
 async function aiJson(system,user,maxTok){
   const model=S.gmodel||S.model;
   const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":S.key},body:JSON.stringify({systemInstruction:{parts:[{text:system}]},contents:[{role:"user",parts:[{text:user}]}],generationConfig:{responseMimeType:"application/json",temperature:.7,maxOutputTokens:maxTok||8192}})});
   const d=await r.json().catch(()=>({}));if(!r.ok){const e=new Error(d.error?.message||("HTTP "+r.status));e.http=1;throw e}
   const t=(d.candidates?.[0]?.content?.parts||[]).map(p=>p.text).join("");
-  try{return JSON.parse(t)}catch(e){const m=t.match(/[\[{][\s\S]*[\]}]/);if(m){try{return JSON.parse(m[0])}catch(e2){}}throw new Error("Jawaban AI bukan JSON yang utuh")}}
-function vSyllabus(d,n){const E=[],a=Array.isArray(d)?d:d&&d.modules;if(!Array.isArray(a)||a.length<Math.min(n,4)){return{E:["silabus harus berisi array modules"],mods:[]}}
-  const mods=[];a.slice(0,n).forEach((x,i)=>{if(x&&typeof x.title==="string"&&x.title.trim()&&typeof x.goal==="string"&&x.goal.trim()&&typeof x.focus==="string"&&x.focus.trim())mods.push({title:x.title.trim(),goal:x.goal.trim(),focus:x.focus.trim(),scene:String(x.scene||x.title).trim()});else E.push("modul "+(i+1)+" kurang field")});
+  try{return JSON.parse(t)}catch(e){const m=t.match(/[\[{][\s\S]*[\]}]/);if(m){try{return JSON.parse(m[0])}catch(e2){}}throw new Error("The AI answer was not complete JSON")}}
+function vSyllabus(d,n){const E=[],a=Array.isArray(d)?d:d&&d.modules;if(!Array.isArray(a)||a.length<Math.min(n,4)){return{E:["the outline must contain a modules array"],mods:[]}}
+  const mods=[];a.slice(0,n).forEach((x,i)=>{if(x&&typeof x.title==="string"&&x.title.trim()&&typeof x.goal==="string"&&x.goal.trim()&&typeof x.focus==="string"&&x.focus.trim())mods.push({title:x.title.trim(),goal:x.goal.trim(),focus:x.focus.trim(),scene:String(x.scene||x.title).trim()});else E.push("module "+(i+1)+" is missing a field")});
   return{E,mods}}
 async function createCourse(lv,topic,n,cb){
   let err="";
-  for(let a=1;a<=3;a++){cb&&cb(a===1?"AI menyusun silabus…":"Memperbaiki silabus…");
+  for(let a=1;a<=3;a++){cb&&cb(a===1?"AI is drafting the outline…":"Fixing the outline…");
     let d;try{d=await aiJson("You design English courses for Indonesian learners. Reply with JSON only.",`CEFR level: ${lv}. ${LVHINT[lv]}\nTopic chosen by the learner: ${topic}\nDesign a course of exactly ${n} modules that build on each other, from easier to harder within this level. Everyday, natural English that real people use (do not turn it into business or client-meeting English unless the topic asks for it). Every module must have a DIFFERENT grammar or language focus suited to ${lv}.\nReturn: {"modules":[{"title":"short Indonesian title, max 6 words","goal":"one Indonesian can-do sentence that starts with 'Aku bisa'","focus":"the grammar or language function, in English","scene":"one English sentence describing the situation or theme"}]}`+(err?"\nYour previous answer had problems: "+err:""),4096)}catch(e){if(e.http||a===3)throw e;err="not valid JSON";continue}
     const v=vSyllabus(d,n);if(!v.E.length&&v.mods.length>=Math.min(n,4)){const id="k"+Date.now().toString(36);
       const c={id,lv,topic,created:today(),mods:v.mods.map((x,i)=>({id:id+"_"+i,lv,t:x.title,goal:x.goal,focus:x.focus,scn:x.scene,steps:AISTEPS.slice(),ready:false}))};
-      S.courses.push(c);S.path=id;S.fm=0;save();return c}
+      S.courses.push(c);S.mode="ai";S.path=id;S.lastAI=id;S.fm=0;save();return c}
     err=v.E.join("; ")||"too few modules"}
-  throw new Error("AI belum menghasilkan silabus yang valid. Coba lagi.")}
+  throw new Error("The AI could not produce a valid outline. Please try again.")}
 const wc=s=>(String(s).match(/[A-Za-z']+/g)||[]).length;
 function vModule(d){
   const E=[],str=x=>typeof x==="string"&&x.trim().length>0,T=x=>String(x).trim();
-  const arr=(x,min,max,nm)=>{if(!Array.isArray(x)||x.length<min){E.push(nm+": minimal "+min+" item");return[]}return x.slice(0,max)};
+  const arr=(x,min,max,nm)=>{if(!Array.isArray(x)||x.length<min){E.push(nm+": at least "+min+" items needed");return[]}return x.slice(0,max)};
   const m={g:"",dlg:[],phr:[],cq:[],rq:[],fill:[],tr:[],rd:null,rt:null,rp:null,wr:null};
-  if(d&&typeof d==="object"){}else return{errs:["bukan objek JSON"],mod:m};
-  if(str(d.grammar))m.g=T(d.grammar);else E.push("grammar kosong");
-  arr(d.dialog,12,18,"dialog").forEach((l,i)=>{if(Array.isArray(l)&&(l[0]==="A"||l[0]==="B")&&str(l[1])&&str(l[2]))m.dlg.push([l[0],T(l[1]),T(l[2])]);else E.push("dialog baris "+(i+1)+" harus [A/B, English, Indonesia]")});
-  arr(d.phrases,6,10,"phrases").forEach((p,i)=>{if(Array.isArray(p)&&p.length>=4&&p.slice(0,4).every(str))m.phr.push(p.slice(0,4).map(T));else E.push("phrases item "+(i+1)+" butuh 4 teks")});
-  const mcq=(a,min,max,nm,tgt)=>arr(a,min,max,nm).forEach((q,i)=>{if(q&&str(q.q)&&str(q.correct)&&Array.isArray(q.wrong)&&q.wrong.filter(str).length>=2)tgt.push({t:"m",q:T(q.q),o:[T(q.correct)].concat(q.wrong.filter(str).slice(0,2).map(T)),a:0});else E.push(nm+" item "+(i+1)+" butuh q, correct, 2 wrong")});
+  if(d&&typeof d==="object"){}else return{errs:["not a JSON object"],mod:m};
+  if(str(d.grammar))m.g=T(d.grammar);else E.push("grammar is empty");
+  arr(d.dialog,12,18,"dialog").forEach((l,i)=>{if(Array.isArray(l)&&(l[0]==="A"||l[0]==="B")&&str(l[1])&&str(l[2]))m.dlg.push([l[0],T(l[1]),T(l[2])]);else E.push("dialog line "+(i+1)+" must be [A or B, English, Indonesian]")});
+  arr(d.phrases,6,10,"phrases").forEach((p,i)=>{if(Array.isArray(p)&&p.length>=4&&p.slice(0,4).every(str))m.phr.push(p.slice(0,4).map(T));else E.push("phrases item "+(i+1)+" needs 4 texts")});
+  const mcq=(a,min,max,nm,tgt)=>arr(a,min,max,nm).forEach((q,i)=>{if(q&&str(q.q)&&str(q.correct)&&Array.isArray(q.wrong)&&q.wrong.filter(str).length>=2)tgt.push({t:"m",q:T(q.q),o:[T(q.correct)].concat(q.wrong.filter(str).slice(0,2).map(T)),a:0});else E.push(nm+" item "+(i+1)+" needs q, correct and 2 wrong answers")});
   mcq(d.dialogQ,3,5,"dialogQ",m.cq);
   const rd=d.reading;
-  if(rd&&str(rd.title)&&Array.isArray(rd.sentences)){const s=rd.sentences.filter(x=>Array.isArray(x)&&str(x[0])&&str(x[1])).map(x=>[T(x[0]),T(x[1])]);if(s.length<6)E.push("reading: minimal 6 kalimat [English, Indonesia]");
-    m.rd={title:T(rd.title),s,words:(Array.isArray(rd.words)?rd.words:[]).filter(x=>Array.isArray(x)&&str(x[0])&&str(x[1])).slice(0,6).map(x=>[T(x[0]),T(x[1]),T(x[2]||"")])};mcq(rd.q,2,4,"reading.q",m.rq)}else E.push("reading kosong");
-  arr(d.fill,6,10,"fill").forEach((f,i)=>{if(Array.isArray(f)&&str(f[0])&&str(f[1])&&(String(f[0]).match(/_{3,}/g)||[]).length===1)m.fill.push([T(f[0]),String(f[1]).split(";;").map(T).filter(Boolean).join("|"),T(f[2]||"")]);else E.push("fill item "+(i+1)+" harus punya tepat satu ___ dan jawaban")});
-  arr(d.translate,5,8,"translate").forEach((f,i)=>{if(Array.isArray(f)&&str(f[0])&&str(f[1]))m.tr.push([T(f[0]),String(f[1]).split(";;").map(T).filter(Boolean).join("|"),T(f[2]||"")]);else E.push("translate item "+(i+1)+" butuh Indonesia dan jawaban")});
-  const rt=d.retell;if(rt&&str(rt.prompt))m.rt={p:T(rt.prompt),min:Math.min(40,Math.max(12,+rt.min||20)),ch:[],ex:""};else E.push("retell.prompt kosong");
-  const rp=d.roleplay;if(rp&&str(rp.scene)&&str(rp.role)&&str(rp.opening)&&Array.isArray(rp.targets)&&rp.targets.filter(str).length>=3)m.rp={scene:T(rp.scene),role:T(rp.role),opening:T(rp.opening),targets:rp.targets.filter(str).slice(0,5).map(T)};else E.push("roleplay butuh scene, role, opening, minimal 3 targets");
+  if(rd&&str(rd.title)&&Array.isArray(rd.sentences)){const s=rd.sentences.filter(x=>Array.isArray(x)&&str(x[0])&&str(x[1])).map(x=>[T(x[0]),T(x[1])]);if(s.length<6)E.push("reading: at least 6 sentences of [English, Indonesian] needed");
+    m.rd={title:T(rd.title),s,words:(Array.isArray(rd.words)?rd.words:[]).filter(x=>Array.isArray(x)&&str(x[0])&&str(x[1])).slice(0,6).map(x=>[T(x[0]),T(x[1]),T(x[2]||"")])};mcq(rd.q,2,4,"reading.q",m.rq)}else E.push("reading is missing");
+  arr(d.fill,6,10,"fill").forEach((f,i)=>{if(Array.isArray(f)&&str(f[0])&&str(f[1])&&(String(f[0]).match(/_{3,}/g)||[]).length===1)m.fill.push([T(f[0]),String(f[1]).split(";;").map(T).filter(Boolean).join("|"),T(f[2]||"")]);else E.push("fill item "+(i+1)+" must contain exactly one ___ and an answer")});
+  arr(d.translate,5,8,"translate").forEach((f,i)=>{if(Array.isArray(f)&&str(f[0])&&str(f[1]))m.tr.push([T(f[0]),String(f[1]).split(";;").map(T).filter(Boolean).join("|"),T(f[2]||"")]);else E.push("translate item "+(i+1)+" needs an Indonesian sentence and an answer")});
+  const rt=d.retell;if(rt&&str(rt.prompt))m.rt={p:T(rt.prompt),min:Math.min(40,Math.max(12,+rt.min||20)),ch:[],ex:""};else E.push("retell.prompt is empty");
+  const rp=d.roleplay;if(rp&&str(rp.scene)&&str(rp.role)&&str(rp.opening)&&Array.isArray(rp.targets)&&rp.targets.filter(str).length>=3)m.rp={scene:T(rp.scene),role:T(rp.role),opening:T(rp.opening),targets:rp.targets.filter(str).slice(0,5).map(T)};else E.push("roleplay needs scene, role, opening and at least 3 targets");
   const w=d.write;
   if(w&&str(w.prompt)&&str(w.example)){const ex=T(w.example).replace(/[’‘]/g,"'"),ch=[];(Array.isArray(w.checks)?w.checks:[]).slice(0,3).forEach(c=>{if(!c||!str(c.pattern)||!str(c.label)||c.pattern.length>160)return;const mn=Math.max(1,Math.min(4,+c.min||1));let n=-1;try{n=(ex.match(new RegExp(c.pattern,"gi"))||[]).length}catch(e){}if(n>=mn)ch.push([c.pattern,T(c.label),mn])});
-    m.wr={p:T(w.prompt),min:Math.max(15,Math.min(+w.min||30,Math.floor(wc(ex)*.9))),ch,ex:T(w.example)}}else E.push("write butuh prompt dan example");
-  if(m.dlg.length&&dictLines(m).length<3)E.push("dialog kurang kalimat 5-11 kata tanpa angka untuk dikte");
-  if(m.phr.length&&ordLines(m).length<4)E.push("kurang kalimat contoh yang cukup panjang");
+    m.wr={p:T(w.prompt),min:Math.max(15,Math.min(+w.min||30,Math.floor(wc(ex)*.9))),ch,ex:T(w.example)}}else E.push("write needs prompt and example");
+  if(m.dlg.length&&dictLines(m).length<3)E.push("the dialogue has too few lines of 5-11 words without digits for dictation");
+  if(m.phr.length&&ordLines(m).length<4)E.push("too few example sentences that are long enough");
   return{errs:E,mod:m}}
 function modPrompt(c,i,err){const m=c.mods[i],prev=c.mods.slice(0,i).map(x=>x.focus).filter(Boolean);
   return `Level: CEFR ${c.lv}. ${LVHINT[c.lv]}
@@ -2123,34 +2196,112 @@ Rules:
 - Reply with the JSON object only.${err?"\nYour previous answer was rejected for: "+err+". Fix these problems and return the full JSON again.":""}`}
 async function makeModule(c,i,cb){
   const m=c.mods[i];let err="";
-  for(let a=1;a<=3;a++){cb&&cb(a===1?"AI menulis modul…":"Memperbaiki modul (percobaan "+a+" dari 3)…");
+  for(let a=1;a<=3;a++){cb&&cb(a===1?"AI is writing the module…":"Fixing the module (attempt "+a+" of 3)…");
     let d;try{d=await aiJson("You are an experienced English teacher writing course material for Indonesian learners. Reply with a single valid JSON object only.",modPrompt(c,i,err),12000)}catch(e){if(e.http||a===3)throw e;err="the output was not complete valid JSON";continue}
-    cb&&cb("Memeriksa hasil…");const v=vModule(d);
+    cb&&cb("Checking the result…");const v=vModule(d);
     if(!v.errs.length){Object.assign(m,v.mod,{ready:true});save();return m}
     err=v.errs.slice(0,8).join("; ");
-    if(a===3)throw new Error("AI belum menghasilkan modul yang lolos pemeriksaan ("+err+"). Coba lagi, atau isi model yang lebih kuat di kolom model.")}}
+    if(a===3)throw new Error("The AI has not produced a module that passes the checks yet ("+err+"). Try again, or enter a stronger model in the model field.")}}
 function kursus(){
   U.lv=U.lv||"A2";U.n=U.n||8;const cs=S.courses||[],cur=curCourse();
-  const gen=async(c,i)=>{const mine=U;mine.busy=1;mine.msg="Menyiapkan modul "+(i+1)+"…";mine.err="";render();try{await makeModule(c,i,x=>{mine.msg=x;if(U===mine)render()});mine.msg="Modul "+(i+1)+" siap."}catch(e){mine.err=e.message}mine.busy=0;if(U===mine)render()};
-  const make=async()=>{const topic=(U.topic||"").trim();if(!topic)return alert("Isi topiknya dulu.");const mine=U;mine.busy=1;mine.msg="Menyiapkan…";mine.err="";render();try{await createCourse(U.lv,topic,U.n,x=>{mine.msg=x;if(U===mine)render()});mine.msg="Kursus siap dan sudah jadi jalur aktif.";mine.topic=""}catch(e){mine.err=e.message}mine.busy=0;if(U===mine)render()};
-  const prog=c=>{const made=c.mods.filter(x=>x.ready).length;return`${made}/${c.mods.length} modul dibuat · ${pathPctOf(c.mods)}% selesai`};
-  return hero("Kursus AI","Pilih jalur belajarmu","Pakai jalur bawaan, atau minta AI membuat kursus berurutan dari topik pilihanmu. Kemajuan tiap jalur disimpan terpisah.")
-  +card(`<div class="btn-row"><span class="badge ${!cur?"badge-success":""}">${!cur?"Aktif":"Bawaan"}</span><b>Jalur bawaan A2 → B1</b></div><p class="muted">8 modul tema sehari-hari. Bisa dipakai tanpa internet. ${pathPctOf(EV)}% selesai.</p>${cur?btn("Pakai jalur ini",()=>setPath("b"),"btn-sm"):""}`)
-  +cs.map(c=>{const nx=c.mods.findIndex(x=>!x.ready);return card(`<div class="btn-row"><span class="badge ${cur&&cur.id===c.id?"badge-success":"badge-primary"}">${cur&&cur.id===c.id?"Aktif":c.lv}</span><b>${esc(c.topic)}</b></div><p class="muted">${esc(prog(c))}. Dibuat ${c.created}.</p><div class="btn-row">${cur&&cur.id===c.id?"":btn("Pakai kursus ini",()=>setPath(c.id),"btn-sm")}${nx>=0&&S.key?btn("Siapkan modul "+(nx+1)+" sekarang",()=>gen(c,nx),"btn-sm"):""}${btn("Hapus",()=>{if(confirm("Hapus kursus ini beserta progresnya?")){S.courses=S.courses.filter(x=>x.id!==c.id);c.mods.forEach(m=>{delete S.ps[m.id];Object.keys(S.mem).forEach(k=>{if(k.startsWith(m.id+":"))delete S.mem[k]})});if(S.path===c.id)S.path="b";save();render()}},"btn-sm")}</div>`)}).join("")
-  +card(`<h3>Buat kursus baru</h3>`+(S.key?`<label>Level</label><div class="chips mt-8">${LV.map(l=>`<button class="chip ${U.lv===l?"on":""}" ${act(()=>{U.lv=l;render()})}>${l}</button>`).join("")}</div>${U.lv==="C1"||U.lv==="C2"?'<p class="muted mt-8">Catatan: untuk C1 dan C2, AI lebih sering salah di nuansa dan idiom. Anggap hasilnya draf, dan laporkan kalau ada yang janggal.</p>':""}<label class="mt-14" style="display:block">Topik</label><input type="text" id="tp" value="${esc(U.topic||"")}" placeholder="Misalnya: nego harga di pasar, atau ngobrol soal game" oninput="U.topic=this.value"><div class="chips mt-8">${TOPICS.map(t=>`<button class="chip" ${act(()=>{U.topic=t;render()})}>${esc(t)}</button>`).join("")}</div><label class="mt-14" style="display:block">Jumlah modul</label><div class="chips mt-8">${[6,8,10,12].map(n=>`<button class="chip ${U.n===n?"on":""}" ${act(()=>{U.n=n;render()})}>${n}</button>`).join("")}</div><div class="mt-14">${btn(U.busy?"⏳ "+esc(U.msg||"…"):"Buat silabus",make,"btn-primary")}</div><p class="muted mt-8">AI hanya menyusun silabus dulu. Tiap modul dibuat saat kamu sampai di sana (± 20-60 detik), sehingga hemat kuota dan bisa disesuaikan.</p>`:noKey())
+  const gen=async(c,i)=>{const mine=U;mine.busy=1;mine.msg="Preparing module "+(i+1)+"…";mine.err="";render();try{await makeModule(c,i,x=>{mine.msg=x;if(U===mine)render()});mine.msg="Module "+(i+1)+" is ready."}catch(e){mine.err=e.message}mine.busy=0;if(U===mine)render()};
+  const make=async()=>{const topic=(U.topic||"").trim();if(!topic)return alert("Enter a topic first.");const mine=U;mine.busy=1;mine.msg="Getting ready…";mine.err="";render();try{await createCourse(U.lv,topic,U.n,x=>{mine.msg=x;if(U===mine)render()});mine.msg="Your AI path is ready and now active.";mine.topic=""}catch(e){mine.err=e.message}mine.busy=0;if(U===mine)render()};
+  const prog=c=>`${c.mods.filter(x=>x.ready).length}/${c.mods.length} modules generated · ${pathPctOf(c.mods)}% done`;
+  return hero("AI Path",cs.length?"Your AI paths":"Create your first AI path","Ask AI to build a structured course from any topic. Progress on AI paths is saved separately from the Built-in path. Switch back any time with the button at the bottom of the sidebar.")
+  +cs.map(c=>{const nx=c.mods.findIndex(x=>!x.ready),on=cur&&cur.id===c.id;return card(`<div class="btn-row"><span class="badge ${on?"badge-success":"badge-primary"}">${on?"Active":c.lv}</span><b>${esc(c.topic)}</b></div><p class="muted">${esc(prog(c))} · created ${c.created}</p><div class="btn-row">${on?"":btn("Use this path",()=>setPath(c.id),"btn-sm")}${nx>=0&&S.key?btn("Prepare module "+(nx+1)+" now",()=>gen(c,nx),"btn-sm"):""}${btn("Delete",()=>{if(confirm("Delete this AI path and its progress?")){S.courses=S.courses.filter(x=>x.id!==c.id);c.mods.forEach(m=>{delete S.ps[m.id];Object.keys(S.mem).forEach(k=>{if(k.startsWith(m.id+":"))delete S.mem[k]})});if(S.path===c.id){S.path=S.courses[0]?S.courses[0].id:"b";S.lastAI=S.path}save();render()}},"btn-sm")}</div>`)}).join("")
+  +card(`<h3>Create a new AI path</h3>`+(S.key?`<label>Level</label><div class="chips mt-8">${LV.map(l=>`<button class="chip ${U.lv===l?"on":""}" ${act(()=>{U.lv=l;render()})}>${l}</button>`).join("")}</div>${U.lv==="C1"||U.lv==="C2"?'<p class="muted mt-8">Note: at C1 and C2 the AI is more likely to slip on nuance and idioms. Treat the result as a draft.</p>':""}<label class="mt-14" style="display:block">Topic</label><input type="text" id="tp" value="${esc(U.topic||"")}" placeholder="For example: bargaining at a market, or talking about games" oninput="U.topic=this.value"><div class="chips mt-8">${TOPICS.map(t=>`<button class="chip" ${act(()=>{U.topic=t;render()})}>${esc(t)}</button>`).join("")}</div><label class="mt-14" style="display:block">Number of modules</label><div class="chips mt-8">${[6,8,10,12].map(n=>`<button class="chip ${U.n===n?"on":""}" ${act(()=>{U.n=n;render()})}>${n}</button>`).join("")}</div><div class="mt-14">${btn(U.busy?"⏳ "+esc(U.msg||"…"):"Create outline",make,"btn-primary")}</div><p class="muted mt-8">AI drafts only the outline first. Each module is generated when you reach it (about 20-60 seconds), which saves quota and lets it adapt.</p>`:noKey())
     +(U.err?`<p style="color:var(--danger)">${esc(U.err)}</p>`:U.msg&&!U.busy?`<p><b>${esc(U.msg)}</b></p>`:"")+(U.busy&&cs.length?`<p class="muted">⏳ ${esc(U.msg||"")}</p>`:""))
-  +card(`<h3>Model untuk membuat modul</h3><p class="muted">Kosongkan untuk memakai model yang sama dengan chat. Kalau modul sering gagal pemeriksaan, coba model yang lebih kuat.</p><input type="text" id="gm" value="${esc(S.gmodel||"")}" placeholder="${esc(S.model)}"><div class="mt-8">${btn("Simpan",()=>{S.gmodel=$("#gm").value.trim();save();alert("Tersimpan.")},"btn-sm")}</div>`)}
+  +card(`<h3>Model for generating modules</h3><p class="muted">Leave empty to use the same model as chat. If modules often fail the checks, try a stronger model.</p><input type="text" id="gm" value="${esc(S.gmodel||"")}" placeholder="${esc(S.model)}"><div class="mt-8">${btn("Save",()=>{S.gmodel=$("#gm").value.trim();save();alert("Saved.")},"btn-sm")}</div>`)}
 
-/* ---- sambungkan ke app ---- */
+/* ---- wire into the app ---- */
 Object.assign(VIEWS,{home,jalur,step,review,errbook,target,kursus,modul:dashboard});
 const _exam=VIEWS.exam;
-VIEWS.exam=()=>_exam()+(!U.qs&&openErr().length?card(`<h3>Quiz dari kesalahanku</h3><p class="muted">${openErr().length} soal yang pernah salah dan belum dikuasai.</p>${btn("Mulai 10 soal",()=>nav("review",{rv:openErr().slice(0,10),i:0,ok:0,from:"exam"}),"btn-primary")}`):"");
+VIEWS.exam=()=>_exam()+(!U.qs&&openErr().length?card(`<h3>Quiz from my mistakes</h3><p class="muted">${openErr().length} questions you got wrong and have not mastered yet.</p>${btn("Start 10 questions",()=>nav("review",{rv:openErr().slice(0,10),i:0,ok:0,from:"exam"}),"btn-primary")}`):"");
+
+/* ================= AI Free Practice: Reading, Listening, Shadowing, Grammar, Quiz, Vocab ================= */
+const G=k=>((S.gen=S.gen||{})[k]=S.gen[k]||[]);
+const sOK=x=>typeof x==="string"&&x.trim().length>0,T1=x=>String(x).trim();
+function vArr(x,min,max,nm,E){if(!Array.isArray(x)||x.length<min){E.push(nm+": at least "+min+" items needed");return[]}return x.slice(0,max)}
+function vPairs(a,min,max,nm,E,w0,w1){const o=[];vArr(a,min,max,nm,E).forEach((p,i)=>{if(Array.isArray(p)&&sOK(p[0])&&sOK(p[1])&&(!w1||(wc(p[0])>=w0&&wc(p[0])<=w1)))o.push([T1(p[0]),T1(p[1])]);else E.push(nm+" item "+(i+1)+" must be [English, Indonesian]"+(w1?" with "+w0+"-"+w1+" English words":""))});return o}
+function vMcq(a,min,max,nm,E){const o=[];vArr(a,min,max,nm,E).forEach((q,i)=>{if(q&&sOK(q.q)&&sOK(q.correct)&&Array.isArray(q.wrong)&&q.wrong.filter(sOK).length>=2)o.push({t:"m",q:T1(q.q),o:[T1(q.correct)].concat(q.wrong.filter(sOK).slice(0,2).map(T1)),a:0});else E.push(nm+" item "+(i+1)+" needs q, correct and 2 wrong answers")});return o}
+function vMixed(a,min,max,nm,E){const o=[];vArr(a,min,max,nm,E).forEach((q,i)=>{const bad=()=>E.push(nm+" item "+(i+1)+" is invalid for its type");if(!q||!sOK(q.q))return bad();
+  if(q.type==="mcq"){if(sOK(q.correct)&&Array.isArray(q.wrong)&&q.wrong.filter(sOK).length>=2)o.push({t:"m",q:T1(q.q),o:[T1(q.correct)].concat(q.wrong.filter(sOK).slice(0,2).map(T1)),a:0,w:T1(q.why||"")});else bad()}
+  else if(q.type==="fill"){if(sOK(q.answers)&&(String(q.q).match(/_{3,}/g)||[]).length===1)o.push({t:"f",q:T1(q.q),a:String(q.answers).split(";;").map(T1).filter(Boolean).join("|"),w:T1(q.why||"")});else bad()}
+  else if(q.type==="translate"){if(sOK(q.answers))o.push({t:"t",q:T1(q.q),a:String(q.answers).split(";;").map(T1).filter(Boolean).join("|"),w:T1(q.why||"")});else bad()}
+  else bad()});return o}
+const MIXFMT=`{"type":"mcq","q":"question","correct":"...","wrong":["...","..."],"why":"short Indonesian reason"}  OR  {"type":"fill","q":"sentence with exactly one ___ and the base word in parentheses at the very end","answers":"answer ;; other accepted answer","why":"short Indonesian reason"}  OR  {"type":"translate","q":"Indonesian sentence","answers":"English ;; another correct English variant ;; ...","why":"short Indonesian reason"}`;
+const gBase=(lv,t)=>`Level: CEFR ${lv}. ${LVHINT[lv]}\nTopic: ${t}\nUse natural, current, everyday English that real people say (not business or client-meeting English unless the topic asks for it). Indonesian must be casual (aku, kamu). In fill and translate answers, list every acceptable variant, including contracted and full forms (I'd / I would). Reply with the JSON object only.\n`;
+const KINDS={
+ reading:{label:"Reading",ph:"For example: a bad day at the airport",min:5,
+  prompt:(lv,t)=>gBase(lv,t)+`Write ONE short reading text (110-170 English words) about the topic, in the style of a blog post, message, story or explainer, not a textbook.\nReturn: {"title":"English title","sentences":[["English sentence","Indonesian translation"], ... 8 to 12 sentences],"questions":[{"q":"","correct":"","wrong":["",""]}, ... exactly 4 (main idea, detail, word in context, inference when the level allows)],"words":[["word or phrase","Indonesian meaning","short English example"], ... exactly 6]}`,
+  val:d=>{const E=[],it={};if(!d||typeof d!=="object")return{E:["not an object"]};it.title=sOK(d.title)?T1(d.title):(E.push("title"),"");it.s=vPairs(d.sentences,6,14,"sentences",E);it.q=vMcq(d.questions,3,5,"questions",E);it.words=(Array.isArray(d.words)?d.words:[]).filter(x=>Array.isArray(x)&&sOK(x[0])&&sOK(x[1])).slice(0,8).map(x=>[T1(x[0]),T1(x[1]),T1(x[2]||"")]);return{E,it}}},
+ listening:{label:"Listening",ph:"For example: planning a trip with a friend",min:5,
+  prompt:(lv,t)=>gBase(lv,t)+`Write ONE natural conversation between two people, A and B, of 12 to 16 lines. Vary the style (chat, phone call, telling a story). Questions must be answerable by listening only (first one about the gist, the rest about details).\nReturn: {"title":"English title","dialog":[["A","English line","Indonesian translation"], ...],"questions":[{"q":"","correct":"","wrong":["",""]}, ... exactly 4],"words":[["phrase","Indonesian meaning","short English example"], ... exactly 4]}`,
+  val:d=>{const E=[],it={};if(!d||typeof d!=="object")return{E:["not an object"]};it.title=sOK(d.title)?T1(d.title):(E.push("title"),"");it.d=[];vArr(d.dialog,10,18,"dialog",E).forEach((l,i)=>{if(Array.isArray(l)&&(l[0]==="A"||l[0]==="B")&&sOK(l[1])&&sOK(l[2]))it.d.push([l[0],T1(l[1]),T1(l[2])]);else E.push("dialog line "+(i+1)+" must be [A or B, English, Indonesian]")});it.q=vMcq(d.questions,3,5,"questions",E);it.words=(Array.isArray(d.words)?d.words:[]).filter(x=>Array.isArray(x)&&sOK(x[0])&&sOK(x[1])).slice(0,6).map(x=>[T1(x[0]),T1(x[1]),T1(x[2]||"")]);return{E,it}}},
+ shadow:{label:"Shadowing set",ph:"For example: small talk with a neighbor",min:4,
+  prompt:(lv,t)=>gBase(lv,t)+`Write 10 sentences someone could shadow (repeat right after hearing). Natural spoken rhythm with contractions and some linking, 5 to 14 words each, a mix of statements, questions and reactions.\nReturn: {"title":"English title","sentences":[["English sentence","Indonesian translation"], ... exactly 10]}`,
+  val:d=>{const E=[],it={};if(!d||typeof d!=="object")return{E:["not an object"]};it.title=sOK(d.title)?T1(d.title):(E.push("title"),"");it.s=vPairs(d.sentences,8,12,"sentences",E,4,16);return{E,it}}},
+ grammar:{label:"Grammar lesson",ph:"Ask anything: since vs for, a/an/the, 'would' for habits…",min:5,
+  prompt:(lv,t)=>gBase(lv,"(grammar question or topic from the learner) "+t)+`Explain this grammar point for an Indonesian learner at this level, then give practice.\nReturn: {"title":"short English title","explanation":"4 to 8 short lines in casual Indonesian separated by \\n. Use **bold** for English patterns and *italic* for English examples. Include the typical mistakes Indonesian speakers make.","examples":[["English example","Indonesian translation"], ... exactly 5],"practice":[ ... exactly 6 items, each one of: ${MIXFMT}]}`,
+  val:d=>{const E=[],it={};if(!d||typeof d!=="object")return{E:["not an object"]};it.title=sOK(d.title)?T1(d.title):(E.push("title"),"");it.ex=sOK(d.explanation)?T1(d.explanation):(E.push("explanation is empty"),"");it.s=vPairs(d.examples,3,6,"examples",E);it.q=vMixed(d.practice,4,8,"practice",E);return{E,it}}},
+ quiz:{label:"Quiz",ph:"For example: past tense in daily stories",min:6,
+  prompt:(lv,t)=>gBase(lv,t)+`Write a 10-question quiz on the topic that checks real use of English at this level (vocabulary in context, grammar, natural phrasing). Mix the types.\nReturn: {"title":"English title","questions":[ ... exactly 10 items, each one of: ${MIXFMT}]}`,
+  val:d=>{const E=[],it={};if(!d||typeof d!=="object")return{E:["not an object"]};it.title=sOK(d.title)?T1(d.title):"Quiz";it.q=vMixed(d.questions,8,12,"questions",E);return{E,it}}},
+ words:{label:"Vocabulary",ph:"For example: things at a night market",min:4,nosave:1,
+  prompt:(lv,t)=>gBase(lv,t)+`Give 10 useful words or short phrases for this topic that fit the level (not too basic, not rare), each with a natural example sentence.\nReturn: {"words":[["English word or phrase","Indonesian meaning","example sentence (6-12 words)"], ... exactly 10]}`,
+  val:d=>{const E=[],it={};if(!d||typeof d!=="object")return{E:["not an object"]};it.words=vArr(d.words,8,12,"words",E).filter(x=>Array.isArray(x)&&sOK(x[0])&&sOK(x[1])&&sOK(x[2])).map(x=>[T1(x[0]),T1(x[1]),T1(x[2])]);if(it.words.length<8)E.push("words need 3 texts each");return{E,it}}}
+};
+async function genItem(kind,lv,topic,cb){const K=KINDS[kind];let err="";
+  for(let a=1;a<=3;a++){cb&&cb(a===1?"AI is writing…":"Fixing the result (attempt "+a+" of 3)…");
+    let d;try{d=await aiJson("You are an experienced English teacher writing practice material for Indonesian learners. Reply with a single valid JSON object only.",K.prompt(lv,topic)+(err?"\nYour previous answer was rejected for: "+err+". Fix these problems and return the full JSON again.":""),10000)}catch(e){if(e.http||a===3)throw e;err="not complete valid JSON";continue}
+    const v=K.val(d);
+    if(!v.E.length){const item=Object.assign({id:"g"+Date.now().toString(36)+Math.random().toString(36).slice(2,5),lv,topic,date:today()},v.it);if(!K.nosave){G(kind).unshift(item);S.gen[kind]=G(kind).slice(0,40);save()}return item}
+    err=v.E.slice(0,6).join("; ");if(a===3)throw new Error("The AI did not produce a valid result ("+err+"). Please try again.")}}
+const gLv=()=>U.glv||S.plv||((S.courses||[]).find(c=>c.id===S.lastAI)||{}).lv||"A2";
+function genPanel(kind,after){const K=KINDS[kind];U.glv=gLv();
+  const make=async()=>{const t=(U.gt||"").trim();if(!t)return alert("Enter a topic first.");const mine=U;mine.gbusy=1;mine.gerr="";mine.gmsg="Getting ready…";render();
+    try{const it=await genItem(kind,mine.glv,t,m=>{mine.gmsg=m;if(U===mine)render()});mine.gt="";mine.gmsg="";if(after)after(it,mine)}catch(e){mine.gerr=e.message}mine.gbusy=0;if(U===mine)render()};
+  return card(`<h3>✨ New ${K.label.toLowerCase()} with AI</h3>`+(S.key?`<label>Level</label><div class="chips mt-8">${LV.map(l=>`<button class="chip ${U.glv===l?"on":""}" ${act(()=>{U.glv=l;S.plv=l;save();render()})}>${l}</button>`).join("")}</div><label class="mt-14" style="display:block">Topic</label><input type="text" id="gt" value="${esc(U.gt||"")}" placeholder="${esc(K.ph)}" oninput="U.gt=this.value" onkeydown="if(event.key==='Enter')ACT[${ACT.push(make)-1}]()"><div class="chips mt-8">${TOPICS.map(t=>`<button class="chip" ${act(()=>{U.gt=t;render()})}>${esc(t)}</button>`).join("")}</div><div class="mt-14">${btn(U.gbusy?"⏳ "+esc(U.gmsg||"…"):"Generate",make,"btn-primary")}</div>${U.gerr?`<p style="color:var(--danger)">${esc(U.gerr)}</p>`:""}`:noKey()))}
+function genList(kind,open){const L=G(kind);return L.length?L.map(x=>card(`<div class="btn-row"><span class="badge badge-primary">${x.lv}</span><span class="badge">${esc(x.topic)}</span>${S.scores["g_"+x.id]?'<span class="badge badge-success">Done</span>':""}</div><h3 class="mt-8">${esc(x.title)}</h3><div class="btn-row mt-8">${btn("Open",()=>open(x.id),"btn-primary btn-sm")}${btn("Delete",()=>{if(confirm("Delete this item?")){S.gen[kind]=G(kind).filter(y=>y.id!==x.id);save();render()}},"btn-sm")}</div>`)).join(""):card('<p class="muted">Nothing generated yet. Create your first one above.</p>')}
+function credit(id,min){if(!S.scores[id]){S.scores[id]=1;S.log[today()]=(S.log[today()]||0)+min;save()}}
+const gBack=()=>btn("‹ Back",()=>{U={};render()},"btn-sm");
+const gOpen=(kind)=>G(kind).find(x=>x.id===U.open);
+const gDone=g=>Object.keys(U.a||{}).length;
+const addWords=(ws)=>{ws.forEach(w=>addCard(w[0],w[1],w[2]));save()};
+const wordsCard=(g)=>g.words&&g.words.length?card(`<h3>Key words</h3>`+g.words.map(w=>`<div class="sentence-block"><b>${esc(w[0])}</b> ${spk(w[0])} <span class="muted">· ${esc(w[1])}</span>${w[2]?`<div class="sentence-id">${esc(w[2])}</div>`:""}</div>`).join("")+btn("+ Add "+g.words.length+" words to Vocab cards",()=>{addWords(g.words);alert(g.words.length+" cards added.")},"btn-sm")):"";
+const gQuestions=(g,title,mins)=>{const n=g.q.length,k=Object.keys(U.a||{}).length;if(k===n)credit("g_"+g.id,mins);const ok=Object.values(U.a||{}).filter(x=>x.ok).length;
+  return card(`<h3>${title}</h3>`+g.q.map((q,i)=>question(q,"q"+i)).join("")+(k===n?`<div class="sentence-block"><b>${ok}/${n} correct</b><p class="muted">Wrong answers are now in your Mistake Book.</p><div class="btn-row">${btn("Try again",()=>{U.a={};U.ord={};render()},"btn-sm")}</div></div>`:`<p class="muted">${k}/${n} answered</p>`))};
+const AIV={
+ reading(){const g=gOpen("reading");
+  if(!g)return hero("Reading · AI","Read about anything you like","Texts are written for your level and topic. Key words go to your Vocab cards.")+genPanel("reading",(it,u)=>{u.open=it.id})+genList("reading",id=>{U={open:id};render()});
+  return gBack()+card(`<div class="btn-row"><span class="badge badge-primary">${g.lv}</span><span class="badge">${esc(g.topic)}</span></div><h2 class="mt-8">${esc(g.title)}</h2><div class="btn-row">${btn("▶ Play all",()=>playLines(g.s.map(x=>["A",x[0]])),"btn-primary btn-sm")}${btn(U.tr?"Hide translation":"Show translation",()=>{U.tr=!U.tr;render()},"btn-sm")}</div><div class="mt-8">${g.s.map(x=>`<div class="sentence-block">${esc(x[0])} ${spk(x[0])}${U.tr?`<div class="sentence-id">${esc(x[1])}</div>`:""}</div>`).join("")}</div>`)+gQuestions(g,"Check your understanding",5)+wordsCard(g)},
+ listening(){const g=gOpen("listening");
+  if(!g)return hero("Listening · AI","Listen first, read later","Fresh conversations on your topic. Voices differ for speaker A and B (change them in Settings).")+genPanel("listening",(it,u)=>{u.open=it.id})+genList("listening",id=>{U={open:id};render()});
+  const lines=g.d.map(l=>[l[0],l[1]]);
+  return gBack()+card(`<div class="btn-row"><span class="badge badge-primary">${g.lv}</span><span class="badge">${esc(g.topic)}</span></div><h2 class="mt-8">${esc(g.title)}</h2><p class="muted mb-12">1. Play it without the text. 2. Answer. 3. Only then open the transcript.</p><div class="btn-row">${btn("▶ Play conversation",()=>playLines(lines),"btn-primary")}${btn("🐢 Slower",()=>playLines(lines,{slow:true}),"btn-sm")}</div>`)+gQuestions(g,"What did you hear?",5)
+   +card(btn(U.tx?"Hide transcript":"Show transcript",()=>{U.tx=!U.tx;render()})+(U.tx?`<div class="mt-8">${dialog([0,0,0,g.d],true)}</div>`:""))+wordsCard(g)},
+ shadowing(){const g=gOpen("shadow");
+  if(!g)return hero("Shadowing Lab · AI","Copy the rhythm and the melody","Sets of natural spoken sentences on your topic.")+genPanel("shadow",(it,u)=>{u.open=it.id})+genList("shadow",id=>{U={open:id};render()});
+  const j=U.j||0,t=g.s[j][0];
+  const rec=()=>{const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R)return alert("Recording needs Chrome or Edge.");const r=new R();r.lang="en-US";r.onresult=e=>{const heard=e.results[0][0].transcript,bag=norm(heard).split(" ");U.res={heard,w:t.split(" ").map(w=>[w,norm(w).split(" ").every(p=>bag.includes(p))])};U.cnt=(U.cnt||0)+1;if(U.cnt>=Math.ceil(g.s.length/2))credit("g_"+g.id,4);render()};r.onerror=e=>alert("Microphone: "+e.error);r.start()};
+  return gBack()+card(`<div class="btn-row"><span class="badge badge-primary">${g.lv}</span><b>${esc(g.title)}</b><span class="muted">sentence ${j+1} of ${g.s.length}</span></div>`)
+   +card(`<div class="flashcard" style="cursor:default"><div class="fc-word">${U.res?U.res.w.map(w=>`<span class="${w[1]?"word-hit":"word-miss"}">${esc(w[0])}</span>`).join(" "):esc(t)}</div><div class="fc-ex">${esc(g.s[j][1])}</div></div><div class="btn-row">${spk(t)}${btn("🎙️ Record",rec,"btn-primary")}${j>0?btn("← Previous",()=>{U.j=j-1;U.res=null;render()}):""}${btn("Next →",()=>{U.j=(j+1)%g.s.length;U.res=null;render()})}</div>${U.res?`<p class="muted mt-8">Heard: ${esc(U.res.heard)}</p>`:""}`)},
+ grammar(){const g=gOpen("grammar");
+  if(!g)return hero("Grammar · AI","Ask any grammar question","Type a topic or a doubt. AI explains it for your level with examples and practice.")+genPanel("grammar",(it,u)=>{u.open=it.id})+genList("grammar",id=>{U={open:id};render()});
+  return gBack()+card(`<span class="badge badge-primary">${g.lv}</span><h2 class="mt-8">${esc(g.title)}</h2><p>${md(g.ex)}</p>`)+card("<h3>Examples</h3>"+g.s.map(p=>`<div class="sentence-block">${esc(p[0])} ${spk(p[0])}<div class="sentence-id">${esc(p[1])}</div></div>`).join(""))+gQuestions(g,"Practice",5)},
+ quiz(){const g=gOpen("quiz");const mist=openErr().length?card(`<h3>Quiz from my mistakes</h3><p class="muted">${openErr().length} questions you got wrong and have not mastered yet.</p>${btn("Start 10 questions",()=>nav("review",{rv:openErr().slice(0,10),i:0,ok:0,from:"exam"}),"btn-primary")}`):"";
+  if(!g)return hero("Quiz & Simulation · AI","A fresh quiz on any topic","10 mixed questions. Wrong answers go to your Mistake Book and come back as reviews.")+genPanel("quiz",(it,u)=>{u.open=it.id})+mist+genList("quiz",id=>{U={open:id};render()});
+  return gBack()+hero("Quiz · "+g.lv,esc(g.title),g.q.length+" questions · topic: "+esc(g.topic))+gQuestions(g,"Questions",6)},
+ vocab(){return _v.vocab()+genPanel("words",(it,u)=>{addWords(it.words);u.gmsg2=it.words.length+" words added: "+it.words.map(w=>w[0]).join(", ")})+(U.gmsg2?`<p><b>${esc(U.gmsg2)}</b></p>`:"")}
+};
+const _v={};["reading","listening","shadowing","grammar","vocab"].forEach(k=>{_v[k]=VIEWS[k];VIEWS[k]=()=>S.mode==="ai"?AIV[k]():_v[k]()});
+const _ex=VIEWS.exam;VIEWS.exam=()=>S.mode==="ai"?AIV.quiz():_ex();
 
 /* ---- timer bebas ---- */
 let left=(S.mins||15)*60,tick=null;
-function paintT(){const t=(left/60|0)+":"+String(left%60).padStart(2,"0");$("#timerDisplay").textContent=t;$("#mobileTimer").textContent=t;$("#timerToggle").textContent=tick?"Jeda":"Mulai"}
+function paintT(){const t=(left/60|0)+":"+String(left%60).padStart(2,"0");$("#timerDisplay").textContent=t;$("#mobileTimer").textContent=t;$("#timerToggle").textContent=tick?"Pause":"Start"}
 function setMins(v){S.mins=Math.min(600,Math.max(1,Math.round(+v)||15));save();resetTimer();$("#mins").value=S.mins}
-function toggleTimer(){if(tick){clearInterval(tick);tick=null}else{if(!left)left=(S.mins||15)*60;const end=Date.now()+left*1000;tick=setInterval(()=>{left=Math.max(0,Math.ceil((end-Date.now())/1000));if(!left){clearInterval(tick);tick=null;alert("Waktu belajar selesai. Mantap!")}paintT()},500)}paintT()}
+function toggleTimer(){if(tick){clearInterval(tick);tick=null}else{if(!left)left=(S.mins||15)*60;const end=Date.now()+left*1000;tick=setInterval(()=>{left=Math.max(0,Math.ceil((end-Date.now())/1000));if(!left){clearInterval(tick);tick=null;alert("Time's up. Nice work!")}paintT()},500)}paintT()}
 function resetTimer(){clearInterval(tick);tick=null;left=(S.mins||15)*60;paintT()}
 $("#mins").value=S.mins||15;
 
