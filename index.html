@@ -1417,10 +1417,17 @@ function question(q,id,onAns,opt){
   const done=(ok,val)=>{U.a[id]={ok,val};track(q,ok,opt);onAns&&onAns(ok);render()};
   let body;
   if(q.t==="m"){const ord=(U.ord=U.ord||{})[id]||(U.ord[id]=shuffle(q.o.map((o,i)=>i)));body=ord.map(j=>`<button class="quiz-opt ${r?(j===q.a?"correct":j===r.val?"wrong":""):""}" ${r?"":act(()=>done(j===q.a,j))}>${esc(q.o[j])}</button>`).join("")}
-  else{const words=q.t==="o"?((U.ord=U.ord||{})[id]||(U.ord[id]=shuffle(key.split(" ")))):null;
+  else if(q.t==="o"){
+    const bank=(U.ord=U.ord||{})[id]||(U.ord[id]=shuffle(String(key).split(" ").map((w,i)=>i)));
+    const toks=String(key).split(" "),pk=(U.pick=U.pick||{})[id]||(U.pick[id]=[]);
+    const sentence=()=>pk.map(i=>toks[i]).join(" ");
+    const check=()=>{if(pk.length<toks.length)return;const v=sentence(),keys=String(q.a).split("|");done(keys.some(k=>norm(k)===norm(v)),v)};
+    const chip=(i,inAns)=>`<button class="chip ${r?(r.ok?"on":""):""}" style="${inAns?"":"opacity:1"}" ${r?"disabled":act(()=>{if(inAns)pk.splice(pk.indexOf(i),1);else pk.push(i);render()})}>${esc(toks[i])}</button>`;
+    body=`<div class="chips" style="min-height:48px;padding:10px;border:2px dashed var(--border);border-radius:12px;background:var(--surface-2)">${pk.length?pk.map(i=>chip(i,true)).join(""):'<span class="muted">Tap the words below in order</span>'}</div><div class="chips mt-8">${bank.filter(i=>!pk.includes(i)).map(i=>chip(i,false)).join("")}</div>`+(r?"":`<div class="btn-row mt-8">${btn("Check",check,pk.length<toks.length?"btn-sm":"btn-sm btn-primary")}${btn("Reset",()=>{pk.length=0;render()},"btn-sm")}</div>`)}
+  else{const words=null;
     const check=()=>{const v=$("#in_"+id).value.trim();if(!v)return;const keys=String(q.a).split("|");const full=q.t==="f"?keys.map(k=>q.q.replace(/\s*\([^)]*\)\s*$/,"").replace(/_{3,}/,k)):[];done(keys.concat(full).some(k=>norm(k)===norm(v)),v)};
     body=(q.t==="d"?`<div class="btn-row mb-12">${window.speechSynthesis?spk(q.a):`<span class="muted">Speech is unavailable. Copy the sentence: ${esc(q.a)}</span>`}</div>`:"")+(words?`<p class="muted">${words.map(esc).join(" / ")}</p>`:"")+`<input type="text" id="in_${id}" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(r?r.val:"")}" ${r?"disabled":`onkeydown="if(event.key==='Enter')ACT[${ACT.push(check)-1}]()"`} placeholder="Your answer">`+(r?"":`<div class="mt-8">${btn("Check",check,"btn-sm")}</div>`)}
-  return `<div class="sentence-block"><h3>${esc(text)}</h3>${body}${r?`<div class="mt-8"><span class="badge ${r.ok?"badge-success":"badge-warn"}">${r.ok?"Correct":"Answer: "+esc(key)}</span> <span class="muted">${esc(q.w||"")}</span>${!r.ok&&(q.t==="t"||q.t==="x")?" "+btn("I meant the same, count it correct",()=>{r.ok=true;redeem(q,opt);render()},"btn-sm"):""}</div>`:""}</div>`}
+  return `<div class="sentence-block"><h3>${esc(text)}</h3>${body}${r?`<div class="mt-8"><span class="badge ${r.ok?"badge-success":"badge-warn"}">${r.ok?"Correct":"Answer: "+esc(key)}</span> <span class="muted">${esc(q.w||"")}</span>${!r.ok&&(q.t==="t"||q.t==="x")?" "+btn("I meant the same, count it correct",()=>{r.ok=true;learnVar(q,opt,r.val);redeem(q,opt);render()},"btn-sm"):""}${!r.ok&&q.t==="t"&&S.key?" "+btn(r.chk?"Asking AI…":"Ask AI if my answer is OK",async()=>{if(r.chk)return;r.chk=1;r.msg="";render();try{const v=await ai("You judge English translations written by an Indonesian learner. Reply with exactly one line: YES or NO, then ' :: ' and one short reason in casual Indonesian. Say YES when the learner's English is grammatical, natural, and conveys the same meaning as the Indonesian sentence, even if it uses different words or a slightly different nuance. Say NO when it is ungrammatical or changes the meaning.",[{role:"user",parts:[{text:"Indonesian: "+q.q+"\nLearner's English: "+r.val}]}]);r.msg=v.replace(/^\s*(YES|NO)\s*(::)?/i,m=>m.trim().toUpperCase().startsWith("Y")?"Accepted: ":"Not accepted: ");if(/^\s*YES/i.test(v)){r.ok=true;learnVar(q,opt,r.val);redeem(q,opt)}}catch(e){r.msg="AI failed: "+e.message}r.chk=0;render()},"btn-sm"):""}${r.msg?`<div class="muted mt-8">${esc(r.msg)}</div>`:""}</div>`:""}</div>`}
 
 /* ---- reading & listening ---- */
 function listening(){
@@ -1941,14 +1948,18 @@ function setPath(id){S.mode="ai";S.path=id;S.lastAI=id;S.fm=0;save();go("home")}
 function track(q,ok,opt){
   const own=opt&&opt.k;if(ok&&!own)return;
   const k=own||qKey(q),t=today();let m=S.mem[k];
+  if(ok&&m&&m.w>0&&!m.fx){m.fx=t;save()}            /* answered correctly: the mistake is fixed and leaves the list */
   if(m&&m.last===t)return;
-  if(!m)m=S.mem[k]={q:snap(q),box:0,w:0,src:(opt&&opt.src)||SRCN[V]||"Practice",due:t,last:"",first:t};
-  if(ok){m.box=Math.min(m.box+1,5);m.due=addDays(IV[m.box])}
-  else{m.box=0;m.w++;m.due=addDays(1);S.wlog[t]=(S.wlog[t]||0)+1}
+  if(!m)m=S.mem[k]={q:snap(q),box:0,w:0,src:(opt&&opt.src)||SRCN[V]||"Practice",due:t,last:"",first:t,wd:t,fx:""};
+  if(ok){m.box=Math.min(m.box+1,5);m.due=addDays(IV[m.box]);if(m.w>0)m.fx=t}
+  else{m.box=0;m.w++;m.due=addDays(1);m.fx="";m.wd=t;S.wlog[t]=(S.wlog[t]||0)+1}
   m.last=t;save()}
-function redeem(q,opt){const k=(opt&&opt.k)||qKey(q),m=S.mem[k];if(m&&m.box===0&&m.last===today()){m.box=1;m.due=addDays(IV[1]);if(m.w>0){m.w--;S.wlog[m.last]=Math.max(0,(S.wlog[m.last]||0)-1)}save()}}
+function learnVar(q,opt,v){v=String(v||"").trim();if(!v)return;const add=o=>{if(o&&o.a!==undefined&&!String(o.a).split("|").some(k=>norm(k)===norm(v)))o.a=String(o.a)+"|"+v};add(q);const m=S.mem[(opt&&opt.k)||qKey(q)];if(m)add(m.q);save()}
+function redeem(q,opt){const k=(opt&&opt.k)||qKey(q),m=S.mem[k];if(m&&m.box===0&&m.last===today()){m.box=1;m.due=addDays(IV[1]);m.fx=today();if(m.w>0){m.w--;S.wlog[m.last]=Math.max(0,(S.wlog[m.last]||0)-1)}save()}}
 const dueKeys=(n=999)=>Object.keys(S.mem).filter(k=>S.mem[k].due<=today()&&S.mem[k].last!==today()).sort((a,b)=>S.mem[a].box-S.mem[b].box||(S.mem[a].due<S.mem[b].due?-1:1)).slice(0,n);
-const openErr=()=>Object.keys(S.mem).filter(k=>S.mem[k].w>0&&S.mem[k].box<3).sort((a,b)=>S.mem[a].box-S.mem[b].box||(S.mem[a].due<S.mem[b].due?-1:1));
+const isOpen=m=>m.w>0&&!m.fx&&m.box<3;
+const wdate=m=>m.wd||m.first||m.last||m.due||today();
+const openErr=()=>Object.keys(S.mem).filter(k=>isOpen(S.mem[k])).sort((a,b)=>wdate(S.mem[a])<wdate(S.mem[b])?-1:wdate(S.mem[a])>wdate(S.mem[b])?1:S.mem[a].box-S.mem[b].box);
 const masteredN=()=>Object.keys(S.mem).filter(k=>S.mem[k].box>=3).length;
 const findMod=k=>EV.concat(...(S.courses||[]).map(c=>c.mods)).find(x=>k.startsWith(x.id+":"));
 async function aiCorrect(text,src){
@@ -2092,7 +2103,7 @@ function review(){
   if(!L.length)return hero("Review","Nothing to review","Great. Move on to the next step or free practice.")+card(btn("Back",back,"btn-primary"));
   const i=U.i||0;
   if(i>=L.length){if(!U.cred){U.cred=1;S.log[today()]=(S.log[today()]||0)+(U.time||Math.max(1,Math.round(L.length*.4)));save()}
-    return hero("Review done",`${U.ok||0} of ${L.length} correct`,"Correct ones are pushed further out. Wrong ones come back tomorrow.")+card(btn(U.plan&&U.plan.length?"Next ▶":"Done ✓",back,"btn-primary"))}
+    return hero("Review done",`${U.ok||0} of ${L.length} correct`,"Mistakes you got right are fixed and leave your Mistake Book. Wrong ones stay and come back tomorrow.")+card(btn(U.plan&&U.plan.length?"Next ▶":"Done ✓",back,"btn-primary"))}
   const k=L[i],m=S.mem[k];if(!m){U.i=i+1;return review()}
   const q=Object.assign({},m.q,{_k:k}),r=(U.a||{})["rv"+i];
   return btn("‹ Exit",()=>go(U.from==="exam"?"errbook":"home"),"btn-sm")+hero("Review",`Question ${i+1} of ${L.length}`,"Answer from memory. The result decides when this question returns.")
@@ -2101,15 +2112,25 @@ function review(){
 /* ---- Mistake Book ---- */
 const qShow=q=>q.t==="m"?q.q:q.t==="f"?q.q:q.t==="x"?q.s:q.t==="o"?"Order: "+String(q.a).split("|")[0]:q.t==="d"?"Dictation: "+q.a:q.t==="t"?q.q:q.q||"";
 const qAns=q=>q.t==="m"?q.o[q.a]:String(q.a).split("|")[0];
+const dayLbl=d=>parseD(d).toLocaleDateString("en-US",{weekday:"short",day:"numeric",month:"short"});
+const monLbl=d=>parseD(d+"-01").toLocaleDateString("en-US",{month:"long",year:"numeric"});
 function errbook(){
-  const all=Object.keys(S.mem).filter(k=>S.mem[k].w>0),op=openErr(),fx=all.filter(k=>S.mem[k].box>=3),dq=dueKeys(),
+  U.sel=U.sel||{};U.exp=U.exp||{};
+  const op=openErr(),fixed=Object.keys(S.mem).filter(k=>S.mem[k].w>0&&!isOpen(S.mem[k])),dq=dueKeys(),
     wk=[0,1,2,3].map(w=>{let n=0;for(let i=w*7;i<w*7+7;i++)n+=S.wlog[addDays(-i)]||0;return n}),mx=Math.max(1,...wk),
-    show=all.sort((a,b)=>(S.mem[b].last||"")<(S.mem[a].last||"")?-1:1).slice(0,U.all?500:25);
-  return hero("Mistake Book",`${op.length} still need practice`,`Every wrong answer (in any exercise, AI correction or conversation) lands here and returns as a review. ${fx.length} mastered so far.`)
-  +card(`<div class="btn-row">${btn("Review due items ("+dq.length+")",()=>nav("review",{rv:dq.slice(0,15),i:0,ok:0,from:"exam"}),dq.length?"btn-primary":"")}${btn("Practice 10 open mistakes",()=>nav("review",{rv:op.slice(0,10),i:0,ok:0,from:"exam"}),op.length?"":"")}</div>`)
-  +card(`<h3>Trend: wrong answers per week</h3>`+["This week","1 week ago","2 weeks ago","3 weeks ago"].map((l,i)=>`<div class="btn-row" style="flex-wrap:nowrap;margin-bottom:6px"><span class="muted" style="width:110px">${l}</span><div class="bar2" style="flex:1"><i class="b2" style="width:${wk[i]/mx*100}%"></i></div><b style="width:28px;text-align:right">${wk[i]}</b></div>`).join("")+`<p class="muted">More practice can make the number rise at first. What matters is that it falls over the weeks.</p>`)
-  +(show.length?show.map(k=>{const m=S.mem[k],q=m.q,mod=findMod(k);
-    return card(`<div class="btn-row"><span class="badge">${esc(m.src||"")}</span><span class="badge ${m.box>=3?"badge-success":"badge-warn"}">${m.box>=3?"Mastered":"Needs work"}</span><span class="muted">wrong ${m.w}× · next review ${m.due}</span></div><p class="mt-8">${esc(qShow(q))}</p><div class="sentence-id">Answer: ${esc(qAns(q))}</div>${q.w?`<div class="muted">${esc(q.w)}</div>`:""}${mod&&mod.g?`<div class="mt-8">${btn(U.ex===k?"Hide grammar notes":"Show grammar notes",()=>{U.ex=U.ex===k?null:k;render()},"btn-sm")}</div>${U.ex===k?`<div class="sentence-block mt-8">${md(mod.g)}</div>`:""}`:""}`)}).join("")+(all.length>25&&!U.all?card(btn("Show all ("+all.length+")",()=>{U.all=1;render()},"btn-sm")):""):card("<b>No mistakes recorded yet.</b><p class='muted'>As soon as you answer something wrong, it shows up here with the correct answer.</p>"))}
+    sel=Object.keys(U.sel).filter(k=>U.sel[k]&&S.mem[k]&&isOpen(S.mem[k])),
+    groups={};op.forEach(k=>{const d=wdate(S.mem[k]);(groups[d]=groups[d]||[]).push(k)});
+  const days=Object.keys(groups).sort(),rv=keys=>nav("review",{rv:keys,i:0,ok:0,from:"exam"}),isExp=d=>U.exp[d]===undefined?d===days[0]:U.exp[d];
+  let mon="";
+  const list=days.map(d=>{const ks=groups[d],head=d.slice(0,7)!==mon?(mon=d.slice(0,7),`<h3 class="mt-14">${monLbl(mon)}</h3>`):"",allSel=ks.every(k=>U.sel[k]);
+    return head+card(`<div class="btn-row" style="justify-content:space-between"><div class="btn-row"><b style="cursor:pointer" ${act(()=>{U.exp[d]=!isExp(d);render()})}>${isExp(d)?"▾":"▸"} 📅 ${dayLbl(d)}</b><span class="badge badge-warn">${ks.length} to fix</span></div><div class="btn-row">${btn("Review this day",()=>rv(ks.slice(0,30)),"btn-sm btn-primary")}${btn(allSel?"Unselect":"Select all",()=>{ks.forEach(k=>U.sel[k]=!allSel);render()},"btn-sm")}</div></div>`
+      +(isExp(d)?ks.map(k=>{const m=S.mem[k],q=m.q,mod=findMod(k);
+        return `<div class="sentence-block mt-8"><div class="btn-row"><input type="checkbox" ${U.sel[k]?"checked":""} ${act(()=>{U.sel[k]=!U.sel[k];render()})}><span class="badge">${esc(m.src||"")}</span><span class="muted">wrong ${m.w}×</span></div><p class="mt-8">${esc(qShow(q))}</p><div class="sentence-id">Answer: ${esc(qAns(q))}</div>${q.w?`<div class="muted">${esc(q.w)}</div>`:""}${mod&&mod.g?`<div class="mt-8">${btn(U.ex===k?"Hide grammar notes":"Grammar notes",()=>{U.ex=U.ex===k?null:k;render()},"btn-sm")}</div>${U.ex===k?`<div class="sentence-block mt-8">${md(mod.g)}</div>`:""}`:""}</div>`}).join(""):""))}).join("");
+  return hero("Mistake Book",`${op.length} to fix`,`Answer a mistake correctly in a review and it leaves this list. ${fixed.length} fixed so far. You can review any mistake at any time; the dates below are just when you got them wrong.`)
+  +card(`<div class="btn-row">${btn("Review all, oldest first ("+op.length+")",()=>rv(op.slice(0,30)),op.length?"btn-primary":"")}${btn("10 oldest",()=>rv(op.slice(0,10)))}${sel.length?btn("Review selected ("+sel.length+")",()=>rv(sel),"btn-primary"):""}${sel.length?btn("Clear selection",()=>{U.sel={};render()},"btn-sm"):""}</div><div class="btn-row mt-8">${btn("Spaced review: due today ("+dq.length+")",()=>rv(dq.slice(0,15)),"btn-sm")}</div><p class="muted mt-8">Spaced review is the automatic schedule that brings older items back. It never blocks you from reviewing manually.</p>`)
+  +(op.length?list:card("<b>Nothing to fix right now 🎉</b><p class='muted'>New mistakes show up here as soon as you answer something wrong.</p>"))
+  +(fixed.length?card(btn(U.fx?"Hide fixed ("+fixed.length+")":"Show fixed ("+fixed.length+")",()=>{U.fx=!U.fx;render()},"btn-sm")+(U.fx?fixed.slice(0,40).map(k=>`<div class="sentence-block mt-8">✅ ${esc(qShow(S.mem[k].q))}<div class="sentence-id">${esc(qAns(S.mem[k].q))}</div></div>`).join(""):"")):"")
+  +card(`<h3>Trend: wrong answers per week</h3>`+["This week","1 week ago","2 weeks ago","3 weeks ago"].map((l,i)=>`<div class="btn-row" style="flex-wrap:nowrap;margin-bottom:6px"><span class="muted" style="width:110px">${l}</span><div class="bar2" style="flex:1"><i class="b2" style="width:${wk[i]/mx*100}%"></i></div><b style="width:28px;text-align:right">${wk[i]}</b></div>`).join("")+`<p class="muted">More practice can make the number rise at first. What matters is that it falls over the weeks.</p>`)}
 
 /* ---- Time Target ---- */
 function tgUpd(){const rem=remMin(),w=+$("#tgW").value,d=+$("#tgD").value,pm=+$("#tgP").value;
@@ -2230,7 +2251,7 @@ function vMixed(a,min,max,nm,E){const o=[];vArr(a,min,max,nm,E).forEach((q,i)=>{
   else if(q.type==="translate"){if(sOK(q.answers))o.push({t:"t",q:T1(q.q),a:String(q.answers).split(";;").map(T1).filter(Boolean).join("|"),w:T1(q.why||"")});else bad()}
   else bad()});return o}
 const MIXFMT=`{"type":"mcq","q":"question","correct":"...","wrong":["...","..."],"why":"short Indonesian reason"}  OR  {"type":"fill","q":"sentence with exactly one ___ and the base word in parentheses at the very end","answers":"answer ;; other accepted answer","why":"short Indonesian reason"}  OR  {"type":"translate","q":"Indonesian sentence","answers":"English ;; another correct English variant ;; ...","why":"short Indonesian reason"}`;
-const gBase=(lv,t)=>`Level: CEFR ${lv}. ${LVHINT[lv]}\nTopic: ${t}\nUse natural, current, everyday English that real people say (not business or client-meeting English unless the topic asks for it). Indonesian must be casual (aku, kamu). In fill and translate answers, list every acceptable variant, including contracted and full forms (I'd / I would). Reply with the JSON object only.\n`;
+const gBase=(lv,t)=>`Level: CEFR ${lv}. ${LVHINT[lv]}\nTopic: ${t}\nUse natural, current, everyday English that real people say (not business or client-meeting English unless the topic asks for it). Indonesian must be casual (aku, kamu). In fill and translate answers, be generous: list 4 to 8 acceptable variants, including contracted and full forms (I'd / I would), different natural verb choices (watch / see / go to), and variants with or without words like yet, ever, already when the meaning is still right. Remember that Indonesian 'belum pernah' means 'have never', while 'belum ... ' alone can be 'haven't ... yet'. Reply with the JSON object only.\n`;
 const KINDS={
  reading:{label:"Reading",ph:"For example: a bad day at the airport",min:5,
   prompt:(lv,t)=>gBase(lv,t)+`Write ONE short reading text (110-170 English words) about the topic, in the style of a blog post, message, story or explainer, not a textbook.\nReturn: {"title":"English title","sentences":[["English sentence","Indonesian translation"], ... 8 to 12 sentences],"questions":[{"q":"","correct":"","wrong":["",""]}, ... exactly 4 (main idea, detail, word in context, inference when the level allows)],"words":[["word or phrase","Indonesian meaning","short English example"], ... exactly 6]}`,
