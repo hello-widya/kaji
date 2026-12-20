@@ -490,7 +490,7 @@ input[type=text],input[type=password],input[type=number],textarea{border-radius:
 .drawer-x{display:none}
 @media (max-width:900px){
  .sidebar{z-index:60;padding-bottom:40px;max-width:86vw;overscroll-behavior:contain}
- .drawer-x{display:block;align-self:flex-end;border:0;background:var(--surface-2);color:var(--text);font:inherit;font-weight:800;border-radius:99px;padding:6px 14px;margin-bottom:8px;cursor:pointer}
+ .drawer-x{display:block;position:absolute;top:10px;right:12px;width:28px;height:28px;border:0;background:none;color:var(--muted);font-size:1.05rem;line-height:1;border-radius:50%;cursor:pointer;padding:0}
  .scrim{position:fixed;inset:0;background:rgba(30,15,8,.45);z-index:55;display:none}.sidebar.open~.scrim{display:block}
  .mobile-bar .mbtn{display:none}
 }
@@ -518,7 +518,7 @@ details summary{cursor:pointer;font-weight:700}
 
   <!-- SIDEBAR -->
   <aside class="sidebar" id="sidebar">
-    <button class="drawer-x" onclick="document.getElementById('sidebar').classList.remove('open')">✕ Close</button>
+    <button class="drawer-x" onclick="document.getElementById('sidebar').classList.remove('open')">✕</button>
     <div class="brand">
       <div class="brand-icon" role="img" aria-label="English Studio"></div>
       <div>
@@ -2381,13 +2381,17 @@ async function makeModule(c,i,cb){
 function kursus(){
   U.lv=U.lv||"A2";U.n=U.n||8;const cs=S.courses||[],cur=curCourse();
   const gen=async(c,i)=>{const mine=U;mine.busy=1;mine.msg="Preparing module "+(i+1)+"…";mine.err="";render();try{await makeModule(c,i,x=>{mine.msg=x;if(U===mine)render()});mine.msg="Module "+(i+1)+" is ready."}catch(e){mine.err=e.message}mine.busy=0;if(U===mine)render()};
-  const make=async()=>{const topic=(U.topic||"").trim();if(!topic)return alert("Enter a topic first.");const mine=U;mine.busy=1;mine.msg="Getting ready…";mine.err="";render();try{await createCourse(U.lv,topic,U.n,x=>{mine.msg=x;if(U===mine)render()});mine.msg="Your AI path is ready and now active.";mine.topic=""}catch(e){mine.err=e.message}mine.busy=0;if(U===mine)render()};
+  const make=async()=>{const topic=(U.topic||"").trim();if(!topic)return alert("Enter a topic first.");const mine=U;mine.busy=1;mine.msg="Getting ready…";mine.err="";render();try{await createCourse(U.lv,topic,U.n,x=>{mine.msg=x;if(U===mine)render()});mine.msg="Your AI path is ready and now active.";mine.topic="";mine.knew=false}catch(e){mine.err=e.message}mine.busy=0;if(U===mine)render()};
   const prog=c=>`${c.mods.filter(x=>x.ready).length}/${c.mods.length} modules generated · ${pathPctOf(c.mods)}% done`;
-  return hero("AI Path",cs.length?"Your AI paths":"Create your first AI path","Ask AI to build a structured course from any topic. Progress on AI paths is saved separately from the Built-in path. Switch back any time with the button at the bottom of the sidebar.")
-  +cs.map(c=>{const nx=c.mods.findIndex(x=>!x.ready),on=cur&&cur.id===c.id;return card(`<div class="btn-row"><span class="badge ${on?"badge-success":"badge-primary"}">${on?"Active":c.lv}</span><b>${esc(c.topic)}</b></div><p class="muted">${esc(prog(c))} · created ${c.created}</p><div class="btn-row">${on?"":btn("Use this path",()=>setPath(c.id),"btn-sm")}${nx>=0&&S.key?btn("Prepare module "+(nx+1)+" now",()=>gen(c,nx),"btn-sm"):""}${btn("Delete",()=>{if(confirm("Delete this AI path and its progress?")){S.courses=S.courses.filter(x=>x.id!==c.id);c.mods.forEach(m=>{delete S.ps[m.id];Object.keys(S.mem).forEach(k=>{if(k.startsWith(m.id+":"))delete S.mem[k]})});if(S.path===c.id){S.path=S.courses[0]?S.courses[0].id:"b";S.lastAI=S.path}save();render()}},"btn-sm")}</div>`)}).join("")
-  +card(`<h3>Create a new AI path</h3>`+(S.key?`<label>Level</label><div class="chips mt-8">${LV.map(l=>`<button class="chip ${U.lv===l?"on":""}" ${act(()=>{U.lv=l;render()})}>${l}</button>`).join("")}</div>${U.lv==="C1"||U.lv==="C2"?'<p class="muted mt-8">Note: at C1 and C2 the AI is more likely to slip on nuance and idioms. Treat the result as a draft.</p>':""}<label class="mt-14" style="display:block">Topic</label>${topicDD("topic")}<label class="mt-14" style="display:block">Number of modules</label><div class="chips mt-8">${[6,8,10,12].map(n=>`<button class="chip ${U.n===n?"on":""}" ${act(()=>{U.n=n;render()})}>${n}</button>`).join("")}</div><div class="mt-14">${btn(U.busy?"⏳ "+esc(U.msg||"…"):"Create outline",make,"btn-primary")}</div><p class="muted mt-8">AI drafts only the outline first. Each module is generated when you reach it (about 20-60 seconds), which saves quota and lets it adapt.</p>`:noKey())
+  const open=cs.length===0||U.knew||U.busy;
+  const panel=card(`<h3>Create a new AI path</h3>`+(S.key?`<label>Level</label><div class="chips mt-8">${LV.map(l=>`<button class="chip ${U.lv===l?"on":""}" ${act(()=>{U.lv=l;render()})}>${l}</button>`).join("")}</div>${U.lv==="C1"||U.lv==="C2"?'<p class="muted mt-8">Note: at C1 and C2 the AI is more likely to slip on nuance and idioms. Treat the result as a draft.</p>':""}<label class="mt-14" style="display:block">Topic</label>${topicDD("topic")}<label class="mt-14" style="display:block">Number of modules</label><div class="chips mt-8">${[6,8,10,12].map(n=>`<button class="chip ${U.n===n?"on":""}" ${act(()=>{U.n=n;render()})}>${n}</button>`).join("")}</div><div class="mt-14">${btn(U.busy?"⏳ "+esc(U.msg||"…"):"Create outline",make,"btn-primary")}</div><p class="muted mt-8">AI drafts only the outline first. Each module is generated when you reach it (about 20-60 seconds), which saves quota and lets it adapt.</p>`:noKey())
     +(U.err?`<p style="color:var(--danger)">${esc(U.err)}</p>`:U.msg&&!U.busy?`<p><b>${esc(U.msg)}</b></p>`:"")+(U.busy&&cs.length?`<p class="muted">⏳ ${esc(U.msg||"")}</p>`:""))
-  +card(`<h3>AI model</h3>${modelPicker()}<p class="muted">Used when generating outlines and modules, free-practice material and AI corrections. Edit the dropdown list in Settings.</p>`)}
+  +card(`<h3>AI model</h3>${modelPicker()}<p class="muted">Used when generating outlines and modules, free-practice material and AI corrections. Edit the dropdown list in Settings.</p>`);
+  return hero("AI Path",cs.length?"Your AI paths":"Create your first AI path","Ask AI to build a structured course from any topic. Progress on AI paths is saved separately from the Built-in path. Switch back any time with the button at the bottom of the sidebar.")
+  +(cs.length?`<div class="btn-row" style="justify-content:space-between;align-items:center;margin-bottom:12px"><h3 style="margin:0">Your paths</h3>${btn(open?"✕ Close":"＋ New path",()=>{U.knew=!U.knew;render()},"btn-sm")}</div>`:"")
+  +(open?panel:"")
+  +cs.map(c=>{const nx=c.mods.findIndex(x=>!x.ready),on=cur&&cur.id===c.id;return card(`<div class="btn-row"><span class="badge ${on?"badge-success":"badge-primary"}">${on?"Active":c.lv}</span><b>${esc(c.topic)}</b></div><p class="muted">${esc(prog(c))} · created ${c.created}</p><div class="btn-row">${on?"":btn("Use this path",()=>setPath(c.id),"btn-sm")}${nx>=0&&S.key?btn("Prepare module "+(nx+1)+" now",()=>gen(c,nx),"btn-sm"):""}${btn("Delete",()=>{if(confirm("Delete this AI path and its progress?")){S.courses=S.courses.filter(x=>x.id!==c.id);c.mods.forEach(m=>{delete S.ps[m.id];Object.keys(S.mem).forEach(k=>{if(k.startsWith(m.id+":"))delete S.mem[k]})});if(S.path===c.id){S.path=S.courses[0]?S.courses[0].id:"b";S.lastAI=S.path}save();render()}},"btn-sm")}</div>`)}).join("")
+}
 
 /* ---- wire into the app ---- */
 Object.assign(VIEWS,{home,jalur,step,review,errbook,target,kursus,modul:dashboard});
