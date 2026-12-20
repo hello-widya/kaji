@@ -494,6 +494,23 @@ input[type=text],input[type=password],input[type=number],textarea{border-radius:
  .scrim{position:fixed;inset:0;background:rgba(30,15,8,.45);z-index:55;display:none}.sidebar.open~.scrim{display:block}
  .mobile-bar .mbtn{display:none}
 }
+.callcard{background:linear-gradient(160deg,var(--g1),var(--g2));color:#f6ecda;border-radius:26px;padding:20px;margin-bottom:14px;box-shadow:var(--shadow);text-align:center}
+.callhead{display:flex;justify-content:space-between;font-size:.85rem;font-weight:800;opacity:.85}
+.avatar{width:120px;height:120px;border-radius:50%;margin:18px auto 10px;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;font-size:3rem;transition:box-shadow .2s}
+.avatar.ring-l{box-shadow:0 0 0 10px rgba(217,120,92,.45),0 0 0 22px rgba(217,120,92,.2);animation:pl 1.2s infinite}
+.avatar.ring-s{box-shadow:0 0 0 10px rgba(143,166,90,.5),0 0 0 22px rgba(143,166,90,.2);animation:pl 1.6s infinite}
+.avatar.ring-t{box-shadow:0 0 0 10px rgba(217,166,94,.45)}
+@keyframes pl{50%{transform:scale(1.05)}}
+.sp-status{font-weight:800;font-size:1.05rem;margin-top:12px}.sp-interim{min-height:2.6em;opacity:.9;font-style:italic;margin:6px 0}
+.callbtns{display:flex;justify-content:center;gap:12px;margin-top:10px;flex-wrap:wrap}
+.cbtn{width:68px;height:68px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:1.5rem;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;font:inherit}
+.cbtn small{font-size:.62rem;font-weight:800;margin-top:-2px}.cbtn.big{width:84px;height:84px;background:var(--i2);font-size:1.9rem}.cbtn.big.on{background:#c0392b}.cbtn:disabled{opacity:.4}
+.callcard .btn-row label,.callcard .fb-l{color:#f6ecda}.callcard input[type=text]{color:var(--text)}.callcard .fb-fix{background:rgba(255,255,255,.12);color:#f6ecda;border-color:transparent}
+.btn-danger{background:#c0392b!important;color:#fff!important;border-color:transparent!important}
+.wprompt{margin-top:14px;padding:14px;border-radius:18px;background:var(--t1)}.wp{font-size:1.1rem;font-weight:800;line-height:1.35}
+.mhead{display:flex;gap:10px;align-items:center;padding:10px 4px;margin-top:6px;border-bottom:2px solid var(--border);cursor:pointer}.mhead b{flex:1}
+.drow{border-bottom:1px solid var(--border);padding:8px 0}.dbody{padding:8px 4px 4px 46px}
+details summary{cursor:pointer;font-weight:700}
 
   </style>
 </head>
@@ -1965,7 +1982,7 @@ async function ttsReq(text,cfg,key){
     const rate=+((/rate=(\d+)/.exec(p.inlineData.mimeType||"")||[])[1]||24000),bytes=b64bytes(p.inlineData.data),b=pcmBuf(bytes,rate);
     vBump(m);AC.set(key,{pcm:bytes.buffer,rate});TTSC.set(key,b);if(TTSC.size>40)TTSC.delete(TTSC.keys().next().value);return b}
   const e=new Error(vAvail().length||!last?"no TTS model is available":"all TTS models are out of quota right now");e.status=429;e.all=true;throw e}
-function playBuf(b,tok){if(tok!==VTOKEN)return;const c=vctx();if(c.state==="suspended")c.resume();const s=c.createBufferSource();s.buffer=b;s.connect(c.destination);VSRC.push(s);s.start()}
+function playBuf(b,tok){if(tok!==VTOKEN)return;const c=vctx();if(c.state==="suspended")c.resume();const s=c.createBufferSource();s.buffer=b;s.connect(c.destination);VSRC.push(s);s.onended=()=>{if(tok===VTOKEN&&window.vDone)window.vDone()};s.start()}
 function ttsWarn(e){vToast("");if(!VWARN||!e.all){VWARN=1;vToast(e.all?"Natural voice quota used up on all models. Using the browser voice until it resets.":"Natural voice unavailable ("+String(e.message).slice(0,70)+"). Using the browser voice.",5000)}}
 /* browser fallback: pick the best English voices, one per speaker */
 const enVoices=()=>(window.speechSynthesis?speechSynthesis.getVoices():[]).filter(v=>/^en/i.test(v.lang));
@@ -1975,7 +1992,7 @@ let VQN=0;
 function quotaNote(){if(S.key&&vs().eng!=="browser"&&!vAvail().length&&!VQN){VQN=1;vToast("Natural voice quota is used up on all models today. Using the browser voice.",5000)}}
 function browserSay(lines,rate){quotaNote();if(!window.speechSynthesis)return alert("This browser does not support speech.");
   const[A,B]=pickVoices(),sp=rate||vs().rate;
-  lines.forEach(l=>{const u=new SpeechSynthesisUtterance(l[1]),two=l[0]==="B",vo=two&&B?B:A;if(vo){u.voice=vo;u.lang=vo.lang}else u.lang="en-US";u.rate=sp;u.pitch=two&&!B?1.2:1;speechSynthesis.speak(u)})}
+  lines.forEach((l,li)=>{const u=new SpeechSynthesisUtterance(l[1]),two=l[0]==="B",vo=two&&B?B:A;if(vo){u.voice=vo;u.lang=vo.lang}else u.lang="en-US";u.rate=sp;u.pitch=two&&!B?1.2:1;if(li===lines.length-1){const t0=VTOKEN;u.onend=u.onerror=()=>{if(t0===VTOKEN&&window.vDone)window.vDone()}}speechSynthesis.speak(u)})}
 const vcfg=n=>({voiceConfig:{prebuiltVoiceConfig:{voiceName:n}}});
 async function say(t,rate){
   stopVoice();const tok=VTOKEN,slow=!!rate&&rate<.8;
@@ -2477,6 +2494,183 @@ function backupDownload(){const k=document.getElementById("bkk");const d=JSON.pa
 function backupRestore(file){if(!file)return;const r=new FileReader();r.onload=()=>{let d;try{const j=JSON.parse(r.result);d=j.data||j;if(!d||typeof d!=="object"||!("mem" in d||"ps" in d||"cards" in d||"diary" in d))throw 0}catch(e){return alert("This does not look like an English Studio backup file.")}
   if(!confirm("Replace ALL progress on this device with the backup?"))return;const keep=S.key;Object.keys(S).forEach(k=>delete S[k]);Object.assign(S,d);if(!S.key)S.key=keep||"";save();location.reload()};r.readAsText(file)}
 function backupCard(){return card(`<h3>Backup & move your progress</h3><p class="muted">Progress is stored inside this browser. Installing the app from a web address starts with an empty app, so download a backup here first, then restore it there.</p><div class="btn-row">${btn("⬇ Download backup",backupDownload,"btn-sm btn-primary")}<label class="btn btn-sm" style="cursor:pointer">⬆ Restore backup<input type="file" accept="application/json,.json" style="display:none" onchange="backupRestore(this.files[0])"></label></div><label class="mt-8" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="bkk"> <span class="muted">Include my Gemini API key in the file (anyone with the file could use it)</span></label>`)}
+
+/* ---- Live Speaking (call-style) + Writing studio ---- */
+const SCN=[
+["Meeting someone new","👋","You are Maya, a friendly person the learner just met at a friend's party. Make casual small talk.","Hi! I'm Maya. I don't think we've met. How do you know the host?",["Nice to meet you.","How do you know…?","What do you do for fun?","That sounds interesting!"]],
+["Ordering at a cafe","☕","You are a barista at a busy cafe. The learner is a customer ordering and asking about the menu.","Hi there! Welcome in. What can I get started for you?",["Can I have…, please?","What do you recommend?","Could I get that to go?","Does it come with…?"]],
+["Asking for directions","🧭","You are a local person on the street. The learner is a tourist who is a bit lost and asks you for directions.","Oh hi! You look a little lost. Can I help you find something?",["Excuse me, how do I get to…?","Is it far from here?","Could you say that again?","Thanks so much!"]],
+["Talking about your weekend","🎉","You are a friendly coworker-friend chatting on Monday morning about the weekend. Be curious about the learner's weekend.","Hey, good morning! Did you do anything fun this weekend?",["I stayed home and…","We went to…","It was pretty relaxing.","What about you?"]],
+["Gaming and hobbies","🎮","You are an online friend who loves games and hobbies. Chat casually about what the learner likes to play or do.","Hey! So what have you been playing lately?",["I'm really into…","I've been playing it for…","My favorite part is…","Have you tried…?"]],
+["Shopping and bargaining","🛍️","You are a shop owner at a market. The learner wants to buy something and tries to get a better price politely.","Hello! Take a look around. Is there anything you're interested in?",["How much is this?","Can you give me a discount?","That's a bit expensive.","I'll take it."]],
+["At the doctor","🩺","You are a kind doctor. The learner is a patient describing how they feel. Ask simple follow-up questions.","Hi, come on in. So, what brings you in today?",["I've had a headache since…","It hurts when I…","How often should I take it?","Is it serious?"]],
+["At the airport","✈️","You are an airline check-in agent. The learner is a traveller checking in for a flight.","Good afternoon! Where are you flying to today?",["I'd like to check in.","Is there a window seat?","How many bags can I take?","What time does boarding start?"]],
+["Booking by phone","📞","You are a receptionist at a restaurant. The learner calls to make a reservation.","Thank you for calling Luna Kitchen. How can I help you?",["I'd like to book a table for…","Do you have anything at…?","Could you spell that?","Can I change it to…?"]],
+["Making plans with a friend","📅","You are a good friend. You and the learner are trying to pick a day and place to hang out.","Hey! We should really hang out this week. What are you up to?",["Are you free on…?","How about we…?","That works for me.","Let's meet at…"]],
+["Complaining politely","😤","You are customer service. The learner has a problem with an order and wants it solved politely.","Hello, customer support. How can I help you today?",["I'm sorry to bother you, but…","It hasn't arrived yet.","Could you fix this for me?","I'd appreciate it."]],
+["Talking about movies and music","🎬","You are a friend who loves movies, series and music. Ask the learner what they watch and listen to, and share short opinions.","Hey! Seen any good movies or shows lately?",["I recently watched…","It was about…","I loved the ending.","I'd recommend it."]],
+["Meeting a friend's family","🏡","You are a friend's mother meeting the learner for the first time at their home. Be warm and ask polite questions.","Oh, you must be the friend I've heard so much about! Please, come in. How was your trip here?",["Thank you for having me.","It smells great!","I'm from…","Could I help with anything?"]],
+["Telling about your day","🌙","You are a close friend who calls in the evening to hear about the learner's day. Ask follow-up questions and react naturally.","Hey, you! How was your day?",["It was kind of busy.","First I…, then I…","I was so tired that…","Anyway, how about you?"]],
+["Friendly debate","💭","You are a friendly debate partner. Pick a light everyday topic (e.g. cats vs dogs, mornings vs nights) and respectfully disagree with the learner so they practise giving opinions and reasons.","Okay, quick question. Are you more of a morning person or a night person? And why?",["In my opinion…","I see your point, but…","The reason is…","I totally agree."]]];
+const spScn=n=>SCN.find(s=>s[0]===n)||[n,"💬","You are a friendly conversation partner. Role-play this situation with the learner: "+n+".","Hi! Let's get started. Go ahead whenever you're ready.",[]];
+const spNames=()=>SCN.map(s=>s[0]).concat(S.myscn||[]);
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let REC=null,SPT=null,SPI=null;
+function spStop(){if(REC){try{REC.onend=null;REC.abort()}catch(e){}REC=null}window.vDone=null;clearTimeout(SPT);clearInterval(SPI)}
+go=(function(g){return function(v){spStop();return g(v)}})(go);
+const spMin=C=>Math.max(0,Math.round((Date.now()-C.t0)/6e4));
+const spWords=C=>C.msgs.filter(m=>m.role==="user").reduce((a,m)=>a+(m.text.match(/[A-Za-z']+/g)||[]).length,0);
+function spUpd(){const C=U.sp;if(!C)return;const e=$("#spLive");if(e)e.innerHTML=spLive(C);const t=$("#spT");if(t){const s=Math.round((Date.now()-C.t0)/1e3);t.textContent=String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}}
+const spLabel=C=>({listen:"Listening… speak now",think:"Thinking…",speak:C.name&&"Tutor is talking",idle:C.hands?"Paused":"Tap the mic to speak"}[C.phase]||"");
+const spLive=C=>`<div class="sp-status">${spLabel(C)}</div><div class="sp-interim">${esc(C.interim||"")}</div>`;
+function spListen(C){if(!SR||C.over||U.sp!==C)return;C.phase="listen";C.interim="";render();
+  const r=new SR();REC=r;r.lang="en-US";r.interimResults=true;r.continuous=false;r.maxAlternatives=1;let fin="";
+  r.onresult=e=>{let it="";for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0].transcript;if(e.results[i].isFinal)fin+=t+" ";else it+=t}C.interim=(fin+it).trim();spUpd()};
+  r.onerror=e=>{C.err=e.error;if(e.error==="not-allowed"||e.error==="service-not-allowed")C.noMic=1};
+  r.onend=()=>{REC=null;if(C.over||U.sp!==C)return;const t=(fin||C.interim||"").trim();
+    if(t){C.silent=0;spSend(C,t)}
+    else if(C.noMic){C.phase="idle";C.hands=false;render()}
+    else if(C.hands&&C.phase==="listen"&&(C.silent=(C.silent||0)+1)<3)spListen(C);
+    else{C.phase="idle";C.hands=false;render()}};
+  try{r.start()}catch(e){C.phase="idle";render()}}
+function spMic(){const C=U.sp;if(!C||C.over)return;
+  if(C.phase==="listen"&&REC){try{REC.stop()}catch(e){}return}
+  stopVoice();window.vDone=null;clearTimeout(SPT);C.hands=true;C.silent=0;spListen(C)}
+function spSpeak(C,text){
+  if(!C.voice){if(C.hands&&SR)spListen(C);else{C.phase="idle";render()}return}
+  C.phase="speak";render();let done=false;
+  const fin=()=>{if(done)return;done=true;clearTimeout(SPT);window.vDone=null;if(C.over||U.sp!==C)return;if(C.hands&&SR)spListen(C);else{C.phase="idle";render()}};
+  window.vDone=fin;clearTimeout(SPT);SPT=setTimeout(fin,text.split(/\s+/).length*600+15000);say(text)}
+const spNorm=s=>String(s||"").toLowerCase().replace(/[^a-z0-9' ]+/g," ").replace(/\s+/g," ").trim();
+async function spSend(C,t){t=t.trim();if(!t||C.phase==="think")return;C.msgs.push({role:"user",text:t});C.draft="";C.phase="think";C.help=null;render();
+  const hist=C.msgs.slice(-14).map(m=>(m.role==="user"?"Learner: ":"You: ")+m.text).join("\n");
+  const sys=`You are a warm, natural conversation partner helping an Indonesian learner (CEFR ${C.lv}) practise SPOKEN English in a phone-call style chat. ${C.sit} Stay in the role. The "reply" must be 1-2 short sentences in spoken style with contractions, react to what the learner said before asking anything, ask at most one question, no emojis, no lists, no stage directions. Match the level: very simple words for A1-A2, richer language for B2 and above. The learner's text comes from speech recognition, so ignore capitalization, punctuation and tiny recognition slips. Reply with one JSON object only.`;
+  const usr=`Conversation so far:\n${hist}\n\nReturn: {"reply":"your next spoken line","tip":${C.coach?`null or {"said":"EXACT words copied from the learner's last message that are wrong or unnatural","better":"how a natural speaker would say it","why":"one short reason in casual Indonesian"}. Give a tip only for a real grammar mistake or clearly unnatural phrasing. Most turns should be null.`:"null"}}`;
+  try{const d=await aiJson(sys,usr,400);if(U.sp!==C||C.over)return;
+    const rp=d&&typeof d.reply==="string"&&d.reply.trim();if(!rp)throw new Error("The tutor gave an empty answer. Try again.");
+    const lm=C.msgs[C.msgs.length-1],tp=d.tip;
+    if(C.coach&&tp&&typeof tp.said==="string"&&typeof tp.better==="string"&&spNorm(tp.said)!==spNorm(tp.better)&&spNorm(t).includes(spNorm(tp.said))){lm.tip={o:tp.said.trim(),c:tp.better.trim(),why:String(tp.why||"").trim()};C.tips.push(lm.tip);track({t:"x",s:lm.tip.o,a:lm.tip.c,w:lm.tip.why},false,{k:"sp"+hash(spNorm(lm.tip.o)+"|"+spNorm(lm.tip.c)),src:"Speaking"})}
+    C.msgs.push({role:"model",text:rp.trim()});spSpeak(C,rp.trim())}
+  catch(e){if(U.sp!==C)return;C.msgs.pop();C.err="ai";C.errMsg=e.message;C.phase="idle";C.hands=false;render()}}
+function spStart(name,lv,coach,voice){if(!S.key)return;const sc=spScn(name);
+  try{vctx().resume()}catch(e){}
+  const C=U.sp={name,sit:sc[2],lv,coach,voice,hands:!!SR&&voice,msgs:[{role:"model",text:sc[3]}],tips:[],t0:Date.now(),phase:"idle",interim:"",typing:!SR};
+  clearInterval(SPI);SPI=setInterval(()=>{if(U.sp===C&&!C.over)spUpd()},1000);spSpeak(C,sc[3])}
+async function spEnd(C){C.over=true;spStop();stopVoice();C.mins=spMin(C);const turns=C.msgs.filter(m=>m.role==="user").length;C.sum=null;C.sumBusy=turns>=2;render();
+  const rec={date:today(),name:C.name,lv:C.lv,mins:C.mins,turns,tips:C.tips.length,words:spWords(C)};
+  S.calls=S.calls||[];S.calls.unshift(rec);S.calls=S.calls.slice(0,80);save();
+  if(turns<2){return}
+  try{const d=await aiJson("You are a supportive English speaking coach for an Indonesian learner. Reply with one JSON object only.",
+   `Scenario: ${C.name}. Learner level ${C.lv}.\nTranscript:\n${C.msgs.map(m=>(m.role==="user"?"Learner: ":"Tutor: ")+m.text).join("\n")}\n\nReturn: {"good":"one or two sentences in casual Indonesian about what the learner did well","next":["3 short natural English phrases or sentences the learner could have used or should try next time, relevant to this conversation"],"focus":"one thing to focus on next time, in casual Indonesian, one sentence"}`,600);
+    C.sum={good:String(d.good||""),next:(Array.isArray(d.next)?d.next:[]).filter(x=>typeof x==="string").slice(0,3),focus:String(d.focus||"")};rec.sum=C.sum;save()}catch(e){}
+  C.sumBusy=false;if(V==="speaking")render()}
+async function spHelp(C){C.helpBusy=1;render();
+  try{const d=await aiJson("You help an Indonesian learner (CEFR "+C.lv+") reply in a spoken English conversation. Reply with one JSON object only.",`Situation: ${C.sit}\nConversation:\n${C.msgs.slice(-8).map(m=>(m.role==="user"?"Learner: ":"Tutor: ")+m.text).join("\n")}\n\nReturn: {"options":["3 different short, natural things the learner could say next, each 1 sentence, at their level"]}`,300);
+    C.help=(Array.isArray(d.options)?d.options:[]).filter(x=>typeof x==="string").slice(0,3)}catch(e){C.help=[]}
+  C.helpBusy=0;if(U.sp===C)render()}
+const spBubbles=C=>C.msgs.map(m=>`<div class="msg ${m.role==="user"?"msg-user":"msg-ai"}">${esc(m.text)}${m.tip?`<div class="msg-feedback">✏️ <del>${esc(m.tip.o)}</del> → <b>${esc(m.tip.c)}</b>${m.tip.why?`<br><span class="muted">${esc(m.tip.why)}</span>`:""}</div>`:""}</div>`).join("");
+function spCall(C){
+  const ring=C.phase==="listen"?"ring-l":C.phase==="speak"?"ring-s":C.phase==="think"?"ring-t":"";
+  return `<div class="callcard"><div class="callhead"><span>${esc(C.name)} · ${C.lv}</span><b id="spT">00:00</b></div>
+   <div class="avatar ${ring}"><span>${C.phase==="listen"?"🎤":C.phase==="think"?"💭":"🧑‍🏫"}</span></div><div id="spLive">${spLive(C)}</div>
+   <div class="callbtns"><button class="cbtn" title="Hear it again" ${act(()=>{const l=[...C.msgs].reverse().find(m=>m.role==="model");if(l){window.vDone=null;say(l.text)}})}>🔊<small>Replay</small></button>
+   <button class="cbtn big ${C.phase==="listen"?"on":""}" ${SR?"":"disabled"} ${act(spMic)}>${C.phase==="listen"?"⏹":"🎤"}<small>${C.phase==="listen"?"Send":"Speak"}</small></button>
+   <button class="cbtn" ${act(()=>{C.typing=!C.typing;render()})}>⌨️<small>Type</small></button>
+   <button class="cbtn" ${act(()=>spHelp(C))}>${C.helpBusy?"⏳":"💡"}<small>Help me</small></button></div>
+   ${SR?"":'<p class="muted" style="text-align:center">This browser has no speech recognition. Use Chrome for voice, or type your answers.</p>'}
+   ${C.noMic?'<p style="color:var(--danger);text-align:center">Microphone is blocked. Allow it in your browser site settings, or type instead.</p>':""}
+   ${C.err==="ai"?`<p style="color:var(--danger);text-align:center">${esc(C.errMsg||"AI failed")} · ${esc("say or type it again")}</p>`:""}
+   ${C.typing?`<div class="btn-row mt-8" style="flex-wrap:nowrap"><input type="text" id="spIn" value="${esc(C.draft||"")}" placeholder="Type your reply…" oninput="U.sp.draft=this.value" onkeydown="if(event.key==='Enter'){event.preventDefault();spTypeSend()}"><button class="btn btn-primary" onclick="spTypeSend()">Send</button></div>`:""}
+   ${C.help&&C.help.length?`<div class="mt-8"><div class="fb-l">You could say</div>${C.help.map(h=>`<div class="fb-fix" style="display:flex;gap:8px;align-items:center"><span style="flex:1">${esc(h)}</span>${spk(h)}${btn("Use",()=>spSend(C,h),"btn-sm btn-primary")}</div>`).join("")}</div>`:""}
+   <div class="btn-row mt-8" style="justify-content:space-between"><label style="display:flex;gap:6px;align-items:center"><input type="checkbox" ${C.voice?"checked":""} ${act(()=>{C.voice=!C.voice;if(!C.voice)stopVoice();render()})}> Tutor speaks aloud</label>${btn("End call",()=>spEnd(C),"btn-danger btn-sm")}</div></div>
+  `+card(`<h3>Transcript</h3><div class="chat-box" id="chat">${spBubbles(C)}</div>`)}
+function spTypeSend(){const C=U.sp,i=$("#spIn");if(!C||!i)return;const t=i.value.trim();if(!t)return;stopVoice();window.vDone=null;clearTimeout(SPT);if(REC){try{REC.onend=null;REC.abort()}catch(e){}REC=null}C.hands=false;spSend(C,t)}
+function spSummary(C){const turns=C.msgs.filter(m=>m.role==="user").length;
+  return `<h1 class="pg">Call finished</h1><div class="grid-2"><div class="tile t1"><div class="ico i1">⏱️</div><b class="big2">${C.mins}</b><span class="muted">minutes talking</span></div><div class="tile t3"><div class="ico i3">💬</div><b class="big2">${turns}</b><span class="muted">things you said</span></div><div class="tile t5"><div class="ico i5">🔤</div><b class="big2">${spWords(C)}</b><span class="muted">English words</span></div><div class="tile t4"><div class="ico i4">✏️</div><b class="big2">${C.tips.length}</b><span class="muted">tips (saved to Mistake Book)</span></div></div>`
+  +(C.sumBusy?card("<b>⏳ Writing your feedback…</b>"):C.sum?card(`<h3>Coach notes</h3>${C.sum.good?`<p>👍 ${esc(C.sum.good)}</p>`:""}${C.sum.next.length?`<div class="fb-l mt-14">Try these next time</div>`+C.sum.next.map(x=>`<div class="fb-fix" style="display:flex;gap:8px;align-items:center"><span style="flex:1">${esc(x)}</span>${spk(x)}</div>`).join(""):""}${C.sum.focus?`<p class="mt-8">🎯 ${esc(C.sum.focus)}</p>`:""}`):"")
+  +(C.tips.length?card(`<h3>Fix these</h3>`+C.tips.map(t=>`<div class="fb-fix"><div class="fb-old"><del>${esc(t.o)}</del></div><div class="fb-new">${esc(t.c)}</div>${t.why?`<div class="muted">${esc(t.why)}</div>`:""}</div>`).join("")):"")
+  +card(`<h3 style="cursor:pointer" ${act(()=>{C.tr=!C.tr;render()})}>Transcript ${C.tr?"▾":"▸"}</h3>${C.tr?`<div class="chat-box">${spBubbles(C)}</div>`:""}`)
+  +card(`<div class="btn-row">${btn("Call again",()=>{const s=C;U.sp=null;spStart(s.name,s.lv,s.coach,s.voice);render()},"btn-primary")}${btn("New scenario",()=>{U.sp=null;render()})}</div>`)}
+function speakingView(){
+  if(U.sp)return U.sp.over?spSummary(U.sp):spCall(U.sp);
+  const nm=U.scn||S.lastScn||SCN[0][0],lv=U.slv||S.plv||"A2";if(!U.scn)U.scn=nm;U.slv=lv;if(U.coach===undefined)U.coach=S.coach!==false;if(U.vc===undefined)U.vc=S.vc!==false;
+  const sc=spScn(nm),calls=S.calls||[],tm=calls.reduce((a,c)=>a+(c.mins||0),0);
+  return `<h1 class="pg">Live Speaking</h1><p class="muted" style="margin:-4px 0 16px">A real voice conversation. The tutor talks, you answer out loud, and it keeps going like a phone call.</p>`
+  +(S.key?"":noKey())
+  +card(`<label style="display:block">Who are you talking to?</label>${dd("sc",{ph:"Choose a scenario",cur:()=>U.scn,items:()=>spNames().map(x=>x),addPh:"Describe your own situation…",rm:m=>{S.myscn=(S.myscn||[]).filter(x=>x!==m)},canRm:m=>(S.myscn||[]).includes(m),add:n=>{S.myscn=S.myscn||[];if(!spNames().includes(n))S.myscn.push(n)},pick:m=>{U.scn=m;S.lastScn=m;save();const e=$("#spPh");if(e)e.innerHTML=spPh(m)}})}
+   <p class="muted" style="margin-top:6px">Pick one, or describe your own situation at the bottom of the list.</p>
+   <label class="mt-14" style="display:block">Your level</label><div class="chips mt-8">${["A1","A2","B1","B2","C1"].map(l=>`<button class="chip ${lv===l?"on":""}" ${act(()=>{U.slv=l;S.plv=l;save();render()})}>${l}</button>`).join("")}</div>
+   <label class="mt-14" style="display:flex;gap:8px;align-items:center"><input type="checkbox" ${U.coach?"checked":""} ${act(()=>{U.coach=!U.coach;S.coach=U.coach;save()})}> <span><b>Coach me during the call</b>: small tips under your sentences, saved to your Mistake Book</span></label>
+   <label class="mt-8" style="display:flex;gap:8px;align-items:center"><input type="checkbox" ${U.vc?"checked":""} ${act(()=>{U.vc=!U.vc;S.vc=U.vc;save()})}> <span>Tutor speaks aloud</span></label>
+   <div class="mt-14">${btn("📞 Start call",()=>{if(!S.key)return alert("Add your Gemini API key in Settings first.");spStart(U.scn,U.slv,U.coach,U.vc);render()},"btn-primary")}</div>
+   ${SR?"":'<p class="muted mt-8">Voice input needs Chrome (or an installed Chrome app). You can still type your replies.</p>'}`)
+  +`<div id="spPh">${spPh(nm)}</div>`
+  +(calls.length?card(`<h3>Your calls</h3><p class="muted">${calls.length} calls · ${tm} min in total</p>${calls.slice(0,5).map(c=>`<div class="mrow" style="cursor:default;padding:8px 0"><span class="mnum">📞</span><div class="mt"><b>${esc(c.name)}</b><span class="muted">${esc(c.date)} · ${c.mins} min · ${c.turns} turns${c.tips?` · ${c.tips} tips`:""}</span></div></div>`).join("")}`):"")}
+const spPh=n=>{const p=spScn(n)[4];return p.length?card(`<h3>Warm-up phrases</h3><p class="muted">Tap 🔊 to hear them, then try to use them in the call.</p>`+p.map(x=>`<div class="fb-fix" style="display:flex;gap:8px;align-items:center;margin-top:6px"><span style="flex:1">${esc(x)}</span>${spk(x)}</div>`).join("")):""};
+VIEWS.speaking=speakingView;
+
+/* ---- Writing studio ---- */
+const WT={
+diary:{n:"Daily diary",ic:"📔",p:["What was the best part of your day, and why?","Describe your day from morning to night.","What made you tired or stressed today?","Write about something small that made you smile.","What did you eat today, and did you enjoy it?","What is one thing you want to do better tomorrow?","Write about a conversation you had today.","How do you feel right now, and what caused it?"],
+ ph:["Today I…","First, … Then, …","After that, …","I felt … because …","The best part was …","Tomorrow I'm going to …"],tr:[["because",/\bbecause\b/i],["then / after that",/\b(then|after that|later)\b/i]]},
+friend:{n:"Message to a friend",ic:"💌",p:["Tell a friend about your plans for the weekend.","Invite a friend to try a new cafe with you.","Apologize to a friend for missing their call.","Ask a friend for advice about a small problem.","Thank a friend for helping you.","Tell a friend about something funny that happened."],
+ ph:["Hey! How are you?","I wanted to ask …","Do you want to …?","Sorry about …","Thanks so much for …","Let me know what you think!"],tr:[["a question",/\?/],["a friendly opener",/\b(hey|hi|hello)\b/i]]},
+opinion:{n:"My opinion",ic:"💭",p:["Is it better to live in a big city or a small town?","Do you prefer studying alone or with friends?","Is social media good or bad for people?","Should everyone learn to cook?","Are online friends as real as offline friends?","Is it better to save money or enjoy it now?"],
+ ph:["In my opinion, …","I think … because …","On the one hand, … On the other hand, …","For example, …","That's why I believe …","To sum up, …"],tr:[["I think / in my opinion",/\b(i think|in my opinion|i believe)\b/i],["because / for example",/\b(because|for example)\b/i]]},
+story:{n:"Little story",ic:"📖",p:["Write about a time you got lost.","Write about the best trip you ever had.","Tell the story of a day when everything went wrong.","Write about a memory from your school days.","Tell a story that begins: 'I never expected to see him there…'","Write about the first time you tried something new."],
+ ph:["Last year, …","It was a (sunny) day when …","Suddenly, …","I couldn't believe …","In the end, …","Since then, …"],tr:[["past tense (-ed / was / went)",/\b(was|were|went|had|did|\w+ed)\b/i],["suddenly / in the end",/\b(suddenly|in the end|finally)\b/i]]},
+describe:{n:"Describe it",ic:"🖼️",p:["Describe your room or favorite corner of your home.","Describe your best friend.","Describe your favorite food so someone wants to try it.","Describe the place where you grew up.","Describe your phone and how you use it.","Describe a person you admire."],
+ ph:["It's a … place with …","There is / There are …","It looks like …","It smells / tastes / feels …","What I like most is …","It reminds me of …"],tr:[["there is / there are",/\bthere (is|are)\b/i],["it looks / feels like",/\b(looks|feels|sounds) like\b/i]]},
+plan:{n:"Plans and goals",ic:"🎯",p:["Write about your plans for next month.","What do you want to be doing in five years?","Plan a perfect day off.","Write your goals for learning English.","What would you do if you won a trip anywhere?"],
+ ph:["I'm going to …","I want to …","If I could, I would …","My goal is to …","I hope to …","By next year, I'll …"],tr:[["going to / will",/\b(going to|will|'ll)\b/i],["if … would",/\bif\b[^.?!]*\bwould\b/i]]},
+free:{n:"Free write",ic:"✍️",p:["Write anything on your mind. There is no wrong answer."],ph:["Honestly, …","I've been thinking about …","The thing is, …","Anyway, …"],tr:[]}};
+const WTARGET={A1:25,A2:40,B1:70,B2:100,C1:150};
+const wWords=t=>(String(t).match(/[A-Za-z']+/g)||[]).length;
+const wd=()=>{S.wd=S.wd||{type:"diary",pi:0,prompt:WT.diary.p[0],text:""};return S.wd};
+const wLv=()=>U.wlv||S.plv||"A2";
+function wPick(type,next){const d=wd();d.type=type;const L=WT[type].p;d.pi=next?((d.pi||0)+1)%L.length:0;d.prompt=L[d.pi];save();U.wfb=null;U.wnat=null;U.wsaved=0;render()}
+function wIns(t){const e=$("#wr");if(!e)return;const a=e.selectionStart||e.value.length,b=e.selectionEnd||a,pre=e.value.slice(0,a),sep=pre&&!/\s$/.test(pre)?" ":"";e.value=pre+sep+t+" "+e.value.slice(b);const p=(pre+sep+t+" ").length;e.focus();e.setSelectionRange(p,p);wInput(e)}
+function wInput(e){const d=wd();d.text=e.value;save();U.wfb=null;U.wnat=null;const x=$("#wlive");if(x)x.innerHTML=wLive()}
+function wLive(){const d=wd(),T=WT[d.type],w=wWords(d.text),tg=WTARGET[wLv()]||40;
+  return `<span class="badge ${w>=tg?"badge-success":"badge-warn"}">${w}/${tg} words</span> `+T.tr.map(([l,re])=>`<span class="badge ${re.test(d.text)?"badge-success":""}">${re.test(d.text)?"✓":"○"} ${l}</span>`).join(" ")}
+async function wCheck(){const d=wd();if(!d.text.trim())return;U.wbusy="check";render();
+  try{U.wfb=await aiCorrect(d.text.trim(),"Writing")}catch(e){alert("AI failed: "+e.message)}U.wbusy=0;if(V==="writing")render()}
+async function wNat(){const d=wd();U.wbusy="nat";render();
+  try{const r=await aiJson("You help an Indonesian learner (CEFR "+wLv()+") sound more natural in English. Reply with one JSON object only.",`Learner's text:\n"""${d.text.trim()}"""\n\nReturn: {"natural":"the same text rewritten the way a fluent native speaker would naturally write it, still simple enough for the learner to understand, same meaning","notes":["2-3 short notes in casual Indonesian about the most useful phrasing upgrades, each mentioning the English phrase"]}`,700);
+    if(r&&typeof r.natural==="string")U.wnat={t:r.natural.trim(),n:(Array.isArray(r.notes)?r.notes:[]).filter(x=>typeof x==="string").slice(0,3)}}catch(e){alert("AI failed: "+e.message)}U.wbusy=0;if(V==="writing")render()}
+async function wIdea(){const d=wd();U.wbusy="idea";render();
+  try{const r=await aiJson("You create short, engaging writing prompts for an Indonesian learner of English. Reply with one JSON object only.",`Type: ${WT[d.type].n}. Level: ${wLv()}. Make a fresh, specific, everyday prompt (one or two sentences, in English) that someone would actually enjoy writing about. Avoid these: ${WT[d.type].p.slice(0,3).join(" | ")}.\nReturn: {"prompt":"..."}`,200);
+    if(r&&typeof r.prompt==="string"&&r.prompt.trim()){d.prompt=r.prompt.trim();save()}}catch(e){alert("AI failed: "+e.message)}U.wbusy=0;if(V==="writing")render()}
+function wSave(){const d=wd(),t=d.text.trim();if(!t)return;S.diary.unshift({id:Date.now(),date:today(),type:d.type,prompt:d.prompt,text:t,words:wWords(t),fb:U.wfb?U.wfb.raw:"",nat:U.wnat?U.wnat.t:""});S.diary=S.diary.slice(0,600);d.text="";save();U.wfb=null;U.wnat=null;U.wsaved=1;render();scrollTo(0,0)}
+const dFmt=s=>{try{return parseD(s).toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})}catch(e){return s}};
+const dMonth=s=>{try{return parseD(s).toLocaleDateString("en-GB",{month:"long",year:"numeric"})}catch(e){return s}};
+function wList(){const q=(U.wq||"").toLowerCase().trim(),ft=U.wf||"all";
+  const all=S.diary.map((x,i)=>Object.assign({},x,{i})).filter(x=>(ft==="all"||(x.type||"diary")===ft)&&(!q||x.text.toLowerCase().includes(q)||(x.prompt||"").toLowerCase().includes(q)));
+  const shown=all.slice(0,U.wn||8),groups=[];shown.forEach(x=>{const m=dMonth(x.date);let g=groups[groups.length-1];if(!g||g.m!==m){g={m,l:[]};groups.push(g)}g.l.push(x)});
+  U.wo=U.wo||{};
+  return (groups.length?groups.map((g,gi)=>{const open=U.wo["m"+g.m]!==undefined?U.wo["m"+g.m]:(gi===0||!!q);
+    return `<div class="mhead" ${act(()=>{U.wo["m"+g.m]=!open;wRedraw()})}><b>${g.m}</b><span class="muted">${g.l.length}</span><span class="mchev">${open?"▾":"▸"}</span></div>`+(open?g.l.map(x=>{const o=U.wo["e"+x.id||x.i]===true,T=WT[x.type||"diary"]||WT.diary,key="e"+(x.id||x.i);
+      return `<div class="drow"><div class="mrow" ${act(()=>{U.wo[key]=!U.wo[key];wRedraw()})}><span class="mnum">${T.ic}</span><div class="mt"><b>${esc(x.text.slice(0,70))}${x.text.length>70?"…":""}</b><span class="muted">${dFmt(x.date)} · ${T.n} · ${x.words||wWords(x.text)} words</span></div><span class="mchev">${U.wo[key]?"▾":"▸"}</span></div>`+(U.wo[key]?`<div class="dbody">${x.prompt?`<div class="muted" style="margin-bottom:6px">${esc(x.prompt)}</div>`:""}<p style="white-space:pre-wrap">${esc(x.text)}</p>${x.fb?`<details class="mt-8"><summary>AI correction</summary><p class="muted" style="white-space:pre-wrap">${esc(x.fb)}</p></details>`:""}${x.nat?`<details class="mt-8"><summary>More natural version</summary><p class="muted" style="white-space:pre-wrap">${esc(x.nat)}</p></details>`:""}<div class="btn-row mt-8">${btn("Write again from this",()=>{const d=wd();d.text=x.text;d.type=x.type||"diary";d.prompt=x.prompt||WT.diary.p[0];save();U.wfb=null;U.wnat=null;render();scrollTo(0,0)},"btn-sm")}${btn("Delete",()=>{if(confirm("Delete this entry?")){S.diary.splice(x.i,1);save();wRedraw()}},"btn-sm")}</div></div>`:"")+`</div>`}).join(""):"")}).join(""):`<p class="muted">${S.diary.length?"Nothing matches.":"Nothing saved yet. Your first entry will show up here."}</p>`)
+   +(all.length>shown.length?`<div class="mt-8">${btn("Show more ("+(all.length-shown.length)+" left)",()=>{U.wn=(U.wn||8)+10;wRedraw()},"btn-sm")}</div>`:"")}
+function wRedraw(){const e=$("#dlist");if(e)e.innerHTML=wList()}
+function writingView(){
+  const d=wd(),T=WT[d.type],tg=WTARGET[wLv()]||40,tw=S.diary.reduce((a,x)=>a+(x.words||wWords(x.text)),0);
+  return `<h1 class="pg">Writing & Diary</h1><p class="muted" style="margin:-4px 0 16px">Pick a type, get an idea, write, then let AI correct it. Everything you save stays organized below.</p>`
+  +(U.wsaved?`<div class="fb-box" style="margin-bottom:12px">✅ Saved to your diary.</div>`:"")
+  +card(`<div class="chips">${Object.keys(WT).map(k=>`<button class="chip ${d.type===k?"on":""}" ${act(()=>wPick(k))}>${WT[k].ic} ${WT[k].n}</button>`).join("")}</div>
+   <div class="wprompt"><div class="eyebrow">Your prompt</div><div class="wp">${esc(d.prompt)}</div><div class="btn-row mt-8">${d.type!=="free"?btn("🎲 Another idea",()=>wPick(d.type,1),"btn-sm"):""}${d.type!=="free"&&S.key?btn(U.wbusy==="idea"?"⏳ Thinking…":"✨ AI idea",wIdea,"btn-sm"):""}</div></div>
+   <div class="mt-8"><div class="fb-l">Level</div><div class="chips">${["A1","A2","B1","B2","C1"].map(l=>`<button class="chip ${wLv()===l?"on":""}" ${act(()=>{U.wlv=l;S.plv=l;save();render()})}>${l}</button>`).join("")}</div></div>
+   <div class="mt-14"><div class="fb-l">Useful phrases (tap to add)</div><div class="chips">${T.ph.map(p=>`<button class="chip" onclick="wIns(${esc(JSON.stringify(p)).replace(/"/g,"&quot;")})">${esc(p)}</button>`).join("")}</div></div>
+   <textarea id="wr" class="mt-14" rows="8" style="min-height:180px" placeholder="Start writing here…" oninput="wInput(this)">${esc(d.text||"")}</textarea>
+   <div id="wlive" class="mt-8">${wLive()}</div>
+   <div class="btn-row mt-8">${S.key?btn(U.wbusy==="check"?"⏳ Checking…":"✅ Check with AI",wCheck,"btn-primary"):""}${S.key&&U.wfb?btn(U.wbusy==="nat"?"⏳ Working…":"✨ More natural version",wNat,"btn-sm"):""}${btn("Save",wSave,"btn-sm")}${btn("Clear",()=>{if(!d.text||confirm("Clear this draft?")){d.text="";save();U.wfb=null;U.wnat=null;render()}},"btn-sm")}</div>
+   ${S.key?"":'<p class="muted mt-8">Add your Gemini API key in Settings to get AI corrections.</p>'}
+   ${U.wfb?fbHtml(U.wfb.data):""}${U.wnat?`<div class="fb-box mt-8"><div class="fb-l">More natural version</div><div style="white-space:pre-wrap">${esc(U.wnat.t)}</div>${U.wnat.n.map(n=>`<div class="muted mt-8">• ${esc(n)}</div>`).join("")}</div>`:""}`)
+  +card(`<h3>My diary</h3><p class="muted">${S.diary.length} entries · ${tw} words written</p>
+   <input type="text" placeholder="Search my entries…" value="${esc(U.wq||"")}" oninput="U.wq=this.value;U.wn=8;wRedraw()">
+   <div class="chips mt-8">${[["all","All"]].concat(Object.keys(WT).map(k=>[k,WT[k].ic])).map(([k,l])=>`<button class="chip ${(U.wf||"all")===k?"on":""}" title="${k==="all"?"All":WT[k].n}" ${act(()=>{U.wf=k;U.wn=8;render()})}>${l}</button>`).join("")}</div>
+   <div id="dlist" class="mt-8">${wList()}</div>`)}
+VIEWS.writing=writingView;
 
 /* ---- UI v3: dropdown, tabs, achievements, hub ---- */
 const DDS={};
