@@ -482,6 +482,18 @@ input[type=text],input[type=password],input[type=number],textarea{border-radius:
  .bt i{font-style:normal;font-size:1.3rem}.bt.on{color:var(--primary);background:var(--primary-soft)}
  .grid-2{grid-template-columns:1fr 1fr!important;gap:10px}.tile .muted{font-size:.78rem}.main{padding-bottom:96px}.bignum{font-size:2.6rem}.tile{min-height:120px;padding:14px}
 }
+.big2 .u,.bignum .u{font-size:.9rem;font-weight:800;color:var(--muted)}
+.backbtn{border:0;background:var(--surface);box-shadow:var(--shadow);color:var(--text);font:inherit;font-weight:800;padding:9px 16px;border-radius:99px;cursor:pointer;margin-bottom:14px}
+.mcard{padding:12px 16px}.mrow{display:flex;align-items:center;gap:12px;cursor:pointer}.mrow .mt{flex:1;display:flex;flex-direction:column;min-width:0}.mrow .mt b{font-size:.98rem;line-height:1.25}.mrow .mt .muted{font-size:.78rem}
+.mnum{width:34px;height:34px;border-radius:12px;background:var(--surface-2);display:flex;align-items:center;justify-content:center;font-weight:900;flex:none}.mnum.now{background:var(--i1);color:#fff}.mnum.ok{background:var(--success);color:#fff}
+.mchev{color:var(--muted)}
+.drawer-x{display:none}
+@media (max-width:900px){
+ .sidebar{z-index:60;padding-bottom:40px;max-width:86vw;overscroll-behavior:contain}
+ .drawer-x{display:block;align-self:flex-end;border:0;background:var(--surface-2);color:var(--text);font:inherit;font-weight:800;border-radius:99px;padding:6px 14px;margin-bottom:8px;cursor:pointer}
+ .scrim{position:fixed;inset:0;background:rgba(30,15,8,.45);z-index:55;display:none}.sidebar.open~.scrim{display:block}
+ .mobile-bar .mbtn{display:none}
+}
 
   </style>
 </head>
@@ -489,6 +501,7 @@ input[type=text],input[type=password],input[type=number],textarea{border-radius:
 
   <!-- SIDEBAR -->
   <aside class="sidebar" id="sidebar">
+    <button class="drawer-x" onclick="document.getElementById('sidebar').classList.remove('open')">✕ Close</button>
     <div class="brand">
       <div class="brand-icon" role="img" aria-label="English Studio"></div>
       <div>
@@ -537,11 +550,11 @@ input[type=text],input[type=password],input[type=number],textarea{border-radius:
       </div>
     </div>
   </aside>
+  <div class="scrim" onclick="document.getElementById('sidebar').classList.remove('open')"></div>
 
   <!-- MAIN AREA -->
   <main class="main">
     <div class="mobile-bar">
-      <button class="btn btn-sm" onclick="document.getElementById('sidebar').classList.toggle('open')">☰ Menu</button>
       <strong id="brandTitle2">English Studio</strong>
       <span class="badge badge-primary" onclick="document.getElementById('sidebar').classList.add('open')" id="mobileTimer">15:00</span>
     </div>
@@ -2045,6 +2058,7 @@ function setPath(id){S.mode="ai";S.path=id;S.lastAI=id;S.fm=0;save();go("home")}
 
 /* ---- mistake book + spaced review (one store: S.mem) ---- */
 function track(q,ok,opt){
+  {S.dc=S.dc||{};const c=S.dc[today()]=S.dc[today()]||{a:0,c:0};c.a++;if(ok)c.c++}
   const own=opt&&opt.k;if(ok&&!own)return;
   const k=own||qKey(q),t=today();let m=S.mem[k];
   if(ok&&m&&m.w>0&&!m.fx){m.fx=t;save()}            /* answered correctly: the mistake is fixed and leaves the list */
@@ -2145,7 +2159,7 @@ function home(){
   const M=MODS(),mins=S.mins||15,tm=S.log[today()]||0,pos=curPos(),want=tm>=mins?10:Math.max(5,mins-tm),plan=buildPlan(want),[wm,wd]=weekMin(),gn=goalNow(),openN=openErr().length;
   const stats=`<div class="grid-4"><div class="card"><div class="stat-val">${wm}</div><div class="stat-lbl">minutes, last 7 days (est.)</div></div><div class="card"><div class="stat-val">${wd}/7</div><div class="stat-lbl">study days this week</div></div><div class="card"><div class="stat-val">${masteredN()}</div><div class="stat-lbl">items mastered (3 correct)</div></div><div class="card card-click" ${act(()=>go("errbook"))}><div class="stat-val">${openN}</div><div class="stat-lbl">open mistakes</div></div></div>`;
   const hd=pos?hero("Today · "+pathName(),"Continue: "+esc(M[pos.m].t),`Module ${pos.m+1} of ${M.length} · step ${pos.s+1}: ${ST(M[pos.m],pos.s).n}. Unfinished steps are saved, so tomorrow you pick up right here.`,`<div class="progress-track"><div class="progress-fill" style="width:${pathPct()}%"></div></div>`):hero("Today · "+pathName(),"Path complete 🎉","Best next steps: review your cards and mistakes, write freely in Writing & Diary, or create a new AI path.");
-  return stats+hd
+  return todayTiles()+hd
   +card(`<h3>${tm>=mins?"Want more?":"Session plan"} <span class="badge">~ ${plan.reduce((a,t)=>a+t.min,0)} min</span></h3><p class="muted">Studied ${tm} min today · session length ${mins} min (change it in the Focus Timer).</p><div class="progress-track mb-12"><div class="progress-fill" style="width:${Math.min(100,tm/mins*100)}%"></div></div>`+(plan.length?plan.map(t=>t.t==="rev"?`<div class="plan-item"><span>🔁</span><b>Review ${t.keys.length} due items</b><span class="muted">~ ${t.min} min</span></div>`:`<div class="plan-item"><span>${ST(M[t.m],t.s).ic}</span><b>Module ${t.m+1} · ${ST(M[t.m],t.s).n}</b><span class="muted">~ ${t.min} min</span></div>`).join("")+`<div class="mt-8">${btn("▶ Start session",()=>startPlan(buildPlan(want)),"btn-primary")}</div><p class="muted mt-8">Stop any time. Steps you pass are saved.</p>`:`<p class="muted">Nothing is waiting. Try Writing & Diary or Live Speaking.</p>`))
   +(S.uname||S.nameSkip?"":card(`<h3>What's your name?</h3><p class="muted">Your name becomes the app title, for example <b>Dina's Lab</b>.</p><input type="text" id="nm" maxlength="24" placeholder="Your name" onkeydown="if(event.key==='Enter')saveName(this.value)"><div class="btn-row mt-8">${btn("Save",()=>saveName($("#nm").value),"btn-primary btn-sm")}${btn("Later",()=>{S.nameSkip=1;save();render()},"btn-sm")}</div>`))
   +card(gn?`<h3>Time Target</h3><p>Finish by <b>${fmtDate(parseD(gn.end))}</b>. ${gn.late?"That date has passed. No problem, just move the target.":gn.rem?`From the remaining ${gn.rem} min you need <b>~${gn.per} min per study day</b>. It is recalculated daily from what is left, so a skipped day simply adjusts the number.`:"All steps complete."}</p><div class="btn-row">${btn("Edit target",()=>go("target"),"btn-sm")}${gn.per?btn("Use "+gn.per+" min as daily session",()=>{setMins(gn.per);render()},"btn-sm"):""}</div>`:`<h3>Time Target</h3><p class="muted">Want to finish in 4 weeks? Drag the calculator and see how many minutes a day that takes.</p>${btn("Open calculator",()=>go("target"),"btn-sm")}`)}
@@ -2159,7 +2173,10 @@ function jalur(){
   return hero(c?"AI Path · "+c.lv:"Built-in Path",c?esc(c.topic):"A2 → B1 · Everyday English",`${M.length} modules · ~${tot} min in total. Tap a step number to open it.`+(c?" Modules are generated by AI when you reach them.":""),`<div class="progress-track"><div class="progress-fill" style="width:${pathPct()}%"></div></div>`+(c?`<div class="level-pills">${btn("Manage AI paths",()=>go("kursus"),"btn-sm")}</div>`:""))
   +can
   +M.map((m,i)=>{const st=modStat(m),dn=stepsDone(i),n=m.steps.length,cur=pos&&pos.m===i,pm=Math.round(st.mastered/st.n*100),pt=Math.round(st.trained/st.n*100);
-    return card(`<div class="btn-row"><span class="badge badge-primary">${m.lv}</span><span class="badge">Module ${i+1}</span>${cur?'<span class="badge badge-warn">Up next</span>':""}${!m.ready?'<span class="badge">Not generated yet</span>':""}${dn===n?'<span class="badge badge-success">All steps done</span>':""}</div><h3 class="mt-8">${esc(m.t)}</h3><div class="muted">${esc(m.goal)}</div>${m.ready?"":`<div class="muted">Focus: ${esc(m.focus||"")}</div>`}
+    const open=(U.mx&&U.mx[i]!==undefined)?U.mx[i]:!!cur;
+    const hd=`<div class="mrow" ${act(()=>{U.mx=U.mx||{};U.mx[i]=!open;render()})}><span class="mnum ${dn===n?"ok":cur?"now":""}">${dn===n?"✓":i+1}</span><div class="mt"><b>${esc(m.t)}</b><span class="muted">${m.lv} · ${dn}/${n} steps${cur?" · up next":""}${!m.ready?" · not generated":""}</span></div><span class="mchev">${open?"▾":"▸"}</span></div>`;
+    if(!open)return `<div class="card mcard">${hd}</div>`;
+    return card(hd+`<div class="btn-row mt-8"><span class="badge badge-primary">${m.lv}</span><span class="badge">Module ${i+1}</span>${cur?'<span class="badge badge-warn">Up next</span>':""}${!m.ready?'<span class="badge">Not generated yet</span>':""}${dn===n?'<span class="badge badge-success">All steps done</span>':""}</div><div class="muted mt-8">${esc(m.goal)}</div>${m.ready?"":`<div class="muted">Focus: ${esc(m.focus||"")}</div>`}
     <div class="dots">${m.steps.map((k,s)=>`<span class="dot ${stepDone(i,s)?"done":cur&&pos.s===s?"now":""}" title="${esc(STEPDEF[k].n)}" ${act(()=>openFrom(i,s))}>${s+1}</span>`).join("")}</div>
     <div class="bar2"><i class="b1" style="width:${pt}%"></i><i class="b2" style="width:${pm}%"></i></div><div class="muted mt-8">Mastered ${pm}% · tried ${pt}%. Mastery grows through reviews on later days.</div>
     <div class="btn-row mt-8">${btn(dn===n?"Start over":"Continue from here",()=>{S.fm=i;save();openFrom(i,dn===n?0:m.steps.findIndex((_,s)=>!stepDone(i,s)))},"btn-primary btn-sm")}${m.ready?btn(U.gn===i?"Hide notes":"Grammar notes",()=>{U.gn=U.gn===i?-1:i;render()},"btn-sm"):""}</div>${U.gn===i&&m.ready?`<div class="sentence-block mt-8">${md(m.g)}</div>`:""}`)}).join("")}
@@ -2351,7 +2368,7 @@ function kursus(){
   const prog=c=>`${c.mods.filter(x=>x.ready).length}/${c.mods.length} modules generated · ${pathPctOf(c.mods)}% done`;
   return hero("AI Path",cs.length?"Your AI paths":"Create your first AI path","Ask AI to build a structured course from any topic. Progress on AI paths is saved separately from the Built-in path. Switch back any time with the button at the bottom of the sidebar.")
   +cs.map(c=>{const nx=c.mods.findIndex(x=>!x.ready),on=cur&&cur.id===c.id;return card(`<div class="btn-row"><span class="badge ${on?"badge-success":"badge-primary"}">${on?"Active":c.lv}</span><b>${esc(c.topic)}</b></div><p class="muted">${esc(prog(c))} · created ${c.created}</p><div class="btn-row">${on?"":btn("Use this path",()=>setPath(c.id),"btn-sm")}${nx>=0&&S.key?btn("Prepare module "+(nx+1)+" now",()=>gen(c,nx),"btn-sm"):""}${btn("Delete",()=>{if(confirm("Delete this AI path and its progress?")){S.courses=S.courses.filter(x=>x.id!==c.id);c.mods.forEach(m=>{delete S.ps[m.id];Object.keys(S.mem).forEach(k=>{if(k.startsWith(m.id+":"))delete S.mem[k]})});if(S.path===c.id){S.path=S.courses[0]?S.courses[0].id:"b";S.lastAI=S.path}save();render()}},"btn-sm")}</div>`)}).join("")
-  +card(`<h3>Create a new AI path</h3>`+(S.key?`<label>Level</label><div class="chips mt-8">${LV.map(l=>`<button class="chip ${U.lv===l?"on":""}" ${act(()=>{U.lv=l;render()})}>${l}</button>`).join("")}</div>${U.lv==="C1"||U.lv==="C2"?'<p class="muted mt-8">Note: at C1 and C2 the AI is more likely to slip on nuance and idioms. Treat the result as a draft.</p>':""}<label class="mt-14" style="display:block">Topic</label><input type="text" id="tp" value="${esc(U.topic||"")}" placeholder="For example: bargaining at a market, or talking about games" oninput="U.topic=this.value"><div class="chips mt-8">${TOPICS.map(t=>`<button class="chip" ${act(()=>{U.topic=t;render()})}>${esc(t)}</button>`).join("")}</div><label class="mt-14" style="display:block">Number of modules</label><div class="chips mt-8">${[6,8,10,12].map(n=>`<button class="chip ${U.n===n?"on":""}" ${act(()=>{U.n=n;render()})}>${n}</button>`).join("")}</div><div class="mt-14">${btn(U.busy?"⏳ "+esc(U.msg||"…"):"Create outline",make,"btn-primary")}</div><p class="muted mt-8">AI drafts only the outline first. Each module is generated when you reach it (about 20-60 seconds), which saves quota and lets it adapt.</p>`:noKey())
+  +card(`<h3>Create a new AI path</h3>`+(S.key?`<label>Level</label><div class="chips mt-8">${LV.map(l=>`<button class="chip ${U.lv===l?"on":""}" ${act(()=>{U.lv=l;render()})}>${l}</button>`).join("")}</div>${U.lv==="C1"||U.lv==="C2"?'<p class="muted mt-8">Note: at C1 and C2 the AI is more likely to slip on nuance and idioms. Treat the result as a draft.</p>':""}<label class="mt-14" style="display:block">Topic</label>${topicDD("topic")}<label class="mt-14" style="display:block">Number of modules</label><div class="chips mt-8">${[6,8,10,12].map(n=>`<button class="chip ${U.n===n?"on":""}" ${act(()=>{U.n=n;render()})}>${n}</button>`).join("")}</div><div class="mt-14">${btn(U.busy?"⏳ "+esc(U.msg||"…"):"Create outline",make,"btn-primary")}</div><p class="muted mt-8">AI drafts only the outline first. Each module is generated when you reach it (about 20-60 seconds), which saves quota and lets it adapt.</p>`:noKey())
     +(U.err?`<p style="color:var(--danger)">${esc(U.err)}</p>`:U.msg&&!U.busy?`<p><b>${esc(U.msg)}</b></p>`:"")+(U.busy&&cs.length?`<p class="muted">⏳ ${esc(U.msg||"")}</p>`:""))
   +card(`<h3>AI model</h3>${modelPicker()}<p class="muted">Used when generating outlines and modules, free-practice material and AI corrections. Edit the dropdown list in Settings.</p>`)}
 
@@ -2403,7 +2420,7 @@ const gLv=()=>U.glv||S.plv||((S.courses||[]).find(c=>c.id===S.lastAI)||{}).lv||"
 function genPanel(kind,after){const K=KINDS[kind];U.glv=gLv();
   const make=async()=>{const t=(U.gt||"").trim();if(!t)return alert("Enter a topic first.");const mine=U;mine.gbusy=1;mine.gerr="";mine.gmsg="Getting ready…";render();
     try{const it=await genItem(kind,mine.glv,t,m=>{mine.gmsg=m;if(U===mine)render()});mine.gt="";mine.gmsg="";if(after)after(it,mine)}catch(e){mine.gerr=e.message}mine.gbusy=0;if(U===mine)render()};
-  return card(`<h3>✨ New ${K.label.toLowerCase()} with AI</h3>`+(S.key?`<label>Level</label><div class="chips mt-8">${LV.map(l=>`<button class="chip ${U.glv===l?"on":""}" ${act(()=>{U.glv=l;S.plv=l;save();render()})}>${l}</button>`).join("")}</div><label class="mt-14" style="display:block">Topic</label><input type="text" id="gt" value="${esc(U.gt||"")}" placeholder="${esc(K.ph)}" oninput="U.gt=this.value" onkeydown="if(event.key==='Enter')ACT[${ACT.push(make)-1}]()"><div class="chips mt-8">${TOPICS.map(t=>`<button class="chip" ${act(()=>{U.gt=t;render()})}>${esc(t)}</button>`).join("")}</div>${modelPicker()}<div class="mt-14">${btn(U.gbusy?"⏳ "+esc(U.gmsg||"…"):"Generate",make,"btn-primary")}</div>${U.gerr?`<p style="color:var(--danger)">${esc(U.gerr)}</p>`:""}`:noKey()))}
+  return card(`<h3>✨ New ${K.label.toLowerCase()} with AI</h3>`+(S.key?`<label>Level</label><div class="chips mt-8">${LV.map(l=>`<button class="chip ${U.glv===l?"on":""}" ${act(()=>{U.glv=l;S.plv=l;save();render()})}>${l}</button>`).join("")}</div><label class="mt-14" style="display:block">Topic</label>${topicDD("gt",K.ph)}${modelPicker()}<div class="mt-14">${btn(U.gbusy?"⏳ "+esc(U.gmsg||"…"):"Generate",make,"btn-primary")}</div>${U.gerr?`<p style="color:var(--danger)">${esc(U.gerr)}</p>`:""}`:noKey()))}
 function genList(kind,open){const L=G(kind);return L.length?L.map(x=>card(`<div class="btn-row"><span class="badge badge-primary">${x.lv}</span><span class="badge">${esc(x.topic)}</span>${S.scores["g_"+x.id]?'<span class="badge badge-success">Done</span>':""}</div><h3 class="mt-8">${esc(x.title)}</h3><div class="btn-row mt-8">${btn("Open",()=>open(x.id),"btn-primary btn-sm")}${btn("Delete",()=>{if(confirm("Delete this item?")){S.gen[kind]=G(kind).filter(y=>y.id!==x.id);save();render()}},"btn-sm")}</div>`)).join(""):card('<p class="muted">Nothing generated yet. Create your first one above.</p>')}
 function credit(id,min){if(!S.scores[id]){S.scores[id]=1;S.log[today()]=(S.log[today()]||0)+min;save()}}
 const gBack=()=>btn("‹ Back",()=>{U={};render()},"btn-sm");
@@ -2464,17 +2481,17 @@ function backupCard(){return card(`<h3>Backup & move your progress</h3><p class=
 /* ---- UI v3: dropdown, tabs, achievements, hub ---- */
 const DDS={};
 function ddInner(id){const o=DDS[id],cur=o.cur(),L=o.items();
-  return `<button type="button" class="dd-btn" onclick="ddT('${id}',event)"><span>${esc(cur||o.ph||"Choose…")}</span><i>▾</i></button><div class="dd-menu">${L.map((m,i)=>`<div class="dd-i ${m===cur?"on":""}"><span class="dd-t" onclick="ddPick('${id}',${i},event)"><em>${m===cur?"✓":""}</em>${esc(m)}</span>${o.del&&m!==cur&&L.length>1?`<b class="dd-x" title="Remove from list" onclick="ddDel('${id}',${i},event)">×</b>`:""}</div>`).join("")}<div class="dd-add"><input type="text" id="dda_${id}" placeholder="Add a model name…" onclick="event.stopPropagation()" onkeydown="if(event.key==='Enter'){event.preventDefault();ddAdd('${id}',event)}"><button type="button" onclick="ddAdd('${id}',event)">Add</button></div></div>`}
+  return `<button type="button" class="dd-btn" onclick="ddT('${id}',event)"><span>${esc(cur||o.ph||"Choose…")}</span><i>▾</i></button><div class="dd-menu">${L.map((m,i)=>`<div class="dd-i ${m===cur?"on":""}"><span class="dd-t" onclick="ddPick('${id}',${i},event)"><em>${m===cur?"✓":""}</em>${esc(m)}</span>${o.rm&&m!==cur&&(!o.canRm||o.canRm(m))?`<b class="dd-x" title="Remove from list" onclick="ddDel('${id}',${i},event)">×</b>`:""}</div>`).join("")}<div class="dd-add"><input type="text" id="dda_${id}" placeholder="${esc(o.addPh||"Add…")}" onclick="event.stopPropagation()" onkeydown="if(event.key==='Enter'){event.preventDefault();ddAdd('${id}',event)}"><button type="button" onclick="ddAdd('${id}',event)">Add</button></div></div>`}
 function dd(id,o){DDS[id]=o;return `<div class="dd" id="dd_${id}">${ddInner(id)}</div>`}
 function ddRedraw(id,keep){const e=document.getElementById("dd_"+id);if(!e)return;const op=e.classList.contains("open");e.innerHTML=ddInner(id);if(op||keep)e.classList.add("open")}
 function ddAll(){Object.keys(DDS).forEach(k=>ddRedraw(k))}
 function ddT(id,ev){ev&&ev.stopPropagation();const e=document.getElementById("dd_"+id),o=e.classList.contains("open");document.querySelectorAll(".dd.open").forEach(x=>x.classList.remove("open"));if(!o)e.classList.add("open")}
 function ddPick(id,i,ev){ev&&ev.stopPropagation();const o=DDS[id];o.pick(o.items()[i]);document.querySelectorAll(".dd.open").forEach(x=>x.classList.remove("open"));ddAll()}
-function ddDel(id,i,ev){ev&&ev.stopPropagation();const m=DDS[id].items()[i];S.models=modelList().filter(x=>x!==m);save();ddAll();const e=document.getElementById("dd_"+id);e&&e.classList.add("open")}
-function ddAdd(id,ev){ev&&ev.stopPropagation();const inp=document.getElementById("dda_"+id),n=(inp.value||"").trim().replace(/^models\//,"");if(!n)return;const l=modelList();if(!l.includes(n))l.push(n);S.models=l;DDS[id].pick(n);save();document.querySelectorAll(".dd.open").forEach(x=>x.classList.remove("open"));ddAll()}
+function ddDel(id,i,ev){ev&&ev.stopPropagation();const o=DDS[id];o.rm(o.items()[i]);save();ddAll();const e=document.getElementById("dd_"+id);e&&e.classList.add("open")}
+function ddAdd(id,ev){ev&&ev.stopPropagation();const inp=document.getElementById("dda_"+id),n=(inp.value||"").trim().replace(/^models\//,"");if(!n)return;DDS[id].add(n);DDS[id].pick(n);save();document.querySelectorAll(".dd.open").forEach(x=>x.classList.remove("open"));ddAll()}
 document.addEventListener("click",e=>{if(!e.target.closest(".dd"))document.querySelectorAll(".dd.open").forEach(x=>x.classList.remove("open"))});
-const modelPicker=()=>`<label style="display:block" class="mt-8">AI model used for generating</label>`+dd("g",{ph:"Choose a model",cur:()=>S.gmodel||S.model,items:modelList,del:1,pick:m=>{S.gmodel=m;save()}});
-const modelSetting=()=>dd("s",{ph:"Choose a model",cur:()=>S.model,items:modelList,del:1,pick:m=>{S.model=m;save()}});
+const modelPicker=()=>`<label style="display:block" class="mt-8">AI model used for generating</label>`+dd("g",{ph:"Choose a model",cur:()=>S.gmodel||S.model,items:modelList,addPh:"Add a model name…",rm:m=>{S.models=modelList().filter(x=>x!==m)},canRm:()=>modelList().length>1,add:n=>{const l=modelList();if(!l.includes(n))l.push(n);S.models=l},pick:m=>{S.gmodel=m;save()}});
+const modelSetting=()=>dd("s",{ph:"Choose a model",cur:()=>S.model,items:modelList,addPh:"Add a model name…",rm:m=>{S.models=modelList().filter(x=>x!==m)},canRm:()=>modelList().length>1,add:n=>{const l=modelList();if(!l.includes(n))l.push(n);S.models=l},pick:m=>{S.model=m;save()}});
 
 /* ---- Achievements ---- */
 const bestStreak=()=>{let b=0,c=0;for(let i=200;i>=0;i--){if((S.log[addDays(-i)]||0)>0){c++;b=Math.max(b,c)}else c=0}return b};
@@ -2504,6 +2521,16 @@ VIEWS.home=()=>{if(aiEmpty())return _home0();const t=U.ht||"today";return tabBar
 const HUB=[["reading","📖","Reading","Short texts with questions",1],["listening","🎧","Listening","Hear it, then answer",2],["shadowing","🎙️","Shadowing","Repeat after the voice",3],["grammar","⚡","Grammar","Look up and drill a point",4],["vocab","🃏","Vocab & SRS","Cards that come back",5],["speaking","💬","Live Speaking","Chat with the AI tutor",6],["writing","✍️","Writing & Diary","Write, get corrections",1],["exam","📝","Quiz","Test yourself",2]];
 VIEWS.hub=()=>`<h1 class="pg">Free Practice</h1><p class="muted" style="margin:-4px 0 16px">${S.mode==="ai"?"With AI mode: each tool can generate fresh material for your level and topic.":"Pick anything you like. No order, no pressure."}</p><div class="grid-2">${HUB.map(([v,ic,t,d,tn])=>`<div class="tile t${tn} click" ${act(()=>go(v))}><div class="ico i${tn}">${ic}</div><b>${t}</b><span class="muted">${d}</span></div>`).join("")}</div>`;
 function uiPost(){const m={home:"home",jalur:"jalur",step:"jalur",review:"errbook",errbook:"errbook",hub:"hub"};const g=(typeof NAVV!=="undefined"&&NAVV[V])||V,k=m[V]||(["reading","listening","shadowing","grammar","vocab","speaking","writing","exam"].includes(V)?"hub":g);document.querySelectorAll(".bt").forEach(b=>b.classList.toggle("on",b.dataset.v===k))}
+
+/* topics */
+const allTopics=()=>TOPICS.concat(S.mytopics||[]);
+const topicDD=(k,ph)=>dd("tp_"+k,{ph:"Choose a topic…",cur:()=>U[k]||"",items:allTopics,addPh:"Type your own topic…",rm:m=>{S.mytopics=(S.mytopics||[]).filter(x=>x!==m)},canRm:m=>(S.mytopics||[]).includes(m),add:n=>{S.mytopics=S.mytopics||[];if(!allTopics().includes(n))S.mytopics.push(n)},pick:m=>{U[k]=m}})+`<p class="muted" style="margin-top:6px">${ph?esc(ph)+" · ":""}Pick one, or type your own at the bottom of the list. Your topics are saved here.</p>`;
+/* today tiles */
+function todayTiles(){const t=today(),mins=S.log[t]||0,goal=S.mins||15,dc=(S.dc||{})[t]||{a:0,c:0},fx=Object.values(S.mem||{}).filter(m=>m.fx===t).length,wr=(S.wlog||{})[t]||0;
+  const T=(tn,ic,v,l,extra="")=>`<div class="tile t${tn}"><div class="ico i${tn}">${ic}</div><b class="big2">${v}</b><span class="muted">${l}</span>${extra}</div>`;
+  return `<div class="eyebrow">Today's wins</div><div class="grid-2">${T(1,"⏱️",mins+'<small class="u"> / '+goal+' min</small>',"studied today",`<div class="mini"><i style="width:${Math.min(100,Math.round(mins/goal*100))}%"></i></div>`)}${T(3,"✅",dc.c+'<small class="u"> / '+dc.a+'</small>',"answers correct today")}${T(4,"🛠️",fx,"mistakes fixed today")}${T(2,"🔥",curStreak(),"day streak")}</div>`}
+/* back button on practice tools */
+["reading","listening","shadowing","grammar","vocab","speaking","writing","exam"].forEach(v=>{const f=VIEWS[v];VIEWS[v]=()=>`<button class="backbtn" ${act(()=>go("hub"))}>‹ All practice</button>`+f()});
 
 /* ---- timer bebas ---- */
 let left=(S.mins||15)*60,tick=null;
