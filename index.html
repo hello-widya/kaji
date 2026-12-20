@@ -1445,7 +1445,8 @@ function question(q,id,onAns,opt){
   const askai=r&&!r.ok&&!r.chk&&!r.fb&&(q.t==="t"||q.t==="x"||q.t==="f")&&S.key?btn("✨ Check my answer with AI",()=>judgeAnswer(q,r,opt),"btn-sm"):"";
   const fbx=r&&(r.chk?`<div class="muted mt-8">⏳ AI is checking your answer…</div>`:r.fb?`<div class="fb-box mt-8" style="${r.ok?"":"background:var(--warn-soft);border-color:var(--warn)"}"><div class="fb-l">${r.ok?"AI accepted your answer":"About your answer"}</div><div style="white-space:pre-wrap">${esc(r.fb)}</div></div>`:r.msg?`<div class="muted mt-8">${esc(r.msg)}</div>`:"");
   const res=!r?"":r.ok?`<div class="mt-8"><span class="badge badge-success">Correct</span> <span class="muted">${esc(r.fb?"":q.w||"")}</span></div>${fbx}`:`<div class="ans-box mt-8"><div class="ans-l">Correct answer</div><div>${esc(key)}</div></div>${fbx}${q.w&&!r.fb?`<div class="muted mt-8">${esc(q.w)}</div>`:""}${same||askai?`<div class="btn-row mt-8">${same}${askai}</div>`:""}`;
-  return `<div class="sentence-block"><h3>${esc(text)}</h3>${body}${res}</div>`}
+  const ctxH=q.c?`<details class="mt-8"><summary class="muted" style="cursor:pointer">📄 Show the text this question is about</summary><div class="sentence-block mt-8" style="white-space:pre-wrap">${esc(q.c)}</div></details>`:"";
+  return `<div class="sentence-block">${q._old?`<span class="badge">🔁 From earlier · ${esc(q._lbl||"")}</span> `:""}<h3>${esc(text)}</h3>${ctxH}${body}${res}</div>`}
 
 /* ---- reading & listening ---- */
 function listening(){
@@ -1507,7 +1508,7 @@ function writing(){
   +S.diary.map(x=>card(`<span class="badge">${x.date}</span><p>${esc(x.text)}</p>${x.fb?`<p class="muted" style="white-space:pre-wrap">${esc(x.fb)}</p>`:""}`)).join("")}
 
 /* ---- quiz ---- */
-function settings(){return hero("Settings","Settings","Your API key is stored only in this browser. Do not share it.")+card(`<h3>Your name</h3><input type="text" id="n0" maxlength="24" value="${esc(S.uname)}" placeholder="Leave empty for English Studio"><h3 class="mt-14">Gemini API key</h3><input type="password" id="k" value="${esc(S.key)}"><h3 class="mt-14">Model</h3><input type="text" id="m" value="${esc(S.model)}"><label class="mt-8" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="afb" ${S.autofb!==false?"checked":""}> <span>After a wrong typed answer, let AI explain what is wrong in <b>my</b> answer (uses one AI request each time)</span></label><div class="mt-8">${btn("Save",()=>{S.uname=$("#n0").value.trim().slice(0,24);paintBrand();S.key=$("#k").value.trim();S.model=$("#m").value.trim();S.autofb=$("#afb").checked;readVoice();save();alert("Saved.")},"btn-primary")}</div>`)+voiceCard()+installCard()+backupCard()}
+function settings(){return hero("Settings","Settings","Your API key is stored only in this browser. Do not share it.")+card(`<h3>Your name</h3><input type="text" id="n0" maxlength="24" value="${esc(S.uname)}" placeholder="Leave empty for English Studio"><h3 class="mt-14">Gemini API key</h3><input type="password" id="k" value="${esc(S.key)}"><h3 class="mt-14">Model</h3><input type="text" id="m" value="${esc(S.model)}"><label class="mt-8" style="display:block">Models in the generator dropdown (one per line)</label><textarea id="ml" rows="4" style="font-family:monospace;font-size:.85rem">${esc(modelList().join("\n"))}</textarea><label class="mt-8" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="afb" ${S.autofb!==false?"checked":""}> <span>After a wrong typed answer, let AI explain what is wrong in <b>my</b> answer (uses one AI request each time)</span></label><div class="mt-8">${btn("Save",()=>{S.uname=$("#n0").value.trim().slice(0,24);paintBrand();S.key=$("#k").value.trim();S.model=$("#m").value.trim();S.autofb=$("#afb").checked;S.models=$("#ml").value.split(/\n/).map(x=>x.trim()).filter(Boolean);readVoice();save();alert("Saved.")},"btn-primary")}</div>`)+voiceCard()+installCard()+backupCard()}
 
 const VIEWS={placement,dashboard,roadmap,reading,listening,shadowing,grammar,vocab,speaking,writing,exam,settings};
 
@@ -1973,7 +1974,7 @@ const NAVV={step:"home",review:"home",modul:"roadmap",kursus:"jalur"};
 const IV=[1,2,4,8,16,32];
 const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 function hash(s){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return(h>>>0).toString(36)}
-const snap=q=>{const o={};["t","q","s","o","a","w"].forEach(k=>{if(q[k]!==undefined)o[k]=q[k]});return o};
+const snap=q=>{const o={};["t","q","s","o","a","w"].forEach(k=>{if(q[k]!==undefined)o[k]=q[k]});if(q.c!==undefined)o.c=q.c;else if(q.cc!==undefined)o.c=q.cc;return o};
 const qKey=q=>"x"+hash((q.t||"")+"|"+(q.q||q.s||"")+"|"+q.a);
 function nav(v,u){V=v;U=u||{};stopVoice();$("#sidebar").classList.remove("open");render();scrollTo(0,0)}
 
@@ -2042,9 +2043,13 @@ function dictLines(m){let c=m.dlg.filter(l=>{const n=l[1].split(/\s+/).length;re
 function ordLines(m){let c=m.phr.filter(p=>p[2].split(/\s+/).length>=5).map(p=>[p[2],p[3]]);
   if(c.length<5)c=c.concat(m.dlg.filter(l=>{const n=l[1].split(/\s+/).length;return n>=5&&n<=9&&!c.some(x=>x[0]===l[1])}).map(l=>[l[1],l[2]]));return c.slice(0,5)}
 function itemsOf(m,kind){const i=MODS().indexOf(m),s_=(i>=0?"Module "+(i+1)+" · ":"")+m.t;return itemsRaw(m,kind).map(q=>(q._s=s_,q))}
+const dlgText=m=>(m.dlg||[]).map(l=>l[0]+": "+l[1]).join("\n");
+const rdText=m=>m.rd?m.rd.title+"\n"+m.rd.s.map(x=>x[0]).join(" "):"";
+function srcLabel(k){const mod=findMod(k);if(mod){const all=[EV].concat((S.courses||[]).map(c=>c.mods));for(const M of all){const i=M.indexOf(mod);if(i>=0)return"Module "+(i+1)+" · "+mod.t}}return(S.mem[k]&&S.mem[k].src)||"Practice"}
+function ctxFor(k){const m=findMod(k);if(!m)return"";return k.includes(":c:")?dlgText(m):k.includes(":r:")?rdText(m):""}
 function itemsRaw(m,kind){const id=m.id;
-  if(kind==="c")return m.cq.map((q,i)=>Object.assign({},q,{_k:id+":c:"+i}));
-  if(kind==="r")return(m.rq||[]).map((q,i)=>Object.assign({},q,{_k:id+":r:"+i}));
+  if(kind==="c")return m.cq.map((q,i)=>Object.assign({},q,{_k:id+":c:"+i,cc:dlgText(m)}));
+  if(kind==="r")return(m.rq||[]).map((q,i)=>Object.assign({},q,{_k:id+":r:"+i,cc:rdText(m)}));
   if(kind==="p")return m.phr.map((p,i)=>({t:"m",q:'Which phrase means "'+p[1]+'"?',o:[p[0]].concat(shuffle(m.phr.filter((_,j)=>j!==i)).slice(0,2).map(x=>x[0])),a:0,w:p[0]+" = "+p[1],_k:id+":p:"+i}));
   if(kind==="d")return dictLines(m).map((l,i)=>({t:"d",a:l[1],w:l[2],_k:id+":d:"+i}));
   if(kind==="f")return m.fill.map((f,i)=>({t:"f",q:f[0],a:f[1],w:f[2],_k:id+":f:"+i}));
@@ -2052,8 +2057,8 @@ function itemsRaw(m,kind){const id=m.id;
   if(kind==="t")return m.tr.map((f,i)=>({t:"t",q:f[0],a:f[1],w:f[2],_k:id+":t:"+i}));
   return[]}
 function revItems(m){
-  const old=Object.keys(S.mem).filter(k=>S.mem[k].last!==today()&&(S.mem[k].due<=today()||S.mem[k].box<3)).sort((a,b)=>S.mem[a].box-S.mem[b].box||(S.mem[a].due<S.mem[b].due?-1:1)).slice(0,4).map(k=>Object.assign({},S.mem[k].q,{_k:k}));
-  const pool=shuffle(itemsOf(m,"f").concat(itemsOf(m,"t"),itemsOf(m,"c"))).filter(q=>!old.some(o=>o._k===q._k));
+  const old=Object.keys(S.mem).filter(k=>S.mem[k].last!==today()&&(S.mem[k].due<=today()||S.mem[k].box<3)).sort((a,b)=>S.mem[a].box-S.mem[b].box||(S.mem[a].due<S.mem[b].due?-1:1)).slice(0,3).map(k=>{const q=Object.assign({},S.mem[k].q,{_k:k,_old:1,_lbl:srcLabel(k)});const c=q.c||ctxFor(k);if(c)q.c=c;return q});
+  const pool=shuffle(itemsOf(m,"f").concat(itemsOf(m,"t"),itemsOf(m,"c"))).filter(q=>!old.some(o=>o._k===q._k)).map(q=>q.cc?Object.assign({},q,{c:q.cc}):q);
   return old.concat(pool.slice(0,6-old.length))}
 const mkItems=(m,s)=>m.steps[s]==="rev"?revItems(m):itemsOf(m,ST(m,s).it);
 const ST=(m,s)=>STEPDEF[m.steps[s]];
@@ -2117,7 +2122,11 @@ function wrSaveBtn(cfg,txt){const c=wrCheck(cfg,txt);if(!c.ok)return'<span class
 function wrUpd(el){U.draft=el.value;const m=MODS()[U.m],cfg=wrCfg(m,m.steps[U.s]);$("#wrst").innerHTML=wrHtml(cfg,U.draft);$("#wrfin").innerHTML=wrSaveBtn(cfg,U.draft)}
 const nt=s=>norm(s).replace(/\b(i|you|he|she|we|they|it|that|there) d\b/g,"$1 would").replace(/\blet s\b/g,"let us");
 const hasTarget=(txt,t)=>{const core=nt(String(t).split(/\.\.\.|…|\.\./)[0]);return core.length>=3&&(" "+nt(txt)+" ").includes(" "+core+" ")};
-function genScreen(m){return card(`<h3>This module hasn't been generated yet</h3><p>${esc(m.goal)}</p><p class="muted">Focus: ${esc(m.focus||"")}. AI writes the dialogue, reading, exercises and roleplay scenario for this module, then the app checks them before saving. This usually takes 20 to 60 seconds.</p>`+(U.gen?`<p><b>⏳ ${esc(U.gmsg||"Working…")}</b></p>`:btn("Generate module now",()=>genModuleUI(U.m),"btn-primary"))+(U.gerr?`<p style="color:var(--danger)">${esc(U.gerr)}</p>`:""))}
+const MODEL_DEF=["gemini-3.5-flash-lite","gemini-3-flash-preview","gemini-3.6-flash","gemini-4-hydrogen"];
+const modelList=()=>{const l=(S.models&&S.models.length?S.models:MODEL_DEF).slice();[S.gmodel,S.model].forEach(m=>{if(m&&!l.includes(m))l.unshift(m)});return l};
+function pickModel(v){if(v==="__other"){const n=(prompt("Model name, exactly as shown in AI Studio:")||"").trim();if(!n){render();return}S.models=modelList();if(!S.models.includes(n))S.models.push(n);v=n}S.gmodel=v;save();render()}
+const modelPicker=()=>{const cur=S.gmodel||S.model;return `<label style="display:block" class="mt-8">AI model used for generating</label><select onchange="pickModel(this.value)">${modelList().map(m=>`<option value="${esc(m)}" ${m===cur?"selected":""}>${esc(m)}${m===S.model&&!S.gmodel?" (default)":""}</option>`).join("")}<option value="__other">Other…</option></select><p class="muted">Stronger models usually write richer modules; lighter ones are faster and use less quota.</p>`};
+function genScreen(m){return card(`<h3>This module hasn't been generated yet</h3><p>${esc(m.goal)}</p><p class="muted">Focus: ${esc(m.focus||"")}. AI writes the dialogue, reading, exercises and roleplay scenario for this module, then the app checks them before saving. This usually takes 20 to 60 seconds.</p>`+(U.gen?`<p><b>⏳ ${esc(U.gmsg||"Working…")}</b></p>`:modelPicker()+btn("Generate module now",()=>genModuleUI(U.m),"btn-primary"))+(U.gerr?`<p style="color:var(--danger)">${esc(U.gerr)}</p>`:""))}
 async function genModuleUI(mi){const mine=U,c=curCourse();mine.gen=1;mine.gerr="";mine.gmsg="Getting ready…";render();
   try{await makeModule(c,mi,msg=>{mine.gmsg=msg;if(V==="step"&&U===mine)render()});mine.it=null}catch(e){mine.gerr=e.message}
   mine.gen=0;if(U===mine)render()}
@@ -2164,7 +2173,7 @@ function review(){
   if(i>=L.length){if(!U.cred){U.cred=1;S.log[today()]=(S.log[today()]||0)+(U.time||Math.max(1,Math.round(L.length*.4)));save()}
     return hero("Review done",`${U.ok||0} of ${L.length} correct`,"Mistakes you got right are fixed and leave your Mistake Book. Wrong ones stay and come back tomorrow.")+card(btn(U.plan&&U.plan.length?"Next ▶":"Done ✓",back,"btn-primary"))}
   const k=L[i],m=S.mem[k];if(!m){U.i=i+1;return review()}
-  const q=Object.assign({},m.q,{_k:k}),r=(U.a||{})["rv"+i];
+  const q=Object.assign({},m.q,{_k:k}),r=(U.a||{})["rv"+i];if(!q.c){const c=ctxFor(k);if(c)q.c=c}
   return btn("‹ Exit",()=>go(U.from==="exam"?"errbook":"home"),"btn-sm")+hero("Review",`Question ${i+1} of ${L.length}`,"Answer from memory. The result decides when this question returns.")
     +card(`<span class="badge">${esc(m.src||"")}</span>`+question(q,"rv"+i,ok=>{if(ok)U.ok=(U.ok||0)+1})+(r?`<div class="mt-8">${btn("Next →",()=>{U.i=i+1;render()},"btn-primary")}</div>`:""))}
 
@@ -2291,7 +2300,7 @@ function kursus(){
   +cs.map(c=>{const nx=c.mods.findIndex(x=>!x.ready),on=cur&&cur.id===c.id;return card(`<div class="btn-row"><span class="badge ${on?"badge-success":"badge-primary"}">${on?"Active":c.lv}</span><b>${esc(c.topic)}</b></div><p class="muted">${esc(prog(c))} · created ${c.created}</p><div class="btn-row">${on?"":btn("Use this path",()=>setPath(c.id),"btn-sm")}${nx>=0&&S.key?btn("Prepare module "+(nx+1)+" now",()=>gen(c,nx),"btn-sm"):""}${btn("Delete",()=>{if(confirm("Delete this AI path and its progress?")){S.courses=S.courses.filter(x=>x.id!==c.id);c.mods.forEach(m=>{delete S.ps[m.id];Object.keys(S.mem).forEach(k=>{if(k.startsWith(m.id+":"))delete S.mem[k]})});if(S.path===c.id){S.path=S.courses[0]?S.courses[0].id:"b";S.lastAI=S.path}save();render()}},"btn-sm")}</div>`)}).join("")
   +card(`<h3>Create a new AI path</h3>`+(S.key?`<label>Level</label><div class="chips mt-8">${LV.map(l=>`<button class="chip ${U.lv===l?"on":""}" ${act(()=>{U.lv=l;render()})}>${l}</button>`).join("")}</div>${U.lv==="C1"||U.lv==="C2"?'<p class="muted mt-8">Note: at C1 and C2 the AI is more likely to slip on nuance and idioms. Treat the result as a draft.</p>':""}<label class="mt-14" style="display:block">Topic</label><input type="text" id="tp" value="${esc(U.topic||"")}" placeholder="For example: bargaining at a market, or talking about games" oninput="U.topic=this.value"><div class="chips mt-8">${TOPICS.map(t=>`<button class="chip" ${act(()=>{U.topic=t;render()})}>${esc(t)}</button>`).join("")}</div><label class="mt-14" style="display:block">Number of modules</label><div class="chips mt-8">${[6,8,10,12].map(n=>`<button class="chip ${U.n===n?"on":""}" ${act(()=>{U.n=n;render()})}>${n}</button>`).join("")}</div><div class="mt-14">${btn(U.busy?"⏳ "+esc(U.msg||"…"):"Create outline",make,"btn-primary")}</div><p class="muted mt-8">AI drafts only the outline first. Each module is generated when you reach it (about 20-60 seconds), which saves quota and lets it adapt.</p>`:noKey())
     +(U.err?`<p style="color:var(--danger)">${esc(U.err)}</p>`:U.msg&&!U.busy?`<p><b>${esc(U.msg)}</b></p>`:"")+(U.busy&&cs.length?`<p class="muted">⏳ ${esc(U.msg||"")}</p>`:""))
-  +card(`<h3>Model for generating modules</h3><p class="muted">Leave empty to use the same model as chat. If modules often fail the checks, try a stronger model.</p><input type="text" id="gm" value="${esc(S.gmodel||"")}" placeholder="${esc(S.model)}"><div class="mt-8">${btn("Save",()=>{S.gmodel=$("#gm").value.trim();save();alert("Saved.")},"btn-sm")}</div>`)}
+  +card(`<h3>AI model</h3>${modelPicker()}<p class="muted">Used when generating outlines and modules, free-practice material and AI corrections. Edit the dropdown list in Settings.</p>`)}
 
 /* ---- wire into the app ---- */
 Object.assign(VIEWS,{home,jalur,step,review,errbook,target,kursus,modul:dashboard});
@@ -2341,7 +2350,7 @@ const gLv=()=>U.glv||S.plv||((S.courses||[]).find(c=>c.id===S.lastAI)||{}).lv||"
 function genPanel(kind,after){const K=KINDS[kind];U.glv=gLv();
   const make=async()=>{const t=(U.gt||"").trim();if(!t)return alert("Enter a topic first.");const mine=U;mine.gbusy=1;mine.gerr="";mine.gmsg="Getting ready…";render();
     try{const it=await genItem(kind,mine.glv,t,m=>{mine.gmsg=m;if(U===mine)render()});mine.gt="";mine.gmsg="";if(after)after(it,mine)}catch(e){mine.gerr=e.message}mine.gbusy=0;if(U===mine)render()};
-  return card(`<h3>✨ New ${K.label.toLowerCase()} with AI</h3>`+(S.key?`<label>Level</label><div class="chips mt-8">${LV.map(l=>`<button class="chip ${U.glv===l?"on":""}" ${act(()=>{U.glv=l;S.plv=l;save();render()})}>${l}</button>`).join("")}</div><label class="mt-14" style="display:block">Topic</label><input type="text" id="gt" value="${esc(U.gt||"")}" placeholder="${esc(K.ph)}" oninput="U.gt=this.value" onkeydown="if(event.key==='Enter')ACT[${ACT.push(make)-1}]()"><div class="chips mt-8">${TOPICS.map(t=>`<button class="chip" ${act(()=>{U.gt=t;render()})}>${esc(t)}</button>`).join("")}</div><div class="mt-14">${btn(U.gbusy?"⏳ "+esc(U.gmsg||"…"):"Generate",make,"btn-primary")}</div>${U.gerr?`<p style="color:var(--danger)">${esc(U.gerr)}</p>`:""}`:noKey()))}
+  return card(`<h3>✨ New ${K.label.toLowerCase()} with AI</h3>`+(S.key?`<label>Level</label><div class="chips mt-8">${LV.map(l=>`<button class="chip ${U.glv===l?"on":""}" ${act(()=>{U.glv=l;S.plv=l;save();render()})}>${l}</button>`).join("")}</div><label class="mt-14" style="display:block">Topic</label><input type="text" id="gt" value="${esc(U.gt||"")}" placeholder="${esc(K.ph)}" oninput="U.gt=this.value" onkeydown="if(event.key==='Enter')ACT[${ACT.push(make)-1}]()"><div class="chips mt-8">${TOPICS.map(t=>`<button class="chip" ${act(()=>{U.gt=t;render()})}>${esc(t)}</button>`).join("")}</div>${modelPicker()}<div class="mt-14">${btn(U.gbusy?"⏳ "+esc(U.gmsg||"…"):"Generate",make,"btn-primary")}</div>${U.gerr?`<p style="color:var(--danger)">${esc(U.gerr)}</p>`:""}`:noKey()))}
 function genList(kind,open){const L=G(kind);return L.length?L.map(x=>card(`<div class="btn-row"><span class="badge badge-primary">${x.lv}</span><span class="badge">${esc(x.topic)}</span>${S.scores["g_"+x.id]?'<span class="badge badge-success">Done</span>':""}</div><h3 class="mt-8">${esc(x.title)}</h3><div class="btn-row mt-8">${btn("Open",()=>open(x.id),"btn-primary btn-sm")}${btn("Delete",()=>{if(confirm("Delete this item?")){S.gen[kind]=G(kind).filter(y=>y.id!==x.id);save();render()}},"btn-sm")}</div>`)).join(""):card('<p class="muted">Nothing generated yet. Create your first one above.</p>')}
 function credit(id,min){if(!S.scores[id]){S.scores[id]=1;S.log[today()]=(S.log[today()]||0)+min;save()}}
 const gBack=()=>btn("‹ Back",()=>{U={};render()},"btn-sm");
@@ -2349,7 +2358,7 @@ const gOpen=(kind)=>G(kind).find(x=>x.id===U.open);
 const gDone=g=>Object.keys(U.a||{}).length;
 const addWords=(ws)=>{ws.forEach(w=>addCard(w[0],w[1],w[2]));save()};
 const wordsCard=(g)=>g.words&&g.words.length?card(`<h3>Key words</h3>`+g.words.map(w=>`<div class="sentence-block"><b>${esc(w[0])}</b> ${spk(w[0])} <span class="muted">· ${esc(w[1])}</span>${w[2]?`<div class="sentence-id">${esc(w[2])}</div>`:""}</div>`).join("")+btn("+ Add "+g.words.length+" words to Vocab cards",()=>{addWords(g.words);alert(g.words.length+" cards added.")},"btn-sm")):"";
-const gQuestions=(g,title,mins)=>{const n=g.q.length,k=Object.keys(U.a||{}).length;if(k===n)credit("g_"+g.id,mins);const ok=Object.values(U.a||{}).filter(x=>x.ok).length;
+const gQuestions=(g,title,mins)=>{const ctxT=g.s&&g.q&&g.words!==undefined&&g.d===undefined?g.title+"\n"+g.s.map(x=>x[0]).join(" "):g.d?g.d.map(l=>l[0]+": "+l[1]).join("\n"):"";if(ctxT)g.q.forEach(q=>{q.cc=ctxT});const n=g.q.length,k=Object.keys(U.a||{}).length;if(k===n)credit("g_"+g.id,mins);const ok=Object.values(U.a||{}).filter(x=>x.ok).length;
   return card(`<h3>${title}</h3>`+g.q.map((q,i)=>question(q,"q"+i)).join("")+(k===n?`<div class="sentence-block"><b>${ok}/${n} correct</b><p class="muted">Wrong answers are now in your Mistake Book.</p><div class="btn-row">${btn("Try again",()=>{U.a={};U.ord={};render()},"btn-sm")}</div></div>`:`<p class="muted">${k}/${n} answered</p>`))};
 const AIV={
  reading(){const g=gOpen("reading");
