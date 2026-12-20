@@ -431,6 +431,58 @@
     input[type="range"] { width: 100%; accent-color: var(--primary); margin: 6px 0 12px; }
     .big { font-size: 1.6rem; font-weight: 800; color: var(--primary); }
     label { font-size: 0.88rem; }
+:root{--t1:#f3e3c9;--i1:#d9a65e;--t2:#f6dcd2;--i2:#d9785c;--t3:#e1e7cc;--i3:#8fa65a;--t4:#e3dcee;--i4:#9d86c4;--t5:#d8e6e6;--i5:#5fa0a4;--t6:#f2e0e6;--i6:#c9708c;--shadow:0 1px 2px rgba(60,35,20,.06),0 8px 24px rgba(60,35,20,.07)}
+[data-theme="dark"]{--t1:#3a2f22;--i1:#b8823a;--t2:#40292a;--i2:#b9604a;--t3:#2f3524;--i3:#76904a;--t4:#34304a;--i4:#8269ad;--t5:#243a3b;--i5:#4a8a8e;--t6:#40283a;--i6:#b0587a;--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25)}
+.main{padding-bottom:40px}
+h1.pg,.hero h1{font-weight:900;letter-spacing:-.02em}h1.pg{font-size:2rem;margin:4px 0 12px}
+.card{border-radius:22px;box-shadow:var(--shadow);border-color:transparent;padding:20px}
+.hero{border-radius:24px}
+.btn{border-radius:14px;font-weight:800}
+.progress-track{height:12px;border-radius:99px}.progress-track.thick{height:16px}.progress-fill{border-radius:99px}
+.stat-val{font-weight:900;font-size:2rem;letter-spacing:-.02em}
+.sidebar .nav-item{border-radius:12px;font-weight:700}
+.sidebar .nav-item.active{background:var(--primary-soft);color:var(--primary)}
+.tabs{display:flex;gap:26px;border-bottom:2px solid var(--border);margin:0 0 18px;overflow-x:auto}
+.tabs button{background:none;border:0;font:inherit;font-weight:800;font-size:1.05rem;color:var(--muted);padding:10px 2px 12px;cursor:pointer;border-bottom:4px solid transparent;margin-bottom:-2px;white-space:nowrap}
+.tabs button.on{color:var(--text);border-bottom-color:var(--i2)}
+.eyebrow{font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.bignum{font-size:3rem;font-weight:900;line-height:1.05;letter-spacing:-.03em}.bignum small{font-size:1.3rem;font-weight:800;color:var(--muted);letter-spacing:0}
+.grid-2{gap:14px;margin-bottom:16px}
+.tile{border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:6px;background:var(--t1);position:relative;min-height:130px}
+.tile b{font-size:1.02rem;font-weight:800}.tile .muted{font-size:.84rem;line-height:1.35}.tile.click{cursor:pointer;transition:transform .12s}.tile.click:active{transform:scale(.97)}
+.tile.t1{background:var(--t1)}.tile.t2{background:var(--t2)}.tile.t3{background:var(--t3)}.tile.t4{background:var(--t4)}.tile.t5{background:var(--t5)}.tile.t6{background:var(--t6)}
+.tile.locked{opacity:.92}.tile.locked .ico{filter:grayscale(.55);opacity:.8}
+.ico{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:4px}
+.i1{background:var(--i1)}.i2{background:var(--i2)}.i3{background:var(--i3)}.i4{background:var(--i4)}.i5{background:var(--i5)}.i6{background:var(--i6)}
+.big2{font-size:1.9rem!important;font-weight:900!important;letter-spacing:-.02em}
+.stat-chip{align-self:flex-start;margin-top:auto;font-size:.68rem;font-weight:900;letter-spacing:.06em;padding:4px 10px;border-radius:99px;background:rgba(120,90,60,.16);color:var(--text)}
+.stat-chip.ok{background:var(--success);color:#fff}
+.mini{height:7px;border-radius:9px;background:rgba(120,90,60,.18);margin-top:auto;overflow:hidden}.mini i{display:block;height:100%;background:var(--primary);border-radius:9px}
+.mini+.stat-chip{margin-top:2px}
+.week{display:flex;gap:8px;align-items:flex-end;height:150px;margin:10px 0}
+.wk{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;font-size:.75rem}.wk span{color:var(--muted);font-weight:700}.wk b{font-size:.72rem;height:14px}
+.wb{flex:1;width:100%;background:var(--surface-2);border-radius:10px;display:flex;align-items:flex-end;overflow:hidden}.wb i{display:block;width:100%;background:var(--i2);border-radius:10px;min-height:0}
+/* dropdown */
+.dd{position:relative;width:100%}
+.dd-btn{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;border:2px solid var(--border);background:var(--surface);color:var(--text);font:inherit;font-weight:700;cursor:pointer;text-align:left}
+.dd-btn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dd-btn i{font-style:normal;transition:transform .15s;color:var(--muted)}
+.dd.open .dd-btn{border-color:var(--primary)}.dd.open .dd-btn i{transform:rotate(180deg)}
+.dd-menu{display:none;position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:60;background:var(--surface);border:2px solid var(--border);border-radius:16px;box-shadow:0 14px 40px rgba(40,22,12,.25);padding:6px;max-height:340px;overflow:auto}
+.dd.open .dd-menu{display:block}
+.dd-i{display:flex;align-items:center;border-radius:10px}.dd-i:hover{background:var(--surface-2)}.dd-i.on{background:var(--primary-soft)}
+.dd-t{flex:1;display:flex;gap:8px;padding:11px 10px;cursor:pointer;font-weight:600;word-break:break-all}.dd-t em{width:16px;font-style:normal;color:var(--success);font-weight:900}
+.dd-x{padding:6px 12px;cursor:pointer;color:var(--danger);font-size:1.2rem}
+.dd-add{display:flex;gap:6px;padding:8px 4px 4px;border-top:1px solid var(--border);margin-top:4px}.dd-add input{flex:1;padding:9px 10px;border-radius:10px}.dd-add button{border:0;border-radius:10px;padding:0 14px;background:var(--g1);color:#f6ecda;font-weight:800;cursor:pointer}
+select{appearance:none;-webkit-appearance:none;border:2px solid var(--border);border-radius:14px;padding:12px 38px 12px 14px;font-weight:700;background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%237b6757' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 14px center}
+input[type=text],input[type=password],input[type=number],textarea{border-radius:14px;border-width:2px}
+.bottom-nav{display:none}
+@media (max-width:900px){
+ .bottom-nav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--surface);border-top:1px solid var(--border);padding:6px 6px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(40,22,12,.08)}
+ .bt{flex:1;border:0;background:none;color:var(--muted);font:inherit;font-size:.7rem;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;border-radius:14px;cursor:pointer}
+ .bt i{font-style:normal;font-size:1.3rem}.bt.on{color:var(--primary);background:var(--primary-soft)}
+ .grid-2{grid-template-columns:1fr 1fr!important;gap:10px}.tile .muted{font-size:.78rem}.main{padding-bottom:96px}.bignum{font-size:2.6rem}.tile{min-height:120px;padding:14px}
+}
+
   </style>
 </head>
 <body>
@@ -464,6 +516,7 @@
     <button class="nav-item" data-view="target" onclick="go('target')">🎯 Time Target</button>
 
     <div class="nav-section">Free Practice</div>
+    <button class="nav-item" data-view="hub" onclick="go('hub')">🧩 All practice</button>
     <button class="nav-item" data-view="reading" onclick="go('reading', this)">📖 Reading</button>
     <button class="nav-item" data-view="listening" onclick="go('listening', this)">🎧 Listening</button>
     <button class="nav-item" data-view="shadowing" onclick="go('shadowing', this)">🎙️ Shadowing Lab</button>
@@ -495,6 +548,7 @@
 
     <div id="viewContainer"></div>
   </main>
+  <nav class="bottom-nav" id="bnav"><button class="bt" data-v="home" onclick="go('home')"><i>🏠</i>Today</button><button class="bt" data-v="jalur" onclick="go('jalur')"><i>🧭</i>Path</button><button class="bt" data-v="hub" onclick="go('hub')"><i>🧩</i>Practice</button><button class="bt" data-v="errbook" onclick="go('errbook')"><i>📕</i>Mistakes</button><button class="bt" onclick="document.getElementById('sidebar').classList.toggle('open')"><i>☰</i>More</button></nav>
 
   <script>
 const SEED=[
@@ -1415,7 +1469,7 @@ function render(){ACT=[];paintBrand();$("#viewContainer").innerHTML=VIEWS[V]();
   document.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.view===(NAVV[V]||V)));
   $("#navRoadmapPct").textContent=Math.round(Object.keys(S.done).length/CUR.length*100)+"%";$("#navDueCount").textContent=due().length;
   $("#navPathPct").textContent=pathPct()+"%";$("#navPathLbl").textContent=S.mode==="ai"?"AI Path":"Built-in Path";$("#mdB").classList.toggle("active",S.mode!=="ai");$("#mdA").classList.toggle("active",S.mode==="ai");$("#navErrCount").textContent=dueKeys().length;
-  if(V==="target")tgUpd();
+  if(V==="target")tgUpd();uiPost();
   const c=$("#chat");if(c)c.scrollTop=c.scrollHeight;
   if((V==="step"||V==="review")&&U.a&&Object.keys(U.a).length&&!(window.matchMedia&&matchMedia("(pointer: coarse)").matches)){const f=document.querySelector("#viewContainer input[type=text]:not([disabled])");if(f){f.scrollIntoView({block:"center"});f.focus({preventScroll:true})}}}
 function toggleTheme(){S.theme=S.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=S.theme;save()}
@@ -1508,7 +1562,7 @@ function writing(){
   +S.diary.map(x=>card(`<span class="badge">${x.date}</span><p>${esc(x.text)}</p>${x.fb?`<p class="muted" style="white-space:pre-wrap">${esc(x.fb)}</p>`:""}`)).join("")}
 
 /* ---- quiz ---- */
-function settings(){return hero("Settings","Settings","Your API key is stored only in this browser. Do not share it.")+card(`<h3>Your name</h3><input type="text" id="n0" maxlength="24" value="${esc(S.uname)}" placeholder="Leave empty for English Studio"><h3 class="mt-14">Gemini API key</h3><input type="password" id="k" value="${esc(S.key)}"><h3 class="mt-14">Model</h3><input type="text" id="m" value="${esc(S.model)}"><label class="mt-8" style="display:block">Models in the generator dropdown (one per line)</label><textarea id="ml" rows="4" style="font-family:monospace;font-size:.85rem">${esc(modelList().join("\n"))}</textarea><label class="mt-8" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="afb" ${S.autofb!==false?"checked":""}> <span>After a wrong typed answer, let AI explain what is wrong in <b>my</b> answer (uses one AI request each time)</span></label><div class="mt-8">${btn("Save",()=>{S.uname=$("#n0").value.trim().slice(0,24);paintBrand();S.key=$("#k").value.trim();S.model=$("#m").value.trim();S.autofb=$("#afb").checked;S.models=$("#ml").value.split(/\n/).map(x=>x.trim()).filter(Boolean);readVoice();save();alert("Saved.")},"btn-primary")}</div>`)+voiceCard()+installCard()+backupCard()}
+function settings(){return hero("Settings","Settings","Your API key is stored only in this browser. Do not share it.")+card(`<h3>Your name</h3><input type="text" id="n0" maxlength="24" value="${esc(S.uname)}" placeholder="Leave empty for English Studio"><h3 class="mt-14">Gemini API key</h3><input type="password" id="k" value="${esc(S.key)}"><h3 class="mt-14">Model</h3>${modelSetting()}<p class="muted" style="margin-top:6px">Tap to open the list. Add your own model name at the bottom of the list, or remove ones you do not use (×).</p><label class="mt-8" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="afb" ${S.autofb!==false?"checked":""}> <span>After a wrong typed answer, let AI explain what is wrong in <b>my</b> answer (uses one AI request each time)</span></label><div class="mt-8">${btn("Save",()=>{S.uname=$("#n0").value.trim().slice(0,24);paintBrand();S.key=$("#k").value.trim();S.autofb=$("#afb").checked;readVoice();save();alert("Saved.")},"btn-primary")}</div>`)+voiceCard()+installCard()+backupCard()}
 
 const VIEWS={placement,dashboard,roadmap,reading,listening,shadowing,grammar,vocab,speaking,writing,exam,settings};
 
@@ -2125,7 +2179,6 @@ const hasTarget=(txt,t)=>{const core=nt(String(t).split(/\.\.\.|…|\.\./)[0]);r
 const MODEL_DEF=["gemini-3.5-flash-lite","gemini-3-flash-preview","gemini-3.6-flash","gemini-4-hydrogen"];
 const modelList=()=>{const l=(S.models&&S.models.length?S.models:MODEL_DEF).slice();[S.gmodel,S.model].forEach(m=>{if(m&&!l.includes(m))l.unshift(m)});return l};
 function pickModel(v){if(v==="__other"){const n=(prompt("Model name, exactly as shown in AI Studio:")||"").trim();if(!n){render();return}S.models=modelList();if(!S.models.includes(n))S.models.push(n);v=n}S.gmodel=v;save();render()}
-const modelPicker=()=>{const cur=S.gmodel||S.model;return `<label style="display:block" class="mt-8">AI model used for generating</label><select onchange="pickModel(this.value)">${modelList().map(m=>`<option value="${esc(m)}" ${m===cur?"selected":""}>${esc(m)}${m===S.model&&!S.gmodel?" (default)":""}</option>`).join("")}<option value="__other">Other…</option></select><p class="muted">Stronger models usually write richer modules; lighter ones are faster and use less quota.</p>`};
 function genScreen(m){return card(`<h3>This module hasn't been generated yet</h3><p>${esc(m.goal)}</p><p class="muted">Focus: ${esc(m.focus||"")}. AI writes the dialogue, reading, exercises and roleplay scenario for this module, then the app checks them before saving. This usually takes 20 to 60 seconds.</p>`+(U.gen?`<p><b>⏳ ${esc(U.gmsg||"Working…")}</b></p>`:modelPicker()+btn("Generate module now",()=>genModuleUI(U.m),"btn-primary"))+(U.gerr?`<p style="color:var(--danger)">${esc(U.gerr)}</p>`:""))}
 async function genModuleUI(mi){const mine=U,c=curCourse();mine.gen=1;mine.gerr="";mine.gmsg="Getting ready…";render();
   try{await makeModule(c,mi,msg=>{mine.gmsg=msg;if(V==="step"&&U===mine)render()});mine.it=null}catch(e){mine.gerr=e.message}
@@ -2407,6 +2460,50 @@ function backupDownload(){const k=document.getElementById("bkk");const d=JSON.pa
 function backupRestore(file){if(!file)return;const r=new FileReader();r.onload=()=>{let d;try{const j=JSON.parse(r.result);d=j.data||j;if(!d||typeof d!=="object"||!("mem" in d||"ps" in d||"cards" in d||"diary" in d))throw 0}catch(e){return alert("This does not look like an English Studio backup file.")}
   if(!confirm("Replace ALL progress on this device with the backup?"))return;const keep=S.key;Object.keys(S).forEach(k=>delete S[k]);Object.assign(S,d);if(!S.key)S.key=keep||"";save();location.reload()};r.readAsText(file)}
 function backupCard(){return card(`<h3>Backup & move your progress</h3><p class="muted">Progress is stored inside this browser. Installing the app from a web address starts with an empty app, so download a backup here first, then restore it there.</p><div class="btn-row">${btn("⬇ Download backup",backupDownload,"btn-sm btn-primary")}<label class="btn btn-sm" style="cursor:pointer">⬆ Restore backup<input type="file" accept="application/json,.json" style="display:none" onchange="backupRestore(this.files[0])"></label></div><label class="mt-8" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="bkk"> <span class="muted">Include my Gemini API key in the file (anyone with the file could use it)</span></label>`)}
+
+/* ---- UI v3: dropdown, tabs, achievements, hub ---- */
+const DDS={};
+function ddInner(id){const o=DDS[id],cur=o.cur(),L=o.items();
+  return `<button type="button" class="dd-btn" onclick="ddT('${id}',event)"><span>${esc(cur||o.ph||"Choose…")}</span><i>▾</i></button><div class="dd-menu">${L.map((m,i)=>`<div class="dd-i ${m===cur?"on":""}"><span class="dd-t" onclick="ddPick('${id}',${i},event)"><em>${m===cur?"✓":""}</em>${esc(m)}</span>${o.del&&m!==cur&&L.length>1?`<b class="dd-x" title="Remove from list" onclick="ddDel('${id}',${i},event)">×</b>`:""}</div>`).join("")}<div class="dd-add"><input type="text" id="dda_${id}" placeholder="Add a model name…" onclick="event.stopPropagation()" onkeydown="if(event.key==='Enter'){event.preventDefault();ddAdd('${id}',event)}"><button type="button" onclick="ddAdd('${id}',event)">Add</button></div></div>`}
+function dd(id,o){DDS[id]=o;return `<div class="dd" id="dd_${id}">${ddInner(id)}</div>`}
+function ddRedraw(id,keep){const e=document.getElementById("dd_"+id);if(!e)return;const op=e.classList.contains("open");e.innerHTML=ddInner(id);if(op||keep)e.classList.add("open")}
+function ddAll(){Object.keys(DDS).forEach(k=>ddRedraw(k))}
+function ddT(id,ev){ev&&ev.stopPropagation();const e=document.getElementById("dd_"+id),o=e.classList.contains("open");document.querySelectorAll(".dd.open").forEach(x=>x.classList.remove("open"));if(!o)e.classList.add("open")}
+function ddPick(id,i,ev){ev&&ev.stopPropagation();const o=DDS[id];o.pick(o.items()[i]);document.querySelectorAll(".dd.open").forEach(x=>x.classList.remove("open"));ddAll()}
+function ddDel(id,i,ev){ev&&ev.stopPropagation();const m=DDS[id].items()[i];S.models=modelList().filter(x=>x!==m);save();ddAll();const e=document.getElementById("dd_"+id);e&&e.classList.add("open")}
+function ddAdd(id,ev){ev&&ev.stopPropagation();const inp=document.getElementById("dda_"+id),n=(inp.value||"").trim().replace(/^models\//,"");if(!n)return;const l=modelList();if(!l.includes(n))l.push(n);S.models=l;DDS[id].pick(n);save();document.querySelectorAll(".dd.open").forEach(x=>x.classList.remove("open"));ddAll()}
+document.addEventListener("click",e=>{if(!e.target.closest(".dd"))document.querySelectorAll(".dd.open").forEach(x=>x.classList.remove("open"))});
+const modelPicker=()=>`<label style="display:block" class="mt-8">AI model used for generating</label>`+dd("g",{ph:"Choose a model",cur:()=>S.gmodel||S.model,items:modelList,del:1,pick:m=>{S.gmodel=m;save()}});
+const modelSetting=()=>dd("s",{ph:"Choose a model",cur:()=>S.model,items:modelList,del:1,pick:m=>{S.model=m;save()}});
+
+/* ---- Achievements ---- */
+const bestStreak=()=>{let b=0,c=0;for(let i=200;i>=0;i--){if((S.log[addDays(-i)]||0)>0){c++;b=Math.max(b,c)}else c=0}return b};
+const curStreak=()=>{let c=0,i=(S.log[today()]||0)>0?0:1;for(;i<400;i++){if((S.log[addDays(-i)]||0)>0)c++;else break}return c};
+const totalMin=()=>Object.values(S.log).reduce((a,b)=>a+(+b||0),0);
+const fixedN=()=>Object.values(S.mem||{}).filter(m=>m.fx).length;
+const doneMods=()=>{try{return MODS().filter((m,i)=>stepsDone(i)===m.steps.length).length}catch(e){return 0}};
+function achList(){const bs=bestStreak(),tm=totalMin(),fx=fixedN(),dm=doneMods(),pp=pathPct(),cr=(S.courses||[]).length,dr=(S.diary||[]).length,cd=Array.isArray(S.cards)?S.cards.length:Object.keys(S.cards||{}).length;
+  const A=(ic,t,d,cur,goal,tone)=>({ic,t,d,cur,goal,tone});
+  return[A("👣","First step","Study for at least 1 minute",tm,1,1),A("🔥","3-day streak","Study 3 days in a row",bs,3,2),A("🔥","7-day streak","A full week in a row",bs,7,2),A("🔥","30-day streak","A whole month of showing up",bs,30,2),
+  A("⏱️","One hour","60 minutes in total",tm,60,3),A("⏳","Five hours","300 minutes in total",tm,300,3),A("🛠️","Fixer","Fix 10 mistakes",fx,10,4),A("🧹","Clean slate","Fix 30 mistakes",fx,30,4),
+  A("📗","Module done","Finish 1 module",dm,1,5),A("📚","Five modules","Finish 5 modules",dm,5,5),A("🧭","Halfway","Reach 50% of your path",pp,50,6),A("🤖","AI explorer","Create an AI path",cr,1,1),
+  A("✍️","Diary keeper","Save 3 writing entries",dr,3,2),A("🃏","Word collector","Save 20 vocab cards",cd,20,3)]}
+const achTile=a=>{const on=a.cur>=a.goal,p=Math.min(100,Math.round(a.cur/a.goal*100));return `<div class="tile t${a.tone} ${on?"":"locked"}"><div class="ico i${a.tone}">${a.ic}</div><b>${a.t}</b><span class="muted">${a.d}</span>${on?'<span class="stat-chip ok">UNLOCKED</span>':`<div class="mini"><i style="width:${p}%"></i></div><span class="stat-chip">${Math.min(a.cur,a.goal)} / ${a.goal}</span>`}</div>`};
+const tabBar=t=>`<div class="tabs">${[["today","Today"],["progress","Progress"],["ach","Achievements"]].map(([k,l])=>`<button class="${t===k?"on":""}" ${act(()=>{U.ht=k;render();scrollTo(0,0)})}>${l}</button>`).join("")}</div>`;
+function progressTab(){const M=MODS(),pp=pathPct(),days=[];let mx=1;for(let i=6;i>=0;i--){const d=addDays(-i),v=S.log[d]||0;mx=Math.max(mx,v);days.push([d,v])}
+  const dn=n=>["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][parseD(n).getDay()];
+  return card(`<div class="eyebrow">${esc(pathName())}</div><div class="bignum">${pp}<small>%</small></div><div class="stat-lbl">of your path completed · ${doneMods()} of ${M.length} modules</div><div class="progress-track thick mt-8"><div class="progress-fill" style="width:${pp}%"></div></div>`)
+  +`<div class="grid-2"><div class="tile t2"><div class="ico i2">🔥</div><b class="big2">${curStreak()}</b><span class="muted">day streak · best ${bestStreak()}</span></div><div class="tile t3"><div class="ico i3">⏱️</div><b class="big2">${totalMin()}</b><span class="muted">minutes studied in total</span></div><div class="tile t5"><div class="ico i5">🎯</div><b class="big2">${masteredN()}</b><span class="muted">items mastered</span></div><div class="tile t4"><div class="ico i4">🛠️</div><b class="big2">${fixedN()}</b><span class="muted">mistakes fixed</span></div></div>`
+  +card(`<h3>Last 7 days</h3><div class="week">${days.map(([d,v])=>`<div class="wk"><div class="wb"><i style="height:${Math.round(v/mx*100)}%"></i></div><b>${v||""}</b><span>${dn(d)}</span></div>`).join("")}</div><p class="muted">Minutes per day (estimated).</p>`)}
+function achTab(){const L=achList(),n=L.filter(a=>a.cur>=a.goal).length;
+  return card(`<div class="eyebrow">Achievements</div><div class="bignum">${n}<small> / ${L.length}</small></div><div class="stat-lbl">badges unlocked</div><div class="progress-track thick mt-8"><div class="progress-fill" style="width:${Math.round(n/L.length*100)}%"></div></div>`)+`<div class="grid-2">${L.map(achTile).join("")}</div>`}
+const _home0=home;
+VIEWS.home=()=>{if(aiEmpty())return _home0();const t=U.ht||"today";return tabBar(t)+(t==="progress"?progressTab():t==="ach"?achTab():_home0())};
+
+/* ---- Practice hub ---- */
+const HUB=[["reading","📖","Reading","Short texts with questions",1],["listening","🎧","Listening","Hear it, then answer",2],["shadowing","🎙️","Shadowing","Repeat after the voice",3],["grammar","⚡","Grammar","Look up and drill a point",4],["vocab","🃏","Vocab & SRS","Cards that come back",5],["speaking","💬","Live Speaking","Chat with the AI tutor",6],["writing","✍️","Writing & Diary","Write, get corrections",1],["exam","📝","Quiz","Test yourself",2]];
+VIEWS.hub=()=>`<h1 class="pg">Free Practice</h1><p class="muted" style="margin:-4px 0 16px">${S.mode==="ai"?"With AI mode: each tool can generate fresh material for your level and topic.":"Pick anything you like. No order, no pressure."}</p><div class="grid-2">${HUB.map(([v,ic,t,d,tn])=>`<div class="tile t${tn} click" ${act(()=>go(v))}><div class="ico i${tn}">${ic}</div><b>${t}</b><span class="muted">${d}</span></div>`).join("")}</div>`;
+function uiPost(){const m={home:"home",jalur:"jalur",step:"jalur",review:"errbook",errbook:"errbook",hub:"hub"};const g=(typeof NAVV!=="undefined"&&NAVV[V])||V,k=m[V]||(["reading","listening","shadowing","grammar","vocab","speaking","writing","exam"].includes(V)?"hub":g);document.querySelectorAll(".bt").forEach(b=>b.classList.toggle("on",b.dataset.v===k))}
 
 /* ---- timer bebas ---- */
 let left=(S.mins||15)*60,tick=null;
