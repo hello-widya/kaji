@@ -1548,8 +1548,8 @@ function question(q,id,onAns,opt){
   const askai=r&&!r.ok&&!r.chk&&!r.fb&&(q.t==="t"||q.t==="x"||q.t==="f")&&S.key?btn("✨ Check my answer with AI",()=>judgeAnswer(q,r,opt),"btn-sm"):"";
   const fbx=r&&(r.chk?`<div class="muted mt-8">⏳ AI is checking your answer…</div>`:r.fb?`<div class="fb-box mt-8" style="${r.ok?"":"background:var(--warn-soft);border-color:var(--warn)"}"><div class="fb-l">${r.ok?"AI accepted your answer":"About your answer"}</div><div style="white-space:pre-wrap">${esc(r.fb)}</div></div>`:r.msg?`<div class="muted mt-8">${esc(r.msg)}</div>`:"");
   const res=!r?"":r.ok?`<div class="mt-8"><span class="badge badge-success">Correct</span> <span class="muted">${esc(r.fb?"":q.w||"")}</span></div>${fbx}`:`<div class="ans-box mt-8"><div class="ans-l">Correct answer</div><div>${esc(key)}</div></div>${fbx}${q.w&&!r.fb?`<div class="muted mt-8">${esc(q.w)}</div>`:""}${same||askai?`<div class="btn-row mt-8">${same}${askai}</div>`:""}`;
-  const ctxH=q.c?`<details class="mt-8"><summary class="muted" style="cursor:pointer">📄 Show the text this question is about</summary><div class="sentence-block mt-8" style="white-space:pre-wrap">${esc(q.c)}</div></details>`:"";
-  return `<div class="sentence-block">${q._old?`<span class="badge">🔁 From earlier · ${esc(q._lbl||"")}</span> `:""}<h3>${esc(text)}</h3>${ownX&&!q.c&&q.w?`<div class="muted" style="margin:-4px 0 8px">Clue: ${esc(q.w)}</div>`:""}${ctxH}${body}${res}</div>`}
+  const ctxH=q.c?`<details class="mt-8"${ownX?" open":""}><summary class="muted" style="cursor:pointer">📄 ${ownX?"Context: your full text":"Show the text this question is about"}</summary><div class="sentence-block mt-8" style="white-space:pre-wrap">${esc(q.c)}</div></details>`:"";
+  return `<div class="sentence-block">${q._old?`<span class="badge">🔁 From earlier · ${esc(q._lbl||"")}</span> `:""}<h3>${esc(text)}</h3>${ctxH}${body}${res}</div>`}
 
 /* ---- reading & listening ---- */
 function listening(){
