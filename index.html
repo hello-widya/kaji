@@ -531,6 +531,18 @@ details summary{cursor:pointer;font-weight:700}
 .nav-item .ei{width:1.2em;height:1.2em;margin-right:2px}.cd s .ei{width:9px;height:9px;color:var(--i2)}.mnum .ei{width:18px;height:18px}.chip .ei,.btn .ei{margin-right:2px}
 .dsub{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .row2{display:grid;grid-template-columns:1.5fr 1fr;gap:10px}.row2 .fb-l{margin-bottom:4px}
+.msg-feedback b{font-weight:700}.msg-feedback span{opacity:.85}.msg-feedback.ok{opacity:.7}
+/* compact type scale */
+h1.pg{font-size:1.5rem;margin:2px 0 10px}.hero h1{font-size:1.25rem}.hero p{font-size:.85rem}
+h2{font-size:1.05rem}h3{font-size:.92rem}
+.tabs{gap:22px}.tabs button{font-size:.92rem;padding:8px 2px 10px}
+.dd-btn{padding:9px 12px;font-size:.88rem;border-radius:12px;font-weight:600}.dd-t{font-size:.88rem;padding:9px 10px}
+.wprompt{padding:11px 13px;border-radius:16px}.wp{font-size:.95rem;font-weight:700}
+label{font-size:.78rem}textarea,input[type=text]{font-size:.92rem}
+.eyebrow{font-size:.68rem}.chip{font-size:.82rem}
+.mrow .mt b{font-size:.92rem}
+.bignum{font-size:2.4rem}.big2{font-size:1.6rem!important}
+.chip{padding:6px 13px}
 
   </style>
 </head>
@@ -2268,12 +2280,13 @@ function step(){
     body=note+(k==="retell"?card(`<h3 style="cursor:pointer" ${act(()=>{U.rd=!U.rd;render()})}>📖 Show the reading again ${U.rd?"▾":"▸"}</h3>${U.rd?m.rd.s.map(x=>`<div class="sentence-block">${esc(x[0])}</div>`).join(""):'<p class="muted">Try retelling it first without looking.</p>'}`):"")
       +card(`<h3>${esc(cfg.p)}</h3><textarea id="wr" rows="7" placeholder="Write here..." oninput="wrUpd(this)">${esc(d)}</textarea><div id="wrst" class="mt-8">${wrHtml(cfg,d)}</div><div class="btn-row mt-8"><span id="wrfin">${wrSaveBtn(cfg,d)}</span>${aiBtn}</div>${U.fbd?fbHtml(U.fbd):""}${cfg.ex?`<details class="mt-8"><summary class="muted">Example (don't copy it)</summary><p>${esc(cfg.ex)}</p></details>`:""}`)+(S.key?"":`<p class="muted">Add your Gemini API key in Settings to get AI corrections.</p>`)}
   else if(k==="role"){const rp=m.rp,msgs=U.rm=U.rm||[{role:"model",text:rp.opening}],users=msgs.filter(x=>x.role==="user"),used=rp.targets.map(t=>[t,users.some(u=>hasTarget(u.text,t))]),nu=used.filter(x=>x[1]).length,ok=(users.length>=5&&nu>=Math.min(2,rp.targets.length))||users.length>=8;
-    const send=async()=>{const t=$("#rpi").value.trim();if(!t||U.busy)return;msgs.push({role:"user",text:t});U.busy=1;const mine=U;render();
-      try{const reply=await ai(`You are role-playing with an Indonesian learner at CEFR level ${m.lv}. You play: ${rp.role}. Scene: ${rp.scene}. Talk like a real person: contractions, react first, 1-2 short sentences at ${m.lv} level, at most one question, no emojis or lists. Create natural chances for the learner to use: ${rp.targets.join(" / ")}. If the learner starts with HELP:, answer in casual Indonesian. Only when their last message has a real mistake, add a new line starting with "✏️" followed by ONLY the corrected version of the learner's sentence, then " :: " and a very short reason in casual Indonesian.`,[{role:"user",parts:[{text:"(start)"}]}].concat(msgs.map(x=>({role:x.role,parts:[{text:x.text}]}))));
-        msgs.push({role:"model",text:reply});const fx=reply.split("✏️")[1];if(fx){const p=fx.split("\n")[0].split("::"),c=p[0].trim().replace(/^["“”]+|["“”]+$/g,"");if(c&&c.length<250&&norm(c)!==norm(t))track({t:"x",s:t,a:c,w:(p[1]||"").trim()},false,{k:"s"+hash(norm(t)),src:"Roleplay"})}}
-      catch(e){msgs.pop();alert("AI failed: "+e.message)}mine.busy=0;if(V==="step"&&U===mine)render()};
+    const send=async()=>{const t=$("#rpi").value.trim();if(!t||U.busy)return;const um={role:"user",text:t};msgs.push(um);U.busy=1;const mine=U;render();
+      const fixP=/^help:/i.test(t)?Promise.resolve():aiJson("You are a kind English teacher for an Indonesian learner at CEFR "+m.lv+". Reply with one JSON object only.","Check the learner's chat message for grammar, word choice, missing words and unnatural phrasing. Ignore capitalization and missing final punctuation. Message: \""+t+"\"\nReturn {\"ok\":true|false,\"corrected\":\"the full corrected message, changing only what is wrong (empty if ok)\",\"why\":\"very short reason in casual Indonesian, name each fix briefly\"}. ok is true only when the message is already natural.",1500).then(r=>{if(r&&r.ok===false&&r.corrected&&norm(r.corrected)!==norm(t)){um.fx={c:String(r.corrected).trim(),w:String(r.why||"").trim()};track({t:"x",s:t,a:um.fx.c,w:um.fx.w},false,{k:"s"+hash(norm(t)),src:"Roleplay"})}else um.fx={ok:1}}).catch(()=>{});
+      try{const [reply]=await Promise.all([ai(`You are role-playing with an Indonesian learner at CEFR level ${m.lv}. You play: ${rp.role}. Scene: ${rp.scene}. Talk like a real person: contractions, react first, 1-2 short sentences at ${m.lv} level, at most one question, no emojis or lists. Create natural chances for the learner to use: ${rp.targets.join(" / ")}. If the learner starts with HELP:, answer in casual Indonesian.`,[{role:"user",parts:[{text:"(start)"}]}].concat(msgs.map(x=>({role:x.role,parts:[{text:x.text}]})))),fixP]);
+        msgs.push({role:"model",text:reply})}
+      catch(e){const i=msgs.indexOf(um);if(i>=0)msgs.splice(i,1);alert("AI failed: "+e.message)}mine.busy=0;if(V==="step"&&U===mine)render()};
     body=card(`<h3>Scenario</h3><p>${esc(rp.scene)}</p><p class="muted">You're talking with: ${esc(rp.role)}. Reply at least 5 times and use at least 2 target phrases. Start a message with HELP: if you get stuck (AI answers in Indonesian).</p><div>${used.map(x=>`<span class="badge ${x[1]?"badge-success":"badge-warn"}">${x[1]?"✓":"○"} ${esc(x[0])}</span>`).join(" ")}</div>`)
-      +(S.key?card(`<div class="chat-box" id="chat">${msgs.map(x=>{const [main,...fb]=x.text.split("✏️");return `<div class="msg ${x.role==="user"?"msg-user":"msg-ai"}">${esc(main)}${fb.length?`<div class="msg-feedback">✏️ ${esc(fb.join("").replace("::","—"))}</div>`:""}${x.role==="model"?" "+btn("🔊",()=>say(main),"btn-sm"):""}</div>`}).join("")}${U.busy?'<div class="msg msg-ai">…</div>':""}</div><input type="text" id="rpi" placeholder="Reply in English" onkeydown="if(event.key==='Enter')ACT[${ACT.push(send)-1}]()"><div class="btn-row mt-8">${btn("Send",send,"btn-primary")}<span class="muted">${users.length} replies · ${nu}/${rp.targets.length} target phrases used</span></div>`):noKey())
+      +(S.key?card(`<div class="chat-box" id="chat">${msgs.map(x=>{const main=x.text.split("✏️")[0],f=x.fx;return `<div class="msg ${x.role==="user"?"msg-user":"msg-ai"}">${esc(main)}${f&&f.c?`<div class="msg-feedback">✏️ <b>${esc(f.c)}</b>${f.w?`<br><span>${esc(f.w)}</span>`:""}</div>`:f&&f.ok?`<div class="msg-feedback ok">✓ Sounds natural</div>`:""}${x.role==="model"?" "+btn("🔊",()=>say(main),"btn-sm"):""}</div>`}).join("")}${U.busy?'<div class="msg msg-ai">…</div>':""}</div><input type="text" id="rpi" placeholder="Reply in English" onkeydown="if(event.key==='Enter')ACT[${ACT.push(send)-1}]()"><div class="btn-row mt-8">${btn("Send",send,"btn-primary")}<span class="muted">${users.length} replies · ${nu}/${rp.targets.length} target phrases used</span></div>`):noKey())
       +(ok?card(`<b>Scenario complete ✅</b><div class="mt-8">${btn(last?"Done ✓":"Next ▶",()=>finishStep(1),"btn-primary")}</div>`):"")}
   else if(k==="rev")body=qs("Final check: mixed questions");
   return head+body}
@@ -2474,6 +2487,13 @@ function genPanel(kind,after){const K=KINDS[kind];U.glv=gLv();
   return card(`<h3>✨ New ${K.label.toLowerCase()} with AI</h3>`+(S.key?`<label>Level</label><div class="chips mt-8">${LV.map(l=>`<button class="chip ${U.glv===l?"on":""}" ${act(()=>{U.glv=l;S.plv=l;save();render()})}>${l}</button>`).join("")}</div><label class="mt-14" style="display:block">Topic</label>${topicDD("gt",K.ph)}${modelPicker()}<div class="mt-14">${btn(U.gbusy?"⏳ "+esc(U.gmsg||"…"):"Generate",make,"btn-primary")}</div>${U.gerr?`<p style="color:var(--danger)">${esc(U.gerr)}</p>`:""}`:noKey()))}
 function genList(kind,open){const L=G(kind);return L.length?L.map(x=>card(`<div class="btn-row"><span class="badge badge-primary">${x.lv}</span><span class="badge">${esc(x.topic)}</span>${S.scores["g_"+x.id]?'<span class="badge badge-success">Done</span>':""}</div><h3 class="mt-8">${esc(x.title)}</h3><div class="btn-row mt-8">${btn("Open",()=>open(x.id),"btn-primary btn-sm")}${btn("Delete",()=>{uiConfirm("Delete this item?",()=>{S.gen[kind]=G(kind).filter(y=>y.id!==x.id);save();render()})},"btn-sm")}</div>`)).join(""):card('<p class="muted">Nothing generated yet. Create your first one above.</p>')}
 function credit(id,min){if(!S.scores[id]){S.scores[id]=1;S.log[today()]=(S.log[today()]||0)+min;save()}}
+
+function gHub(kind,ttl,sub,extra){const L=G(kind),open=U.gnew||!L.length||U.gbusy,K=KINDS[kind];
+  const mk=(it,u)=>{u.open=it.id;u.gnew=0};
+  return `<h1 class="pg">${ttl}</h1><p class="muted" style="margin:-6px 0 12px">${sub}</p>`+(extra||"")
+   +`<div class="btn-row" style="justify-content:space-between;align-items:center;margin-bottom:10px"><h3 style="margin:0">${L.length?"Your "+K.label.toLowerCase()+"s · "+L.length:"Start here"}</h3>${L.length?btn(open?"✕ Close":"＋ New",()=>{U.gnew=!U.gnew;render()},"btn-sm"):""}</div>`
+   +(open?genPanel(kind,mk):"")
+   +(L.length?`<div class="card mcard" style="padding:4px 14px">${L.map(x=>`<div class="drow" style="display:flex;align-items:center"><div class="mrow" style="flex:1;min-width:0" ${act(()=>{U={open:x.id};render()})}><div class="mt"><b>${esc(x.title)}</b><span class="muted">${x.lv} · ${esc(x.topic)}${S.scores["g_"+x.id]?" · ✓ done":""}</span></div></div><span class="nx" title="Delete" ${act(()=>{uiConfirm("Delete this item?",()=>{S.gen[kind]=G(kind).filter(y=>y.id!==x.id);save();render()})})}>✕</span></div>`).join("")}</div>`:"")}
 const gBack=()=>btn("‹ Back",()=>{U={};render()},"btn-sm");
 const gOpen=(kind)=>G(kind).find(x=>x.id===U.open);
 const gDone=g=>Object.keys(U.a||{}).length;
@@ -2483,26 +2503,26 @@ const gQuestions=(g,title,mins)=>{const ctxT=g.s&&g.q&&g.words!==undefined&&g.d=
   return card(`<h3>${title}</h3>`+g.q.map((q,i)=>question(q,"q"+i)).join("")+(k===n?`<div class="sentence-block"><b>${ok}/${n} correct</b><p class="muted">Wrong answers are now in your Mistake Book.</p><div class="btn-row">${btn("Try again",()=>{U.a={};U.ord={};render()},"btn-sm")}</div></div>`:`<p class="muted">${k}/${n} answered</p>`))};
 const AIV={
  reading(){const g=gOpen("reading");
-  if(!g)return hero("Reading · AI","Read about anything you like","Texts are written for your level and topic. Key words go to your Vocab cards.")+genPanel("reading",(it,u)=>{u.open=it.id})+genList("reading",id=>{U={open:id};render()});
+  if(!g)return gHub("reading","Read about anything you like","Texts are written for your level and topic. Key words go to your Vocab cards.","");
   return gBack()+card(`<div class="btn-row"><span class="badge badge-primary">${g.lv}</span><span class="badge">${esc(g.topic)}</span></div><h2 class="mt-8">${esc(g.title)}</h2><div class="btn-row">${btn("▶ Play all",()=>playLines(g.s.map(x=>["A",x[0]])),"btn-primary btn-sm")}${btn(U.tr?"Hide translation":"Show translation",()=>{U.tr=!U.tr;render()},"btn-sm")}</div><div class="mt-8">${g.s.map(x=>`<div class="sentence-block">${esc(x[0])} ${spk(x[0])}${U.tr?`<div class="sentence-id">${esc(x[1])}</div>`:""}</div>`).join("")}</div>`)+gQuestions(g,"Check your understanding",5)+wordsCard(g)},
  listening(){const g=gOpen("listening");
-  if(!g)return hero("Listening · AI","Listen first, read later","Fresh conversations on your topic. Voices differ for speaker A and B (change them in Settings).")+genPanel("listening",(it,u)=>{u.open=it.id})+genList("listening",id=>{U={open:id};render()});
+  if(!g)return gHub("listening","Listen first, read later","Fresh conversations on your topic. Voices differ for speaker A and B (change them in Settings).","");
   const lines=g.d.map(l=>[l[0],l[1]]);
   return gBack()+card(`<div class="btn-row"><span class="badge badge-primary">${g.lv}</span><span class="badge">${esc(g.topic)}</span></div><h2 class="mt-8">${esc(g.title)}</h2><p class="muted mb-12">1. Play it without the text. 2. Answer. 3. Only then open the transcript.</p><div class="btn-row">${btn("▶ Play conversation",()=>playLines(lines),"btn-primary")}${btn("🐢 Slower",()=>playLines(lines,{slow:true}),"btn-sm")}</div>`)+gQuestions(g,"What did you hear?",5)
    +card(btn(U.tx?"Hide transcript":"Show transcript",()=>{U.tx=!U.tx;render()})+(U.tx?`<div class="mt-8">${dialog([0,0,0,g.d],true)}</div>`:""))+wordsCard(g)},
  shadowing(){const g=gOpen("shadow");
-  if(!g)return hero("Shadowing Lab · AI","Copy the rhythm and the melody","Sets of natural spoken sentences on your topic.")+genPanel("shadow",(it,u)=>{u.open=it.id})+genList("shadow",id=>{U={open:id};render()});
+  if(!g)return gHub("shadow","Copy the rhythm and the melody","Sets of natural spoken sentences on your topic.","");
   const j=U.j||0,t=g.s[j][0];
   const rec=()=>{const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R)return alert("Recording needs Chrome or Edge.");const r=new R();r.lang="en-US";r.onresult=e=>{const heard=e.results[0][0].transcript,bag=norm(heard).split(" ");U.res={heard,w:t.split(" ").map(w=>[w,norm(w).split(" ").every(p=>bag.includes(p))])};U.cnt=(U.cnt||0)+1;if(U.cnt>=Math.ceil(g.s.length/2))credit("g_"+g.id,4);render()};r.onerror=e=>alert("Microphone: "+e.error);r.start()};
   return gBack()+card(`<div class="btn-row"><span class="badge badge-primary">${g.lv}</span><b>${esc(g.title)}</b><span class="muted">sentence ${j+1} of ${g.s.length}</span></div>`)
    +card(`<div class="flashcard" style="cursor:default"><div class="fc-word">${U.res?U.res.w.map(w=>`<span class="${w[1]?"word-hit":"word-miss"}">${esc(w[0])}</span>`).join(" "):esc(t)}</div><div class="fc-ex">${esc(g.s[j][1])}</div></div><div class="btn-row">${spk(t)}${btn("🎙️ Record",rec,"btn-primary")}${j>0?btn("← Previous",()=>{U.j=j-1;U.res=null;render()}):""}${btn("Next →",()=>{U.j=(j+1)%g.s.length;U.res=null;render()})}</div>${U.res?`<p class="muted mt-8">Heard: ${esc(U.res.heard)}</p>`:""}`)},
  grammar(){const g=gOpen("grammar");
-  if(!g)return hero("Grammar · AI","Ask any grammar question","Type a topic or a doubt. AI explains it for your level with examples and practice.")+genPanel("grammar",(it,u)=>{u.open=it.id})+genList("grammar",id=>{U={open:id};render()});
+  if(!g)return gHub("grammar","Ask any grammar question","Type a topic or a doubt. AI explains it for your level with examples and practice.","");
   return gBack()+card(`<span class="badge badge-primary">${g.lv}</span><h2 class="mt-8">${esc(g.title)}</h2><p>${md(g.ex)}</p>`)+card("<h3>Examples</h3>"+g.s.map(p=>`<div class="sentence-block">${esc(p[0])} ${spk(p[0])}<div class="sentence-id">${esc(p[1])}</div></div>`).join(""))+gQuestions(g,"Practice",5)},
  quiz(){const g=gOpen("quiz");const mist=openErr().length?card(`<h3>Quiz from my mistakes</h3><p class="muted">${openErr().length} questions you got wrong and have not mastered yet.</p>${btn("Start 10 questions",()=>nav("review",{rv:openErr().slice(0,10),i:0,ok:0,from:"exam"}),"btn-primary")}`):"";
-  if(!g)return hero("Quiz & Simulation · AI","A fresh quiz on any topic","10 mixed questions. Wrong answers go to your Mistake Book and come back as reviews.")+genPanel("quiz",(it,u)=>{u.open=it.id})+mist+genList("quiz",id=>{U={open:id};render()});
+  if(!g)return gHub("quiz","A fresh quiz on any topic","10 mixed questions. Wrong answers go to your Mistake Book and come back as reviews.",mist);
   return gBack()+hero("Quiz · "+g.lv,esc(g.title),g.q.length+" questions · topic: "+esc(g.topic))+gQuestions(g,"Questions",6)},
- vocab(){return _v.vocab()+genPanel("words",(it,u)=>{addWords(it.words);u.gmsg2=it.words.length+" words added: "+it.words.map(w=>w[0]).join(", ")})+(U.gmsg2?`<p><b>${esc(U.gmsg2)}</b></p>`:"")}
+ vocab(){return _v.vocab()+`<div class="btn-row" style="justify-content:space-between;align-items:center;margin:14px 0 10px"><h3 style="margin:0">Add words with AI</h3>${btn(U.gnew||U.gbusy?"✕ Close":"＋ New",()=>{U.gnew=!U.gnew;render()},"btn-sm")}</div>`+(U.gnew||U.gbusy?genPanel("words",(it,u)=>{addWords(it.words);u.gmsg2=it.words.length+" words added: "+it.words.map(w=>w[0]).join(", ");u.gnew=0}):"")+(U.gmsg2?`<p><b>${esc(U.gmsg2)}</b></p>`:"")}
 };
 const _v={};["reading","listening","shadowing","grammar","vocab"].forEach(k=>{_v[k]=VIEWS[k];VIEWS[k]=()=>S.mode==="ai"?AIV[k]():_v[k]()});
 const _ex=VIEWS.exam;VIEWS.exam=()=>S.mode==="ai"?AIV.quiz():_ex();
