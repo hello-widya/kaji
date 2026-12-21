@@ -514,6 +514,18 @@ details summary{cursor:pointer;font-weight:700}
 .udlg{position:fixed;inset:0;background:rgba(30,15,8,.5);z-index:200;display:flex;align-items:center;justify-content:center;padding:20px}
 .udbox{background:var(--surface);color:var(--text);border-radius:22px;padding:22px;max-width:380px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.4)}
 .udmsg{font-weight:600;line-height:1.5;margin-bottom:18px;word-break:break-word}.udbtn{display:flex;justify-content:flex-end;gap:8px}
+.topline{min-height:0;margin-bottom:6px}.gback{border:0;background:none;color:var(--muted);font:inherit;font-weight:800;padding:6px 10px 6px 0;cursor:pointer;align-items:center}
+.nudge{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border-radius:16px;background:var(--surface-2);font-size:.88rem;margin-bottom:12px}.nudge>span:last-child{display:flex;align-items:center;gap:4px;flex:none}.nx{border:0;background:none;color:var(--muted);cursor:pointer;font-size:1rem;padding:4px 8px}
+.hmh,.hmg{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.hmh{margin-top:12px;text-align:center;font-size:.68rem;font-weight:800;color:var(--muted)}.hmg{margin-top:6px}
+.hm{aspect-ratio:1;border-radius:8px;background:var(--surface-2);display:block}.hm.l1{background:color-mix(in srgb,var(--i3) 35%,var(--surface-2))}.hm.l2{background:color-mix(in srgb,var(--i3) 60%,var(--surface-2))}.hm.l3{background:var(--i3)}.hm.l4{background:color-mix(in srgb,var(--i3) 70%,#2a1c15)}.hm.fut{background:none;border:1px dashed var(--border)}.hm.now{outline:2px solid var(--primary);outline-offset:1px}
+.clk{display:flex;flex-direction:column;gap:2px;margin:0 2px 12px;color:var(--muted);font-weight:700;font-size:.9rem}
+.calh{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.calh>div{text-align:center}.calh b{font-size:1.05rem}
+.calb{width:34px;height:34px;border-radius:50%;border:0;background:var(--surface-2);color:var(--text);font-size:1.1rem;font-weight:800;cursor:pointer}.calb:disabled{opacity:.35;cursor:default}
+.calw,.calg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.calw{text-align:center;font-size:.68rem;font-weight:800;color:var(--muted);margin-bottom:4px}
+.cd{position:relative;aspect-ratio:1;border-radius:12px;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:700;font-size:.9rem;background:var(--surface-2)}
+.cd.e{background:none}.cd.fut{background:none;color:var(--muted);opacity:.6}.cd.now{background:var(--primary);color:#fff}
+.cd s{position:absolute;top:2px;right:4px;font-size:.5rem;line-height:1;text-decoration:none}
+.qprog{margin-bottom:14px}.qp-t{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}.qprog .progress-track{height:8px}
 
   </style>
 </head>
@@ -579,6 +591,7 @@ details summary{cursor:pointer;font-weight:700}
       <span class="badge badge-primary" onclick="document.getElementById('sidebar').classList.add('open')" id="mobileTimer">15:00</span>
     </div>
 
+    <div class="topline"><button id="gback" class="gback" style="display:none" onclick="hBack()">‹ Back</button></div>
     <div id="viewContainer"></div>
   </main>
   <nav class="bottom-nav" id="bnav"><button class="bt" data-v="home" onclick="go('home')"><i>🏠</i>Today</button><button class="bt" data-v="jalur" onclick="go('jalur')"><i>🧭</i>Path</button><button class="bt" data-v="hub" onclick="go('hub')"><i>🧩</i>Practice</button><button class="bt" data-v="errbook" onclick="go('errbook')"><i>📕</i>Mistakes</button><button class="bt" onclick="document.getElementById('sidebar').classList.toggle('open')"><i>☰</i>More</button></nav>
@@ -2166,7 +2179,7 @@ function runTask(t,plan,from){if(t.t==="step")nav("step",{m:t.m,s:t.s,plan,from}
 function startPlan(tasks){if(!tasks.length)return;if(!tick){left=(S.mins||15)*60;toggleTimer()}const t=tasks.shift();runTask(t,tasks,"home")}
 function openFrom(mi,s){const m=MODS()[mi],plan=[];for(let j=s+1;j<m.steps.length;j++)if(!sd(m,j))plan.push({t:"step",m:mi,s:j});runTask({t:"step",m:mi,s},plan,"jalur")}
 function advance(){const plan=U.plan||[],from=U.from,t=plan.shift();if(t)runTask(t,plan,from);else go(from==="jalur"?"jalur":from==="exam"?"errbook":"home")}
-function finishStep(sc){const m=MODS()[U.m],T=ST(m,U.s);(S.ps[m.id]=S.ps[m.id]||{})[U.s]={s:Math.round(sc*100),d:today()};S.log[today()]=(S.log[today()]||0)+T.min;
+function finishStep(sc){const m=MODS()[U.m],T=ST(m,U.s);if(S.drafts)delete S.drafts[m.id+":"+m.steps[U.s]];(S.ps[m.id]=S.ps[m.id]||{})[U.s]={s:Math.round(sc*100),d:today()};S.log[today()]=(S.log[today()]||0)+T.min;
   if(m.steps[U.s]==="phr")m.phr.forEach(p=>addCard(p[0],p[1],p[2]));
   if(m.steps[U.s]==="read"&&m.rd)(m.rd.words||[]).forEach(w=>addCard(w[0],w[1],w[2]));save();advance()}
 const weekMin=()=>{let s=0,d=0;for(let i=0;i<7;i++){const v=S.log[addDays(-i)]||0;s+=v;if(v)d++}return[s,d]};
@@ -2212,7 +2225,7 @@ function wrHtml(cfg,txt){const c=wrCheck(cfg,txt);return `<span class="badge ${c
 function wrSaveBtn(cfg,txt){const c=wrCheck(cfg,txt);if(!c.ok)return'<span class="muted">Meet the requirements above first.</span>';
   if(U.needAI&&!(U.fb||U.aiFail))return'<span class="muted">Send it to AI for correction first, then the finish button appears.</span>';
   return btn("Save and finish ✓",()=>{S.diary.unshift({date:today(),text:U.draft,fb:U.fb||""});S.diary=S.diary.slice(0,30);finishStep(1)},"btn-primary")}
-function wrUpd(el){U.draft=el.value;const m=MODS()[U.m],cfg=wrCfg(m,m.steps[U.s]);$("#wrst").innerHTML=wrHtml(cfg,U.draft);$("#wrfin").innerHTML=wrSaveBtn(cfg,U.draft)}
+function wrUpd(el){U.draft=el.value;const m=MODS()[U.m],cfg=wrCfg(m,m.steps[U.s]);S.drafts=S.drafts||{};S.drafts[m.id+":"+m.steps[U.s]]=el.value;save();$("#wrst").innerHTML=wrHtml(cfg,U.draft);$("#wrfin").innerHTML=wrSaveBtn(cfg,U.draft)}
 const nt=s=>norm(s).replace(/\b(i|you|he|she|we|they|it|that|there) d\b/g,"$1 would").replace(/\blet s\b/g,"let us");
 const hasTarget=(txt,t)=>{const core=nt(String(t).split(/\.\.\.|…|\.\./)[0]);return core.length>=3&&(" "+nt(txt)+" ").includes(" "+core+" ")};
 const MODEL_DEF=["gemini-3.5-flash-lite","gemini-3-flash-preview","gemini-3.6-flash","gemini-4-hydrogen"];
@@ -2229,11 +2242,14 @@ function step(){
   if(!m.ready)return head+genScreen(m);
   if(!U.it){U.it=mkItems(m,s)}
   const last=!(U.plan&&U.plan.length);
-  const retry=()=>{U.a={};U.ord={};U.it=null;render()};
-  const foot=()=>{const n=U.it.length,a=U.a||{},an=Object.keys(a).length;if(an<n)return `<p class="muted">${an}/${n} answered</p>`;
+  const retry=()=>{U.a={};U.ord={};U.it=null;U.qi=0;render()};
+  const foot=()=>{const n=U.it.length,a=U.a||{},an=Object.keys(a).length;if(an<n)return "";
     const ok=Object.values(a).filter(x=>x.ok).length,sc=ok/n,need=Math.ceil(T.pass*n-1e-9);
     return sc>=T.pass?card(`<b>${ok}/${n} correct ✅</b><div class="mt-8">${btn(last?"Done ✓":"Next ▶",()=>finishStep(sc),"btn-primary")}</div>`):card(`<b>${ok}/${n} correct.</b> You need at least ${need}. Wrong answers are now in your Mistake Book.<div class="mt-8">${btn("Retry this step",retry,"btn-primary")}</div>`)};
-  const qs=(title)=>card(`<h3>${title}</h3>`+U.it.map((q,j)=>question(q,"q"+j)).join(""))+foot();
+  const qs=title=>{const n=U.it.length,i=Math.min(U.qi||0,n-1),a=U.a||{},ans=a["q"+i],dn=Object.keys(a).length;
+    const bar=`<div class="qprog"><div class="qp-t"><b>${title}</b><span class="muted">${i+1} / ${n}</span></div><div class="progress-track"><div class="progress-fill" style="width:${Math.round(dn/n*100)}%"></div></div></div>`;
+    const nv=`<div class="btn-row mt-8" style="justify-content:space-between;flex-wrap:nowrap">${i>0?btn("‹ Prev",()=>{U.qi=i-1;render();scrollTo(0,0)},"btn-sm"):"<span></span>"}${ans&&i<n-1?btn("Next →",()=>{U.qi=i+1;render();scrollTo(0,0)},"btn-primary"):"<span></span>"}</div>`;
+    return card(bar+question(U.it[i],"q"+i)+nv)+((i===n-1&&ans)||dn===n?foot():"")};
   const note=card(`<h3 style="cursor:pointer" ${act(()=>{U.gn=!U.gn;render()})}>📘 Grammar notes ${U.gn?"▾":"▸"}</h3>${U.gn?`<p>${md(m.g)}</p>`:""}`);
   let body="";
   if(k==="dlg")body=card(`<h3>Focus of this module</h3><p>${md(m.g)}</p>`)+card(`<h3>Dialogue</h3><div class="btn-row">${btn("▶ Play dialogue",()=>window.speechSynthesis?playLines(m.dlg):noSpeech(),"btn-primary")}${btn(U.tr?"Hide translation":"Show translation",()=>{U.tr=!U.tr;render()})}</div><div class="mt-8">${dialog([0,0,0,m.dlg],U.tr)}</div>`)+qs("Comprehension check");
@@ -2241,7 +2257,7 @@ function step(){
   else if(k==="dict")body=qs("Dictation");
   else if(k==="read")body=card(`<h3>${esc(m.rd.title)}</h3><div class="btn-row">${btn("▶ Play reading",()=>window.speechSynthesis?playLines(m.rd.s.map(x=>["A",x[0]])):noSpeech(),"btn-primary btn-sm")}${btn(U.tr?"Hide translation":"Show translation",()=>{U.tr=!U.tr;render()},"btn-sm")}</div><div class="mt-8">${m.rd.s.map(x=>`<div class="sentence-block">${esc(x[0])}${U.tr?`<div class="sentence-id">${esc(x[1])}</div>`:""}</div>`).join("")}</div>`+((m.rd.words||[]).length?`<h3 class="mt-8">Key words</h3>`+m.rd.words.map(w=>`<div class="sentence-block"><b>${esc(w[0])}</b> ${spk(w[0])} <span class="muted">· ${esc(w[1])}</span></div>`).join(""):""))+qs("Reading check");
   else if(k==="fill"||k==="tr"||k==="ord")body=note+qs(T.n);
-  else if(k==="wr"||k==="retell"){const cfg=wrCfg(m,k),d=U.draft||"";U.needAI=k==="retell"&&!!S.key;
+  else if(k==="wr"||k==="retell"){const cfg=wrCfg(m,k);if(U.draft==null)U.draft=(S.drafts||{})[m.id+":"+k]||"";const d=U.draft;U.needAI=k==="retell"&&!!S.key;
     const aiBtn=S.key?btn(U.busy?"Checking…":(U.needAI?"Send to AI for correction":"AI correction (optional)"),async()=>{if(!U.draft||!U.draft.trim()||U.busy)return;U.busy=1;const mine=U;render();try{const r=await aiCorrect(mine.draft,k==="retell"?"Retell":"Writing");mine.fb=r.raw;mine.fbd=r.data;mine.nfix=r.fixes.length}catch(e){mine.aiFail=1;alert("AI failed: "+e.message+". You can still finish this step.")}mine.busy=0;if(V==="step"&&U===mine)render()},"btn-sm"):"";
     body=note+(k==="retell"?card(`<h3 style="cursor:pointer" ${act(()=>{U.rd=!U.rd;render()})}>📖 Show the reading again ${U.rd?"▾":"▸"}</h3>${U.rd?m.rd.s.map(x=>`<div class="sentence-block">${esc(x[0])}</div>`).join(""):'<p class="muted">Try retelling it first without looking.</p>'}`):"")
       +card(`<h3>${esc(cfg.p)}</h3><textarea id="wr" rows="7" placeholder="Write here..." oninput="wrUpd(this)">${esc(d)}</textarea><div id="wrst" class="mt-8">${wrHtml(cfg,d)}</div><div class="btn-row mt-8"><span id="wrfin">${wrSaveBtn(cfg,d)}</span>${aiBtn}</div>${U.fbd?fbHtml(U.fbd):""}${cfg.ex?`<details class="mt-8"><summary class="muted">Example (don't copy it)</summary><p>${esc(cfg.ex)}</p></details>`:""}`)+(S.key?"":`<p class="muted">Add your Gemini API key in Settings to get AI corrections.</p>`)}
@@ -2501,7 +2517,7 @@ function installCard(){
   else if(ios)body='<p class="muted">On iPhone/iPad: open this page in Safari, tap the Share button, then <b>Add to Home Screen</b>.</p>';
   else body='<p class="muted">In Chrome: open the ⋮ menu and choose <b>Install app</b> (or <b>Add to Home screen</b>). If you do not see it yet, use the app for a few seconds and reload the page.</p>';
   return card("<h3>Install on your phone</h3>"+body)}
-function backupDownload(){const k=document.getElementById("bkk");const d=JSON.parse(JSON.stringify(S));if(!(k&&k.checked))d.key="";
+function backupDownload(){S.lastBackup=today();save();const k=document.getElementById("bkk");const d=JSON.parse(JSON.stringify(S));if(!(k&&k.checked))d.key="";
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({app:"english-studio",v:1,saved:new Date().toISOString(),data:d})],{type:"application/json"}));a.download="english-studio-backup-"+today()+".json";document.body.appendChild(a);a.click();a.remove()}
 function backupRestore(file){if(!file)return;const r=new FileReader();r.onload=()=>{let d;try{const j=JSON.parse(r.result);d=j.data||j;if(!d||typeof d!=="object"||!("mem" in d||"ps" in d||"cards" in d||"diary" in d))throw 0}catch(e){return alert("This does not look like an English Studio backup file.")}
   uiConfirm("Replace ALL progress on this device with the backup?",()=>{const keep=S.key;Object.keys(S).forEach(k=>delete S[k]);Object.assign(S,d);if(!S.key)S.key=keep||"";save();location.reload()})};r.readAsText(file)}
@@ -2717,11 +2733,11 @@ function progressTab(){const M=MODS(),pp=pathPct(),days=[];let mx=1;for(let i=6;
   const dn=n=>["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][parseD(n).getDay()];
   return card(`<div class="eyebrow">${esc(pathName())}</div><div class="bignum">${pp}<small>%</small></div><div class="stat-lbl">of your path completed · ${doneMods()} of ${M.length} modules</div><div class="progress-track thick mt-8"><div class="progress-fill" style="width:${pp}%"></div></div>`)
   +`<div class="grid-2"><div class="tile t2"><div class="ico i2">🔥</div><b class="big2">${curStreak()}</b><span class="muted">day streak · best ${bestStreak()}</span></div><div class="tile t3"><div class="ico i3">⏱️</div><b class="big2">${totalMin()}</b><span class="muted">minutes studied in total</span></div><div class="tile t5"><div class="ico i5">🎯</div><b class="big2">${masteredN()}</b><span class="muted">items mastered</span></div><div class="tile t4"><div class="ico i4">🛠️</div><b class="big2">${fixedN()}</b><span class="muted">mistakes fixed</span></div></div>`
-  +card(`<h3>Last 7 days</h3><div class="week">${days.map(([d,v])=>`<div class="wk"><div class="wb"><i style="height:${Math.round(v/mx*100)}%"></i></div><b>${v||""}</b><span>${dn(d)}</span></div>`).join("")}</div><p class="muted">Minutes per day (estimated).</p>`)}
+  +heatCard()+card(`<h3>Last 7 days</h3><div class="week">${days.map(([d,v])=>`<div class="wk"><div class="wb"><i style="height:${Math.round(v/mx*100)}%"></i></div><b>${v||""}</b><span>${dn(d)}</span></div>`).join("")}</div><p class="muted">Minutes per day (estimated).</p>`)}
 function achTab(){const L=achList(),n=L.filter(a=>a.cur>=a.goal).length;
   return card(`<div class="eyebrow">Achievements</div><div class="bignum">${n}<small> / ${L.length}</small></div><div class="stat-lbl">badges unlocked</div><div class="progress-track thick mt-8"><div class="progress-fill" style="width:${Math.round(n/L.length*100)}%"></div></div>`)+`<div class="grid-2">${L.map(achTile).join("")}</div>`}
 const _home0=home;
-VIEWS.home=()=>{if(aiEmpty())return _home0();const t=U.ht||"today";return tabBar(t)+(t==="progress"?progressTab():t==="ach"?achTab():_home0())};
+VIEWS.home=()=>{if(aiEmpty())return _home0();const t=U.ht||"today";return (t==="today"?clockHtml()+backupNudge():"")+tabBar(t)+(t==="progress"?progressTab():t==="ach"?achTab():_home0())};
 
 /* ---- Practice hub ---- */
 const HUB=[["reading","📖","Reading","Short texts with questions",1],["listening","🎧","Listening","Hear it, then answer",2],["shadowing","🎙️","Shadowing","Repeat after the voice",3],["grammar","⚡","Grammar","Look up and drill a point",4],["vocab","🃏","Vocab & SRS","Cards that come back",5],["speaking","💬","Live Speaking","Chat with the AI tutor",6],["writing","✍️","Writing & Diary","Write, get corrections",1],["exam","📝","Quiz","Test yourself",2]];
@@ -2735,8 +2751,6 @@ const topicDD=(k,ph)=>dd("tp_"+k,{ph:"Choose a topic…",cur:()=>U[k]||"",items:
 function todayTiles(){const t=today(),mins=S.log[t]||0,goal=S.mins||15,dc=(S.dc||{})[t]||{a:0,c:0},fx=Object.values(S.mem||{}).filter(m=>m.fx===t).length,wr=(S.wlog||{})[t]||0;
   const T=(tn,ic,v,l,extra="")=>`<div class="tile t${tn}"><div class="ico i${tn}">${ic}</div><b class="big2">${v}</b><span class="muted">${l}</span>${extra}</div>`;
   return `<div class="eyebrow">Today's wins</div><div class="grid-2">${T(1,"⏱️",mins+'<small class="u"> / '+goal+' min</small>',"studied today",`<div class="mini"><i style="width:${Math.min(100,Math.round(mins/goal*100))}%"></i></div>`)}${T(3,"✅",dc.c+'<small class="u"> / '+dc.a+'</small>',"answers correct today")}${T(4,"🛠️",fx,"mistakes fixed today")}${T(2,"🔥",curStreak(),"day streak")}</div>`}
-/* back button on practice tools */
-["reading","listening","shadowing","grammar","vocab","speaking","writing","exam"].forEach(v=>{const f=VIEWS[v];VIEWS[v]=()=>`<button class="backbtn" ${act(()=>go("hub"))}>‹ All practice</button>`+f()});
 
 /* clean old garbage mistakes (placeholder text from the first AI-correction format) */
 (function(){let ch=0;const bad=s=>!s||/^(original|corrected|fixed|correct)\s+sentence\b/i.test(String(s).trim());
@@ -2754,6 +2768,30 @@ function uiDlg(msg,ok,cancel,fn){const o=document.createElement("div");o.classNa
   document.body.appendChild(o);const b=o.querySelector("[data-o]");b&&b.focus()}
 window.alert=m=>uiDlg(m,"OK",false);
 function uiConfirm(msg,fn){uiDlg(msg,"Yes",true,fn)}
+
+/* ---- heatmap, clock, backup reminder ---- */
+function heatCard(){const off=U.cm||0,n=new Date(),base=new Date(n.getFullYear(),n.getMonth()+off,1),y=base.getFullYear(),mo=base.getMonth(),dim=new Date(y,mo+1,0).getDate(),lead=(base.getDay()+6)%7,td=today(),p2=x=>String(x).padStart(2,"0"),cells=[];let act_=0;
+  for(let k=0;k<lead;k++)cells.push('<i class="cd e"></i>');
+  for(let d=1;d<=dim;d++){const ds=y+"-"+p2(mo+1)+"-"+p2(d),v=S.log[ds]||0;if(v>0)act_++;cells.push(`<i class="cd${ds===td?" now":""}${ds>td?" fut":""}" title="${ds}${v?" · "+v+" min":""}">${d}${v>0?"<s>🔥</s>":""}</i>`)}
+  return card(`<div class="calh"><button class="calb" ${act(()=>{U.cm=off-1;render()})}>‹</button><div><b>${base.toLocaleDateString("en-GB",{month:"long",year:"numeric"})}</b><div class="muted" style="font-size:.78rem">${act_} active day${act_===1?"":"s"}</div></div><button class="calb" ${off>=0?"disabled":""} ${act(()=>{U.cm=off+1;render()})}>›</button></div><div class="calw">${["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(x=>`<span>${x}</span>`).join("")}</div><div class="calg">${cells.join("")}</div>`)}
+function clockTick(){const n=new Date(),d=document.getElementById("clkD"),t=document.getElementById("clkT");if(d)d.textContent=n.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"});if(t)t.textContent=n.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})}
+setInterval(clockTick,15000);
+const clockHtml=()=>{setTimeout(clockTick,0);return `<div class="clk"><span id="clkD"></span><span id="clkT"></span></div>`};
+function backupNudge(){const days=Object.keys(S.log||{}).filter(d=>S.log[d]>0).sort();if(days.length<3)return"";
+  const base=S.lastBackup||days[0],ago=Math.round((parseD(today())-parseD(base))/864e5),mon=new Date().getDay()===1;
+  if(ago<7||!(mon||ago>=14)||S.bkSnooze===today())return"";
+  return `<div class="nudge"><span>💾 ${S.lastBackup?"Last backup was "+ago+" days ago.":"You have not backed up yet."}</span><span>${btn("Back up",()=>{backupDownload();S.bkSnooze=today();save();render()},"btn-sm btn-primary")}<button class="nx" title="Not now" ${act(()=>{S.bkSnooze=today();save();render()})}>✕</button></span></div>`}
+/* ---- back navigation (in-app Back button + phone back gesture) ---- */
+const HIST=[];
+const hOpen=()=>{const b=document.getElementById("gback");if(b)b.style.display=HIST.length?"inline-flex":"none"};
+function hPush(){HIST.push({V,U,y:scrollY});if(HIST.length>30)HIST.shift();try{history.pushState({e:1},"")}catch(e){}}
+go=(function(g){return function(v){if(v!==V)hPush();g(v);hOpen()}})(go);
+nav=(function(n){return function(v,u){if(v!==V)hPush();n(v,u);hOpen()}})(nav);
+function hBack(){if(!HIST.length)return;try{history.back()}catch(e){hRestore()}}
+function hRestore(){const e=HIST.pop();if(!e)return;spStop();V=e.V;U=e.U;if(U.sp&&!U.sp.over){U.sp.phase="idle";U.sp.hands=false}stopVoice();const sb=document.getElementById("sidebar");sb&&sb.classList.remove("open");render();scrollTo(0,e.y||0);hOpen()}
+window.addEventListener("popstate",()=>{if(HIST.length)hRestore()});
+try{history.replaceState({r:1},"")}catch(e){}
+document.addEventListener("DOMContentLoaded",hOpen);setTimeout(hOpen,0);
 
 /* ---- timer bebas ---- */
 let left=(S.mins||15)*60,tick=null;
