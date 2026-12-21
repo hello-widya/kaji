@@ -530,6 +530,7 @@ details summary{cursor:pointer;font-weight:700}
 .ico .ei{width:26px;height:26px;color:#fff}.bt .ei{width:23px;height:23px}.avatar .ei{width:58px;height:58px;color:#f6ecda}.cbtn .ei{width:26px;height:26px}.cbtn.big .ei{width:32px;height:32px}
 .nav-item .ei{width:1.2em;height:1.2em;margin-right:2px}.cd s .ei{width:9px;height:9px;color:var(--i2)}.mnum .ei{width:18px;height:18px}.chip .ei,.btn .ei{margin-right:2px}
 .dsub{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row2{display:grid;grid-template-columns:1.5fr 1fr;gap:10px}.row2 .fb-l{margin-bottom:4px}
 
   </style>
 </head>
@@ -2689,28 +2690,32 @@ function wList(){const q=(U.wq||"").toLowerCase().trim(),ft=U.wf||"all";
    +(all.length>shown.length?`<div class="mt-8">${btn("Show more ("+(all.length-shown.length)+" left)",()=>{U.wn=(U.wn||8)+10;wRedraw()},"btn-sm")}</div>`:"")}
 function wRedraw(){const e=$("#dlist");if(e)e.innerHTML=wList()}
 function writingView(){
-  const d=wd(),T=WT[d.type],tg=WTARGET[wLv()]||40,tw=S.diary.reduce((a,x)=>a+(x.words||wWords(x.text)),0);
-  return `<h1 class="pg">Writing & Diary</h1><p class="muted" style="margin:-4px 0 16px">Pick a type, get an idea, write, then let AI correct it. Everything you save stays organized below.</p>`
-  +(U.wsaved?`<div class="fb-box" style="margin-bottom:12px">✅ Saved to your diary.</div>`:"")
-  +card(`<div class="chips">${Object.keys(WT).filter(k=>!WT[k].hide).map(k=>`<button class="chip ${d.type===k?"on":""}" ${act(()=>wPick(k))}>${WT[k].ic} ${WT[k].n}</button>`).join("")}</div>
+  const d=wd(),T=WT[d.type],tab=U.wtab||"write",tw=S.diary.reduce((a,x)=>a+(x.words||wWords(x.text)),0);
+  const tabs=`<div class="tabs">${[["write","Write"],["hist","History"+(S.diary.length?" · "+S.diary.length:"")]].map(([k,l])=>`<button class="${tab===k?"on":""}" ${act(()=>{U.wtab=k;U.wsaved=0;render();scrollTo(0,0)})}>${l}</button>`).join("")}</div>`;
+  const head=`<h1 class="pg">Writing & Diary</h1>`;
+  if(tab==="hist"){
+    const tkeys=Object.keys(WT),fname=(U.wf&&U.wf!=="all"&&WT[U.wf])?WT[U.wf].n:"All types";
+    return head+tabs+card(`<p class="muted" style="margin:0 0 10px">${S.diary.length} entries · ${tw} words written</p>
+     <input type="text" placeholder="Search my entries…" value="${esc(U.wq||"")}" oninput="U.wq=this.value;U.wn=8;wRedraw()">
+     <div class="mt-8">${dd("wf",{ph:"All types",cur:()=>(U.wf&&U.wf!=="all"&&WT[U.wf])?WT[U.wf].n:"All types",items:()=>["All types"].concat(tkeys.map(k=>WT[k].n)),pick:m=>{const k=tkeys.find(x=>WT[x].n===m);U.wf=k||"all";U.wn=8;wRedraw()}})}</div>
+     <div id="dlist" class="mt-8">${wList()}</div>`)}
+  return head+tabs
+  +(U.wsaved?`<div class="fb-box" style="margin-bottom:12px">✅ Saved. <a href="#" onclick="U.wtab='hist';render();return false" style="font-weight:800">View history</a></div>`:"")
+  +card(`<div class="row2"><div><div class="fb-l">Type</div>${dd("wt",{ph:"Type",cur:()=>WT[d.type].n,items:()=>Object.keys(WT).filter(k=>!WT[k].hide).map(k=>WT[k].n),pick:m=>{const k=Object.keys(WT).find(x=>WT[x].n===m);if(k&&k!==d.type)setTimeout(()=>wPick(k),0)}})}</div>
+   <div><div class="fb-l">Level</div>${dd("wl",{ph:"Level",cur:()=>wLv(),items:()=>["A1","A2","B1","B2","C1"],pick:m=>{U.wlv=m;S.plv=m;save();setTimeout(render,0)}})}</div></div>
    <div class="wprompt"><div class="eyebrow">Your prompt</div><div class="wp">${esc(d.prompt)}</div><div class="btn-row mt-8">${d.type!=="free"?btn("🎲 Another idea",()=>wPick(d.type,1),"btn-sm"):""}${d.type!=="free"&&S.key?btn(U.wbusy==="idea"?"⏳ Thinking…":"✨ AI idea",wIdea,"btn-sm"):""}</div></div>
-   <div class="mt-8"><div class="fb-l">Level</div><div class="chips">${["A1","A2","B1","B2","C1"].map(l=>`<button class="chip ${wLv()===l?"on":""}" ${act(()=>{U.wlv=l;S.plv=l;save();render()})}>${l}</button>`).join("")}</div></div>
-   <div class="mt-14"><div class="fb-l">Useful phrases (tap to add)</div><div class="chips">${T.ph.map(p=>`<button class="chip" onclick="wIns(${esc(JSON.stringify(p)).replace(/"/g,"&quot;")})">${esc(p)}</button>`).join("")}</div></div>
-   <textarea id="wr" class="mt-14" rows="8" style="min-height:180px" placeholder="Start writing here…" oninput="wInput(this)">${esc(d.text||"")}</textarea>
+   <details class="mt-8"><summary class="muted">Useful phrases</summary><div class="chips mt-8">${T.ph.map(p=>`<button class="chip" onclick="wIns(${esc(JSON.stringify(p)).replace(/"/g,"&quot;")})">${esc(p)}</button>`).join("")}</div></details>
+   <textarea id="wr" class="mt-8" rows="8" style="min-height:180px" placeholder="Start writing here…" oninput="wInput(this)">${esc(d.text||"")}</textarea>
    <div id="wlive" class="mt-8">${wLive()}</div>
-   <div class="btn-row mt-8">${S.key?btn(U.wbusy==="check"?"⏳ Checking…":"✅ Check with AI",wCheck,"btn-primary"):""}${S.key&&U.wfb?btn(U.wbusy==="nat"?"⏳ Working…":"✨ More natural version",wNat,"btn-sm"):""}${btn("Save",wSave,"btn-sm")}${btn("Clear",()=>{{const cl=()=>{d.text="";save();U.wfb=null;U.wnat=null;render()};if(!d.text)cl();else uiConfirm("Clear this draft?",cl)}},"btn-sm")}</div>
+   <div class="btn-row mt-8">${S.key?btn(U.wbusy==="check"?"⏳ Checking…":"✅ Check with AI",wCheck,"btn-primary"):""}${S.key&&U.wfb?btn(U.wbusy==="nat"?"⏳ Working…":"✨ More natural version",wNat,"btn-sm"):""}${btn("Save",wSave,"btn-sm")}${btn("Clear",()=>{const cl=()=>{d.text="";save();U.wfb=null;U.wnat=null;render()};if(!d.text)cl();else uiConfirm("Clear this draft?",cl)},"btn-sm")}</div>
    ${S.key?"":'<p class="muted mt-8">Add your Gemini API key in Settings to get AI corrections.</p>'}
-   ${U.wfb?fbHtml(U.wfb.data):""}${U.wnat?`<div class="fb-box mt-8"><div class="fb-l">More natural version</div><div style="white-space:pre-wrap">${esc(U.wnat.t)}</div>${U.wnat.n.map(n=>`<div class="muted mt-8">• ${esc(n)}</div>`).join("")}</div>`:""}`)
-  +card(`<h3>My diary</h3><p class="muted">${S.diary.length} entries · ${tw} words written</p>
-   <input type="text" placeholder="Search my entries…" value="${esc(U.wq||"")}" oninput="U.wq=this.value;U.wn=8;wRedraw()">
-   <div class="chips mt-8">${[["all","All"]].concat(Object.keys(WT).map(k=>[k,WT[k].ic])).map(([k,l])=>`<button class="chip ${(U.wf||"all")===k?"on":""}" title="${k==="all"?"All":WT[k].n}" ${act(()=>{U.wf=k;U.wn=8;render()})}>${l}</button>`).join("")}</div>
-   <div id="dlist" class="mt-8">${wList()}</div>`)}
+   ${U.wfb?fbHtml(U.wfb.data):""}${U.wnat?`<div class="fb-box mt-8"><div class="fb-l">More natural version</div><div style="white-space:pre-wrap">${esc(U.wnat.t)}</div>${U.wnat.n.map(n=>`<div class="muted mt-8">• ${esc(n)}</div>`).join("")}</div>`:""}`)}
 VIEWS.writing=writingView;
 
 /* ---- UI v3: dropdown, tabs, achievements, hub ---- */
 const DDS={};
 function ddInner(id){const o=DDS[id],cur=o.cur(),L=o.items();
-  return `<button type="button" class="dd-btn" onclick="ddT('${id}',event)"><span>${esc(cur||o.ph||"Choose…")}</span><i>▾</i></button><div class="dd-menu">${L.map((m,i)=>`<div class="dd-i ${m===cur?"on":""}"><span class="dd-t" onclick="ddPick('${id}',${i},event)"><em>${m===cur?"✓":""}</em>${esc(m)}</span>${o.rm&&m!==cur&&(!o.canRm||o.canRm(m))?`<b class="dd-x" title="Remove from list" onclick="ddDel('${id}',${i},event)">×</b>`:""}</div>`).join("")}<div class="dd-add"><input type="text" id="dda_${id}" placeholder="${esc(o.addPh||"Add…")}" onclick="event.stopPropagation()" onkeydown="if(event.key==='Enter'){event.preventDefault();ddAdd('${id}',event)}"><button type="button" onclick="ddAdd('${id}',event)">Add</button></div></div>`}
+  return `<button type="button" class="dd-btn" onclick="ddT('${id}',event)"><span>${esc(cur||o.ph||"Choose…")}</span><i>▾</i></button><div class="dd-menu">${L.map((m,i)=>`<div class="dd-i ${m===cur?"on":""}"><span class="dd-t" onclick="ddPick('${id}',${i},event)"><em>${m===cur?"✓":""}</em>${esc(m)}</span>${o.rm&&m!==cur&&(!o.canRm||o.canRm(m))?`<b class="dd-x" title="Remove from list" onclick="ddDel('${id}',${i},event)">×</b>`:""}</div>`).join("")}${o.add?`<div class="dd-add"><input type="text" id="dda_${id}" placeholder="${esc(o.addPh||"Add…")}" onclick="event.stopPropagation()" onkeydown="if(event.key==='Enter'){event.preventDefault();ddAdd('${id}',event)}"><button type="button" onclick="ddAdd('${id}',event)">Add</button></div>`:""}</div>`}
 function dd(id,o){DDS[id]=o;return `<div class="dd" id="dd_${id}">${ddInner(id)}</div>`}
 function ddRedraw(id,keep){const e=document.getElementById("dd_"+id);if(!e)return;const op=e.classList.contains("open");e.innerHTML=ddInner(id);if(op||keep)e.classList.add("open")}
 function ddAll(){Object.keys(DDS).forEach(k=>ddRedraw(k))}
