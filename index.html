@@ -511,6 +511,9 @@ input[type=text],input[type=password],input[type=number],textarea{border-radius:
 .mhead{display:flex;gap:10px;align-items:center;padding:10px 4px;margin-top:6px;border-bottom:2px solid var(--border);cursor:pointer}.mhead b{flex:1}
 .drow{border-bottom:1px solid var(--border);padding:8px 0}.dbody{padding:8px 4px 4px 46px}
 details summary{cursor:pointer;font-weight:700}
+.udlg{position:fixed;inset:0;background:rgba(30,15,8,.5);z-index:200;display:flex;align-items:center;justify-content:center;padding:20px}
+.udbox{background:var(--surface);color:var(--text);border-radius:22px;padding:22px;max-width:380px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.udmsg{font-weight:600;line-height:1.5;margin-bottom:18px;word-break:break-word}.udbtn{display:flex;justify-content:flex-end;gap:8px}
 
   </style>
 </head>
@@ -2308,11 +2311,14 @@ function target(){
 const LVHINT={A0:"Absolute beginner: sentences of 3-6 words, the verb be and have, this/that, numbers, very common words only.",A1:"Beginner: short simple sentences, present simple, basic questions, there is/are, very common words.",A2:"Elementary: simple everyday English, past simple, going to, basic modals, comparatives, common phrasal verbs.",B1:"Intermediate: connected everyday English, present perfect, conditionals 0 and 1, passive basics, giving opinions and reasons.",B2:"Upper-intermediate: fluent natural English, conditionals 2 and 3, reported speech, nuance and register, longer reasoning.",C1:"Advanced: precise idiomatic English, inversion, cleft sentences, hedging, register shifts, collocations.",C2:"Proficient: subtle nuance, irony, rhetoric, rare idioms and stylistic choices; text must sound fully native."};
 const TOPICS=["Games and hobbies","Ordering food and cafes","Travel and transport","Online friends and casual chat","Health and fitness","Movies, music and drama","Online shopping and complaints","City life and neighbors","Technology and social media","Childhood and family stories"];
 async function aiJson(system,user,maxTok){
-  const model=S.gmodel||S.model;
-  const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":S.key},body:JSON.stringify({systemInstruction:{parts:[{text:system}]},contents:[{role:"user",parts:[{text:user}]}],generationConfig:{responseMimeType:"application/json",temperature:.7,maxOutputTokens:maxTok||8192}})});
-  const d=await r.json().catch(()=>({}));if(!r.ok){const e=new Error(d.error?.message||("HTTP "+r.status));e.http=1;throw e}
-  const t=(d.candidates?.[0]?.content?.parts||[]).map(p=>p.text).join("");
-  try{return JSON.parse(t)}catch(e){const m=t.match(/[\[{][\s\S]*[\]}]/);if(m){try{return JSON.parse(m[0])}catch(e2){}}throw new Error("The AI answer was not complete JSON")}}
+  const model=S.gmodel||S.model;let tok=Math.max(maxTok||0,8192),last="";
+  for(let a=0;a<3;a++){
+    const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":S.key},body:JSON.stringify({systemInstruction:{parts:[{text:system}]},contents:[{role:"user",parts:[{text:user}]}],generationConfig:{responseMimeType:"application/json",temperature:a?.3:.7,maxOutputTokens:tok}})});
+    const d=await r.json().catch(()=>({}));if(!r.ok){const e=new Error(d.error?.message||("HTTP "+r.status));e.http=1;throw e}
+    const c=d.candidates?.[0],t=(c?.content?.parts||[]).filter(p=>!p.thought).map(p=>p.text||"").join("");last=c?.finishReason||"";
+    try{return JSON.parse(t)}catch(e){const m=t.replace(/```(?:json)?/gi,"").match(/[\[{][\s\S]*[\]}]/);if(m){try{return JSON.parse(m[0])}catch(e2){}}}
+    tok=Math.min(tok*2,32768)}
+  throw new Error("The AI answer was cut off or not valid JSON"+(last?" ("+last+")":"")+". Please try again.")}
 function vSyllabus(d,n){const E=[],a=Array.isArray(d)?d:d&&d.modules;if(!Array.isArray(a)||a.length<Math.min(n,4)){return{E:["the outline must contain a modules array"],mods:[]}}
   const mods=[];a.slice(0,n).forEach((x,i)=>{if(x&&typeof x.title==="string"&&x.title.trim()&&typeof x.goal==="string"&&x.goal.trim()&&typeof x.focus==="string"&&x.focus.trim())mods.push({title:x.title.trim(),goal:x.goal.trim(),focus:x.focus.trim(),scene:String(x.scene||x.title).trim()});else E.push("module "+(i+1)+" is missing a field")});
   return{E,mods}}
@@ -2392,7 +2398,7 @@ function kursus(){
   return hero("AI Path",cs.length?"Your AI paths":"Create your first AI path","Ask AI to build a structured course from any topic. Progress on AI paths is saved separately from the Built-in path. Switch back any time with the button at the bottom of the sidebar.")
   +(cs.length?`<div class="btn-row" style="justify-content:space-between;align-items:center;margin-bottom:12px"><h3 style="margin:0">Your paths</h3>${btn(open?"✕ Close":"＋ New path",()=>{U.knew=!U.knew;render()},"btn-sm")}</div>`:"")
   +(open?panel:"")
-  +cs.map(c=>{const nx=c.mods.findIndex(x=>!x.ready),on=cur&&cur.id===c.id;return card(`<div class="btn-row"><span class="badge ${on?"badge-success":"badge-primary"}">${on?"Active":c.lv}</span><b>${esc(c.topic)}</b></div><p class="muted">${esc(prog(c))} · created ${c.created}</p><div class="btn-row">${on?"":btn("Use this path",()=>setPath(c.id),"btn-sm")}${nx>=0&&S.key?btn("Prepare module "+(nx+1)+" now",()=>gen(c,nx),"btn-sm"):""}${btn("Delete",()=>{if(confirm("Delete this AI path and its progress?")){S.courses=S.courses.filter(x=>x.id!==c.id);c.mods.forEach(m=>{delete S.ps[m.id];Object.keys(S.mem).forEach(k=>{if(k.startsWith(m.id+":"))delete S.mem[k]})});if(S.path===c.id){S.path=S.courses[0]?S.courses[0].id:"b";S.lastAI=S.path}save();render()}},"btn-sm")}</div>`)}).join("")
+  +cs.map(c=>{const nx=c.mods.findIndex(x=>!x.ready),on=cur&&cur.id===c.id;return card(`<div class="btn-row"><span class="badge ${on?"badge-success":"badge-primary"}">${on?"Active":c.lv}</span><b>${esc(c.topic)}</b></div><p class="muted">${esc(prog(c))} · created ${c.created}</p><div class="btn-row">${on?"":btn("Use this path",()=>setPath(c.id),"btn-sm")}${nx>=0&&S.key?btn("Prepare module "+(nx+1)+" now",()=>gen(c,nx),"btn-sm"):""}${btn("Delete",()=>{uiConfirm("Delete this AI path and its progress?",()=>{S.courses=S.courses.filter(x=>x.id!==c.id);c.mods.forEach(m=>{delete S.ps[m.id];Object.keys(S.mem).forEach(k=>{if(k.startsWith(m.id+":"))delete S.mem[k]})});if(S.path===c.id){S.path=S.courses[0]?S.courses[0].id:"b";S.lastAI=S.path}save();render()})},"btn-sm")}</div>`)}).join("")
 }
 
 /* ---- wire into the app ---- */
@@ -2444,7 +2450,7 @@ function genPanel(kind,after){const K=KINDS[kind];U.glv=gLv();
   const make=async()=>{const t=(U.gt||"").trim();if(!t)return alert("Enter a topic first.");const mine=U;mine.gbusy=1;mine.gerr="";mine.gmsg="Getting ready…";render();
     try{const it=await genItem(kind,mine.glv,t,m=>{mine.gmsg=m;if(U===mine)render()});mine.gt="";mine.gmsg="";if(after)after(it,mine)}catch(e){mine.gerr=e.message}mine.gbusy=0;if(U===mine)render()};
   return card(`<h3>✨ New ${K.label.toLowerCase()} with AI</h3>`+(S.key?`<label>Level</label><div class="chips mt-8">${LV.map(l=>`<button class="chip ${U.glv===l?"on":""}" ${act(()=>{U.glv=l;S.plv=l;save();render()})}>${l}</button>`).join("")}</div><label class="mt-14" style="display:block">Topic</label>${topicDD("gt",K.ph)}${modelPicker()}<div class="mt-14">${btn(U.gbusy?"⏳ "+esc(U.gmsg||"…"):"Generate",make,"btn-primary")}</div>${U.gerr?`<p style="color:var(--danger)">${esc(U.gerr)}</p>`:""}`:noKey()))}
-function genList(kind,open){const L=G(kind);return L.length?L.map(x=>card(`<div class="btn-row"><span class="badge badge-primary">${x.lv}</span><span class="badge">${esc(x.topic)}</span>${S.scores["g_"+x.id]?'<span class="badge badge-success">Done</span>':""}</div><h3 class="mt-8">${esc(x.title)}</h3><div class="btn-row mt-8">${btn("Open",()=>open(x.id),"btn-primary btn-sm")}${btn("Delete",()=>{if(confirm("Delete this item?")){S.gen[kind]=G(kind).filter(y=>y.id!==x.id);save();render()}},"btn-sm")}</div>`)).join(""):card('<p class="muted">Nothing generated yet. Create your first one above.</p>')}
+function genList(kind,open){const L=G(kind);return L.length?L.map(x=>card(`<div class="btn-row"><span class="badge badge-primary">${x.lv}</span><span class="badge">${esc(x.topic)}</span>${S.scores["g_"+x.id]?'<span class="badge badge-success">Done</span>':""}</div><h3 class="mt-8">${esc(x.title)}</h3><div class="btn-row mt-8">${btn("Open",()=>open(x.id),"btn-primary btn-sm")}${btn("Delete",()=>{uiConfirm("Delete this item?",()=>{S.gen[kind]=G(kind).filter(y=>y.id!==x.id);save();render()})},"btn-sm")}</div>`)).join(""):card('<p class="muted">Nothing generated yet. Create your first one above.</p>')}
 function credit(id,min){if(!S.scores[id]){S.scores[id]=1;S.log[today()]=(S.log[today()]||0)+min;save()}}
 const gBack=()=>btn("‹ Back",()=>{U={};render()},"btn-sm");
 const gOpen=(kind)=>G(kind).find(x=>x.id===U.open);
@@ -2498,7 +2504,7 @@ function installCard(){
 function backupDownload(){const k=document.getElementById("bkk");const d=JSON.parse(JSON.stringify(S));if(!(k&&k.checked))d.key="";
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({app:"english-studio",v:1,saved:new Date().toISOString(),data:d})],{type:"application/json"}));a.download="english-studio-backup-"+today()+".json";document.body.appendChild(a);a.click();a.remove()}
 function backupRestore(file){if(!file)return;const r=new FileReader();r.onload=()=>{let d;try{const j=JSON.parse(r.result);d=j.data||j;if(!d||typeof d!=="object"||!("mem" in d||"ps" in d||"cards" in d||"diary" in d))throw 0}catch(e){return alert("This does not look like an English Studio backup file.")}
-  if(!confirm("Replace ALL progress on this device with the backup?"))return;const keep=S.key;Object.keys(S).forEach(k=>delete S[k]);Object.assign(S,d);if(!S.key)S.key=keep||"";save();location.reload()};r.readAsText(file)}
+  uiConfirm("Replace ALL progress on this device with the backup?",()=>{const keep=S.key;Object.keys(S).forEach(k=>delete S[k]);Object.assign(S,d);if(!S.key)S.key=keep||"";save();location.reload()})};r.readAsText(file)}
 function backupCard(){return card(`<h3>Backup & move your progress</h3><p class="muted">Progress is stored inside this browser. Installing the app from a web address starts with an empty app, so download a backup here first, then restore it there.</p><div class="btn-row">${btn("⬇ Download backup",backupDownload,"btn-sm btn-primary")}<label class="btn btn-sm" style="cursor:pointer">⬆ Restore backup<input type="file" accept="application/json,.json" style="display:none" onchange="backupRestore(this.files[0])"></label></div><label class="mt-8" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="bkk"> <span class="muted">Include my Gemini API key in the file (anyone with the file could use it)</span></label>`)}
 
 /* ---- Live Speaking (call-style) + Writing studio ---- */
@@ -2656,7 +2662,7 @@ function wList(){const q=(U.wq||"").toLowerCase().trim(),ft=U.wf||"all";
   U.wo=U.wo||{};
   return (groups.length?groups.map((g,gi)=>{const open=U.wo["m"+g.m]!==undefined?U.wo["m"+g.m]:(gi===0||!!q);
     return `<div class="mhead" ${act(()=>{U.wo["m"+g.m]=!open;wRedraw()})}><b>${g.m}</b><span class="muted">${g.l.length}</span><span class="mchev">${open?"▾":"▸"}</span></div>`+(open?g.l.map(x=>{const o=U.wo["e"+x.id||x.i]===true,T=WT[x.type||"diary"]||WT.diary,key="e"+(x.id||x.i);
-      return `<div class="drow"><div class="mrow" ${act(()=>{U.wo[key]=!U.wo[key];wRedraw()})}><span class="mnum">${T.ic}</span><div class="mt"><b>${esc(x.text.slice(0,70))}${x.text.length>70?"…":""}</b><span class="muted">${dFmt(x.date)} · ${T.n} · ${x.words||wWords(x.text)} words</span></div><span class="mchev">${U.wo[key]?"▾":"▸"}</span></div>`+(U.wo[key]?`<div class="dbody">${x.prompt?`<div class="muted" style="margin-bottom:6px">${esc(x.prompt)}</div>`:""}<p style="white-space:pre-wrap">${esc(x.text)}</p>${x.fb?`<details class="mt-8"><summary>AI correction</summary><p class="muted" style="white-space:pre-wrap">${esc(x.fb)}</p></details>`:""}${x.nat?`<details class="mt-8"><summary>More natural version</summary><p class="muted" style="white-space:pre-wrap">${esc(x.nat)}</p></details>`:""}<div class="btn-row mt-8">${btn("Write again from this",()=>{const d=wd();d.text=x.text;d.type=x.type||"diary";d.prompt=x.prompt||WT.diary.p[0];save();U.wfb=null;U.wnat=null;render();scrollTo(0,0)},"btn-sm")}${btn("Delete",()=>{if(confirm("Delete this entry?")){S.diary.splice(x.i,1);save();wRedraw()}},"btn-sm")}</div></div>`:"")+`</div>`}).join(""):"")}).join(""):`<p class="muted">${S.diary.length?"Nothing matches.":"Nothing saved yet. Your first entry will show up here."}</p>`)
+      return `<div class="drow"><div class="mrow" ${act(()=>{U.wo[key]=!U.wo[key];wRedraw()})}><span class="mnum">${T.ic}</span><div class="mt"><b>${esc(x.text.slice(0,70))}${x.text.length>70?"…":""}</b><span class="muted">${dFmt(x.date)} · ${T.n} · ${x.words||wWords(x.text)} words</span></div><span class="mchev">${U.wo[key]?"▾":"▸"}</span></div>`+(U.wo[key]?`<div class="dbody">${x.prompt?`<div class="muted" style="margin-bottom:6px">${esc(x.prompt)}</div>`:""}<p style="white-space:pre-wrap">${esc(x.text)}</p>${x.fb?`<details class="mt-8"><summary>AI correction</summary><p class="muted" style="white-space:pre-wrap">${esc(x.fb)}</p></details>`:""}${x.nat?`<details class="mt-8"><summary>More natural version</summary><p class="muted" style="white-space:pre-wrap">${esc(x.nat)}</p></details>`:""}<div class="btn-row mt-8">${btn("Write again from this",()=>{const d=wd();d.text=x.text;d.type=x.type||"diary";d.prompt=x.prompt||WT.diary.p[0];save();U.wfb=null;U.wnat=null;render();scrollTo(0,0)},"btn-sm")}${btn("Delete",()=>{uiConfirm("Delete this entry?",()=>{S.diary.splice(x.i,1);save();wRedraw()})},"btn-sm")}</div></div>`:"")+`</div>`}).join(""):"")}).join(""):`<p class="muted">${S.diary.length?"Nothing matches.":"Nothing saved yet. Your first entry will show up here."}</p>`)
    +(all.length>shown.length?`<div class="mt-8">${btn("Show more ("+(all.length-shown.length)+" left)",()=>{U.wn=(U.wn||8)+10;wRedraw()},"btn-sm")}</div>`:"")}
 function wRedraw(){const e=$("#dlist");if(e)e.innerHTML=wList()}
 function writingView(){
@@ -2669,7 +2675,7 @@ function writingView(){
    <div class="mt-14"><div class="fb-l">Useful phrases (tap to add)</div><div class="chips">${T.ph.map(p=>`<button class="chip" onclick="wIns(${esc(JSON.stringify(p)).replace(/"/g,"&quot;")})">${esc(p)}</button>`).join("")}</div></div>
    <textarea id="wr" class="mt-14" rows="8" style="min-height:180px" placeholder="Start writing here…" oninput="wInput(this)">${esc(d.text||"")}</textarea>
    <div id="wlive" class="mt-8">${wLive()}</div>
-   <div class="btn-row mt-8">${S.key?btn(U.wbusy==="check"?"⏳ Checking…":"✅ Check with AI",wCheck,"btn-primary"):""}${S.key&&U.wfb?btn(U.wbusy==="nat"?"⏳ Working…":"✨ More natural version",wNat,"btn-sm"):""}${btn("Save",wSave,"btn-sm")}${btn("Clear",()=>{if(!d.text||confirm("Clear this draft?")){d.text="";save();U.wfb=null;U.wnat=null;render()}},"btn-sm")}</div>
+   <div class="btn-row mt-8">${S.key?btn(U.wbusy==="check"?"⏳ Checking…":"✅ Check with AI",wCheck,"btn-primary"):""}${S.key&&U.wfb?btn(U.wbusy==="nat"?"⏳ Working…":"✨ More natural version",wNat,"btn-sm"):""}${btn("Save",wSave,"btn-sm")}${btn("Clear",()=>{{const cl=()=>{d.text="";save();U.wfb=null;U.wnat=null;render()};if(!d.text)cl();else uiConfirm("Clear this draft?",cl)}},"btn-sm")}</div>
    ${S.key?"":'<p class="muted mt-8">Add your Gemini API key in Settings to get AI corrections.</p>'}
    ${U.wfb?fbHtml(U.wfb.data):""}${U.wnat?`<div class="fb-box mt-8"><div class="fb-l">More natural version</div><div style="white-space:pre-wrap">${esc(U.wnat.t)}</div>${U.wnat.n.map(n=>`<div class="muted mt-8">• ${esc(n)}</div>`).join("")}</div>`:""}`)
   +card(`<h3>My diary</h3><p class="muted">${S.diary.length} entries · ${tw} words written</p>
@@ -2740,6 +2746,14 @@ Object.keys(S.mem||{}).forEach(k=>{const m=S.mem[k],q=m&&m.q;if(!q||q.t!=="x")re
  if(bad(s)||bad(a.split("|")[0])||!s||!a){delete S.mem[k];ch++;return}
  if(s!==q.s||a!==q.a){q.s=s;q.a=a;ch++}});
 if(ch)save()})();
+
+/* in-app dialogs (replace the browser's "address says" boxes) */
+function uiDlg(msg,ok,cancel,fn){const o=document.createElement("div");o.className="udlg";const close=()=>o.remove();
+  o.innerHTML=`<div class="udbox"><div class="udmsg">${esc(String(msg)).replace(/\n/g,"<br>")}</div><div class="udbtn">${cancel?'<button class="btn btn-sm" data-c>Cancel</button>':""}<button class="btn btn-sm btn-primary" data-o>${ok}</button></div></div>`;
+  o.addEventListener("click",e=>{if(e.target===o||e.target.hasAttribute("data-c"))close();else if(e.target.hasAttribute("data-o")){close();fn&&fn()}});
+  document.body.appendChild(o);const b=o.querySelector("[data-o]");b&&b.focus()}
+window.alert=m=>uiDlg(m,"OK",false);
+function uiConfirm(msg,fn){uiDlg(msg,"Yes",true,fn)}
 
 /* ---- timer bebas ---- */
 let left=(S.mins||15)*60,tick=null;
