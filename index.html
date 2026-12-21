@@ -1508,7 +1508,7 @@ const dialog=(d,showId)=>d[3].map(l=>`<div class="sentence-block"><b>${l[0]}:</b
 /* ---- soal ---- */
 function question(q,id,onAns,opt){
   U.a=U.a||{};opt=opt||(q._k?{k:q._k,src:q._s}:null);const r=U.a[id];
-  const text=q.t==="x"?"Fix this sentence: "+q.s:q.t==="o"?"Put the words in order":q.t==="d"?"Listen, then type the sentence":q.t==="t"?"Translate into English: "+q.q:q.q;
+  const ownX=q.t==="x"&&opt&&opt.k&&!String(opt.k).includes(":");const text=q.t==="x"?(ownX?"Fix the mistake in this sentence from your own writing"+(opt.src?" ("+opt.src+")":"")+": ":"Fix this sentence: ")+q.s:q.t==="o"?"Put the words in order":q.t==="d"?"Listen, then type the sentence":q.t==="t"?"Translate into English: "+q.q:q.q;
   const key=q.t==="m"?q.o[q.a]:String(q.a).split("|")[0];
   const done=(ok,val)=>{U.a[id]={ok,val};track(q,ok,opt);onAns&&onAns(ok);render();if(!ok&&S.key&&S.autofb!==false&&(q.t==="t"||q.t==="x"||q.t==="f"))judgeAnswer(q,U.a[id],opt)};
   let body;
@@ -2087,9 +2087,11 @@ function track(q,ok,opt){
 async function judgeAnswer(q,r,opt){
   if(r.chk)return;const mine=U;r.chk=1;r.msg="";r.fb="";render();
   try{const task=q.t==="t"?"Task: translate this Indonesian sentence into English.\nIndonesian: "+q.q:q.t==="x"?"Task: fix the mistakes in this English sentence.\nOriginal sentence: "+q.s:"Task: fill in the blank.\nSentence: "+q.q,refs=String(q.a).split("|").join(" / ");
-    const d=await aiJson("You are a careful English teacher judging an answer from an Indonesian learner (A2-B1). Reply with a single JSON object only.",
-     task+"\nLearner's answer: "+r.val+"\nReference answer (one possible correct answer; it may itself be imperfect, so trust your own judgement of the English): "+refs+"\n\nReturn: {\"accepted\":true or false,\"feedback\":\"...\"}\n- accepted: true when the learner's answer is correct, natural English that fits the task and keeps the meaning, even if it differs from the reference. Ignore capitalization, missing end punctuation and quote marks.\n- feedback: casual Indonesian, short lines separated by \\n. If accepted: one short line of praise. If not accepted: first say briefly what the learner got right, then be THOROUGH and list EVERY remaining mistake in the learner's answer in this single pass (check prepositions such as interest in/of, articles, verb forms, word order, word choice, missing words). For each mistake quote the learner's exact wrong words, give the fix and a short reason. Never list a mistake that is not in the learner's answer.",2500);
-    r.fb=String((d&&d.feedback)||"").trim();
+    const d=await aiJson("You are a careful, strict English teacher judging an answer from an Indonesian learner (A2-B1). Natural, standard English matters more than the stored reference. Reply with a single JSON object only.",
+     task+"\nLearner's answer: "+r.val+"\nSTORED CORRECT ANSWER (shown to the learner on screen; it was written earlier and may be flawed or unnatural): "+refs+"\n\nReturn: {\"reference_ok\":true or false,\"best\":\"...\",\"accepted\":true or false,\"feedback\":\"...\"}\n- Step 1, reference_ok: is the STORED CORRECT ANSWER fully correct and natural, in standard English? Check tense agreement and backshift (for example 'I thought we had', not 'I thought we have', when the thought was in the past), prepositions, articles, word choice and word order. If it has any flaw, set false.\n- Step 2, best: the single best correct, natural version. If reference_ok is true, copy the STORED CORRECT ANSWER exactly. If false, write the corrected version, changing as little as possible.\n- Step 3, accepted: true when the learner's answer is correct, natural English that keeps the meaning, even if it differs from best. Ignore capitalization, missing end punctuation and quote marks.\n- Step 4, feedback: casual Indonesian, short lines separated by \\n. If accepted: one short line of praise. If not accepted: first say briefly what the learner got right, then list every place where the learner's answer differs from best and is wrong. CONSISTENCY RULE: the learner sees best on screen next to your feedback, so every fix must be visible in best, quoting its exact words. Never suggest a change that best does not contain, and do not criticize parts that already match best. For each difference quote the learner's exact wrong words, the matching words from best and a short reason.",2500);
+    const best=d&&typeof d.best==="string"?d.best.trim():"",cur=String(q.a).split("|")[0];
+    if(d&&d.reference_ok===false&&best&&best.length<500&&(q.t==="x"||q.t==="t")&&norm(best)!==norm(cur)){const ap=o=>{if(o)o.a=best};ap(q);const mm=S.mem[(opt&&opt.k)||qKey(q)];if(mm)ap(mm.q);save();r.upd=1}
+    r.fb=(r.upd?"🔄 Correct answer diperbarui: versi sebelumnya kurang tepat/natural.\n":"")+String((d&&d.feedback)||"").trim();
     if(d&&d.accepted===true){r.ok=true;learnVar(q,opt,r.val);redeem(q,opt)}
     if(!r.fb)r.msg=d&&d.accepted?"AI accepted your answer.":"AI could not explain this one."}
   catch(e){r.msg="AI check failed: "+e.message}
@@ -2104,11 +2106,11 @@ const masteredN=()=>Object.keys(S.mem).filter(k=>S.mem[k].box>=3).length;
 const findMod=k=>EV.concat(...(S.courses||[]).map(c=>c.mods)).find(x=>k.startsWith(x.id+":"));
 async function aiCorrect(text,src){
   const d=await aiJson("You correct English written by an Indonesian learner (A2-B1). Reply with a single JSON object only.",
-   `Learner's text:\n"""${text}"""\n\nReturn: {"corrected":"the full corrected text, keeping the learner's meaning and voice","fixes":[{"original":"the EXACT sentence or phrase copied from the learner's text that has a mistake","corrected":"your corrected version of that same sentence or phrase","reason":"one short reason in casual Indonesian"}]}\nRules: be thorough. Check every sentence for prepositions (interest in, not of), articles, verb forms, word order and word choice, and do not skip small mistakes. List only real mistakes, at most 8. Copy "original" exactly from the learner's text. Never invent or paraphrase it. If there are no mistakes, return an empty fixes array and the same text as corrected.`,3000);
+   `Learner's text:\n"""${text}"""\n\nReturn: {"corrected":"the full corrected text, keeping the learner's meaning and voice","fixes":[{"original":"the EXACT sentence or phrase copied from the learner's text that has a mistake","corrected":"your corrected version of that same sentence or phrase","reason":"one short reason in casual Indonesian"}]}\nRules: be thorough. Check every sentence for prepositions (interest in, not of), articles, verb forms, tense agreement (for example 'I thought we had', not 'I thought we have', when the thought was in the past), word order and word choice, and do not skip small mistakes. Your corrected version must itself be fully correct and natural. List only real mistakes, at most 8. Copy "original" exactly from the learner's text. Never invent or paraphrase it. If there are no mistakes, return an empty fixes array and the same text as corrected.`,3000);
   const nt0=norm(text),str=x=>typeof x==="string"&&x.trim().length>0,fx=[];
   (Array.isArray(d&&d.fixes)?d.fixes:[]).forEach(f=>{if(f&&str(f.original)&&str(f.corrected)&&norm(f.original)!==norm(f.corrected)&&nt0.includes(norm(f.original)))fx.push({o:f.original.trim(),c:f.corrected.trim(),why:String(f.reason||"").trim()})});
   const data={corrected:str(d&&d.corrected)?d.corrected.trim():text.trim(),fixes:fx};
-  fx.forEach(f=>track({t:"x",s:f.o,a:f.c,w:f.why},false,{k:"a"+hash(norm(f.o)+"|"+norm(f.c)),src}));
+  fx.forEach(f=>track({t:"x",s:f.o,a:f.c,w:f.why,c:"Your full text ("+(src||"writing")+"):\n"+text.trim()},false,{k:"a"+hash(norm(f.o)+"|"+norm(f.c)),src}));
   const raw="Corrected version:\n"+data.corrected+(fx.length?"\n\nWhat I fixed:\n"+fx.map(f=>"• "+f.o+" → "+f.c+(f.why?"\n   "+f.why:"")).join("\n"):"\n\nNo mistakes found.");
   return{raw,data,fixes:fx.map(f=>[f.o,f.c,f.why])}}
 const fbHtml=d=>!d?"":`<div class="fb-box mt-8"><div class="fb-l">Corrected version</div><div>${esc(d.corrected)}</div></div>`+(d.fixes.length?`<div class="fb-l mt-14">What I fixed (${d.fixes.length})</div>`+d.fixes.map(f=>`<div class="fb-fix"><div class="fb-old">❌ <del>${esc(f.o)}</del></div><div class="fb-new">✅ ${esc(f.c)}</div>${f.why?`<div class="muted mt-8">${esc(f.why)}</div>`:""}</div>`).join("")+`<p class="muted mt-8">📕 ${d.fixes.length} added to your Mistake Book.</p>`:`<p class="mt-8">🎉 No mistakes found.</p>`);
@@ -2729,6 +2731,15 @@ function todayTiles(){const t=today(),mins=S.log[t]||0,goal=S.mins||15,dc=(S.dc|
   return `<div class="eyebrow">Today's wins</div><div class="grid-2">${T(1,"⏱️",mins+'<small class="u"> / '+goal+' min</small>',"studied today",`<div class="mini"><i style="width:${Math.min(100,Math.round(mins/goal*100))}%"></i></div>`)}${T(3,"✅",dc.c+'<small class="u"> / '+dc.a+'</small>',"answers correct today")}${T(4,"🛠️",fx,"mistakes fixed today")}${T(2,"🔥",curStreak(),"day streak")}</div>`}
 /* back button on practice tools */
 ["reading","listening","shadowing","grammar","vocab","speaking","writing","exam"].forEach(v=>{const f=VIEWS[v];VIEWS[v]=()=>`<button class="backbtn" ${act(()=>go("hub"))}>‹ All practice</button>`+f()});
+
+/* clean old garbage mistakes (placeholder text from the first AI-correction format) */
+(function(){let ch=0;const bad=s=>!s||/^(original|corrected|fixed|correct)\s+sentence\b/i.test(String(s).trim());
+Object.keys(S.mem||{}).forEach(k=>{const m=S.mem[k],q=m&&m.q;if(!q||q.t!=="x")return;
+ const strip=s=>String(s==null?"":s).replace(/^\s*SENTENCE\s*\d+\s*[:.)\-]\s*/i,"").trim();
+ const s=strip(q.s),a=strip(q.a).split("|").map(strip).join("|");
+ if(bad(s)||bad(a.split("|")[0])||!s||!a){delete S.mem[k];ch++;return}
+ if(s!==q.s||a!==q.a){q.s=s;q.a=a;ch++}});
+if(ch)save()})();
 
 /* ---- timer bebas ---- */
 let left=(S.mins||15)*60,tick=null;
