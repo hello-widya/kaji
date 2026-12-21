@@ -543,6 +543,8 @@ label{font-size:.78rem}textarea,input[type=text]{font-size:.92rem}
 .mrow .mt b{font-size:.92rem}
 .bignum{font-size:2.4rem}.big2{font-size:1.6rem!important}
 .chip{padding:6px 13px}
+.cback{display:inline-block;font-weight:900;font-size:1.05rem;color:var(--muted);cursor:pointer;margin:0 10px 6px 0;letter-spacing:-.1em;padding:0 2px}
+.btn-row>.cback{margin:0 2px 0 0}
 
   </style>
 </head>
@@ -2482,18 +2484,18 @@ async function genItem(kind,lv,topic,cb){const K=KINDS[kind];let err="";
     err=v.E.slice(0,6).join("; ");if(a===3)throw new Error("The AI did not produce a valid result ("+err+"). Please try again.")}}
 const gLv=()=>U.glv||S.plv||((S.courses||[]).find(c=>c.id===S.lastAI)||{}).lv||"A2";
 function genPanel(kind,after){const K=KINDS[kind];U.glv=gLv();
-  const make=async()=>{const t=(U.gt||"").trim();if(!t)return alert("Enter a topic first.");const mine=U;mine.gbusy=1;mine.gerr="";mine.gmsg="Getting ready…";render();
+  const make=async()=>{const t=(U.gt||"").trim();if(!t)return alert("Choose or type a topic first.");const mine=U;mine.gbusy=1;mine.gerr="";mine.gmsg="Getting ready…";render();
     try{const it=await genItem(kind,mine.glv,t,m=>{mine.gmsg=m;if(U===mine)render()});mine.gt="";mine.gmsg="";if(after)after(it,mine)}catch(e){mine.gerr=e.message}mine.gbusy=0;if(U===mine)render()};
-  return card(`<h3>✨ New ${K.label.toLowerCase()} with AI</h3>`+(S.key?`<label>Level</label><div class="chips mt-8">${LV.map(l=>`<button class="chip ${U.glv===l?"on":""}" ${act(()=>{U.glv=l;S.plv=l;save();render()})}>${l}</button>`).join("")}</div><label class="mt-14" style="display:block">Topic</label>${topicDD("gt",K.ph)}${modelPicker()}<div class="mt-14">${btn(U.gbusy?"⏳ "+esc(U.gmsg||"…"):"Generate",make,"btn-primary")}</div>${U.gerr?`<p style="color:var(--danger)">${esc(U.gerr)}</p>`:""}`:noKey()))}
+  return card(S.key?`<div class="row2"><div><div class="fb-l">${kind==="grammar"?"Topic or question":"Topic"}</div>${topicDD("gt",false)}</div><div><div class="fb-l">Level</div>${dd("gl",{ph:"Level",cur:()=>U.glv,items:()=>LV.slice(),pick:l=>{U.glv=l;S.plv=l;save();setTimeout(render,0)}})}</div></div><details class="mt-8"><summary class="muted">AI model</summary>${modelPicker()}</details><div class="mt-14">${btn(U.gbusy?"⏳ "+esc(U.gmsg||"…"):"Generate",make,"btn-primary")}</div>${U.gerr?`<p style="color:var(--danger)">${esc(U.gerr)}</p>`:""}`:noKey())}
 function genList(kind,open){const L=G(kind);return L.length?L.map(x=>card(`<div class="btn-row"><span class="badge badge-primary">${x.lv}</span><span class="badge">${esc(x.topic)}</span>${S.scores["g_"+x.id]?'<span class="badge badge-success">Done</span>':""}</div><h3 class="mt-8">${esc(x.title)}</h3><div class="btn-row mt-8">${btn("Open",()=>open(x.id),"btn-primary btn-sm")}${btn("Delete",()=>{uiConfirm("Delete this item?",()=>{S.gen[kind]=G(kind).filter(y=>y.id!==x.id);save();render()})},"btn-sm")}</div>`)).join(""):card('<p class="muted">Nothing generated yet. Create your first one above.</p>')}
 function credit(id,min){if(!S.scores[id]){S.scores[id]=1;S.log[today()]=(S.log[today()]||0)+min;save()}}
 
-function gHub(kind,ttl,sub,extra){const L=G(kind),open=U.gnew||!L.length||U.gbusy,K=KINDS[kind];
-  const mk=(it,u)=>{u.open=it.id;u.gnew=0};
-  return `<h1 class="pg">${ttl}</h1><p class="muted" style="margin:-6px 0 12px">${sub}</p>`+(extra||"")
-   +`<div class="btn-row" style="justify-content:space-between;align-items:center;margin-bottom:10px"><h3 style="margin:0">${L.length?"Your "+K.label.toLowerCase()+"s · "+L.length:"Start here"}</h3>${L.length?btn(open?"✕ Close":"＋ New",()=>{U.gnew=!U.gnew;render()},"btn-sm"):""}</div>`
-   +(open?genPanel(kind,mk):"")
-   +(L.length?`<div class="card mcard" style="padding:4px 14px">${L.map(x=>`<div class="drow" style="display:flex;align-items:center"><div class="mrow" style="flex:1;min-width:0" ${act(()=>{U={open:x.id};render()})}><div class="mt"><b>${esc(x.title)}</b><span class="muted">${x.lv} · ${esc(x.topic)}${S.scores["g_"+x.id]?" · ✓ done":""}</span></div></div><span class="nx" title="Delete" ${act(()=>{uiConfirm("Delete this item?",()=>{S.gen[kind]=G(kind).filter(y=>y.id!==x.id);save();render()})})}>✕</span></div>`).join("")}</div>`:"")}
+const cb=()=>`<span class="cback" ${act(()=>{U={gtab:"hist"};render();scrollTo(0,0)})}>‹‹</span>`;
+function gHub(kind,ttl,sub,extra){const L=G(kind),K=KINDS[kind],tab=U.gbusy?"new":(U.gtab||"new");
+  const mk=(it,u)=>{u.open=it.id;u.gtab=""};
+  const tabs=`<div class="tabs">${[["new",K.label],["hist","History"+(L.length?" · "+L.length:"")]].map(([k,l])=>`<button class="${tab===k?"on":""}" ${act(()=>{U.gtab=k;render();scrollTo(0,0)})}>${l}</button>`).join("")}</div>`;
+  const list=L.length?`<div class="card mcard" style="padding:4px 14px">${L.map(x=>`<div class="drow" style="display:flex;align-items:center"><div class="mrow" style="flex:1;min-width:0" ${act(()=>{U={open:x.id};render();scrollTo(0,0)})}><div class="mt"><b>${esc(x.title)}</b><span class="muted">${x.lv} · ${esc(x.topic)}${S.scores["g_"+x.id]?" · ✓ done":""}</span></div></div><span class="nx" title="Delete" ${act(()=>{uiConfirm("Delete this item?",()=>{S.gen[kind]=G(kind).filter(y=>y.id!==x.id);save();render()})})}>✕</span></div>`).join("")}</div>`:card('<p class="muted">Nothing here yet. Create your first one in the first tab.</p>');
+  return `<h1 class="pg">${ttl}</h1>`+tabs+(tab==="new"?`<p class="muted" style="margin:0 0 10px">${sub}</p>`+(extra||"")+genPanel(kind,mk):list)}
 const gBack=()=>btn("‹ Back",()=>{U={};render()},"btn-sm");
 const gOpen=(kind)=>G(kind).find(x=>x.id===U.open);
 const gDone=g=>Object.keys(U.a||{}).length;
@@ -2504,25 +2506,28 @@ const gQuestions=(g,title,mins)=>{const ctxT=g.s&&g.q&&g.words!==undefined&&g.d=
 const AIV={
  reading(){const g=gOpen("reading");
   if(!g)return gHub("reading","Read about anything you like","Texts are written for your level and topic. Key words go to your Vocab cards.","");
-  return gBack()+card(`<div class="btn-row"><span class="badge badge-primary">${g.lv}</span><span class="badge">${esc(g.topic)}</span></div><h2 class="mt-8">${esc(g.title)}</h2><div class="btn-row">${btn("▶ Play all",()=>playLines(g.s.map(x=>["A",x[0]])),"btn-primary btn-sm")}${btn(U.tr?"Hide translation":"Show translation",()=>{U.tr=!U.tr;render()},"btn-sm")}</div><div class="mt-8">${g.s.map(x=>`<div class="sentence-block">${esc(x[0])} ${spk(x[0])}${U.tr?`<div class="sentence-id">${esc(x[1])}</div>`:""}</div>`).join("")}</div>`)+gQuestions(g,"Check your understanding",5)+wordsCard(g)},
+  return card(`${cb()}<div class="btn-row"><span class="badge badge-primary">${g.lv}</span><span class="badge">${esc(g.topic)}</span></div><h2 class="mt-8">${esc(g.title)}</h2><div class="btn-row">${btn("▶ Play all",()=>playLines(g.s.map(x=>["A",x[0]])),"btn-primary btn-sm")}${btn(U.tr?"Hide translation":"Show translation",()=>{U.tr=!U.tr;render()},"btn-sm")}</div><div class="mt-8">${g.s.map(x=>`<div class="sentence-block">${esc(x[0])} ${spk(x[0])}${U.tr?`<div class="sentence-id">${esc(x[1])}</div>`:""}</div>`).join("")}</div>`)+gQuestions(g,"Check your understanding",5)+wordsCard(g)},
  listening(){const g=gOpen("listening");
   if(!g)return gHub("listening","Listen first, read later","Fresh conversations on your topic. Voices differ for speaker A and B (change them in Settings).","");
   const lines=g.d.map(l=>[l[0],l[1]]);
-  return gBack()+card(`<div class="btn-row"><span class="badge badge-primary">${g.lv}</span><span class="badge">${esc(g.topic)}</span></div><h2 class="mt-8">${esc(g.title)}</h2><p class="muted mb-12">1. Play it without the text. 2. Answer. 3. Only then open the transcript.</p><div class="btn-row">${btn("▶ Play conversation",()=>playLines(lines),"btn-primary")}${btn("🐢 Slower",()=>playLines(lines,{slow:true}),"btn-sm")}</div>`)+gQuestions(g,"What did you hear?",5)
+  return card(`${cb()}<div class="btn-row"><span class="badge badge-primary">${g.lv}</span><span class="badge">${esc(g.topic)}</span></div><h2 class="mt-8">${esc(g.title)}</h2><p class="muted mb-12">1. Play it without the text. 2. Answer. 3. Only then open the transcript.</p><div class="btn-row">${btn("▶ Play conversation",()=>playLines(lines),"btn-primary")}${btn("🐢 Slower",()=>playLines(lines,{slow:true}),"btn-sm")}</div>`)+gQuestions(g,"What did you hear?",5)
    +card(btn(U.tx?"Hide transcript":"Show transcript",()=>{U.tx=!U.tx;render()})+(U.tx?`<div class="mt-8">${dialog([0,0,0,g.d],true)}</div>`:""))+wordsCard(g)},
  shadowing(){const g=gOpen("shadow");
   if(!g)return gHub("shadow","Copy the rhythm and the melody","Sets of natural spoken sentences on your topic.","");
   const j=U.j||0,t=g.s[j][0];
   const rec=()=>{const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R)return alert("Recording needs Chrome or Edge.");const r=new R();r.lang="en-US";r.onresult=e=>{const heard=e.results[0][0].transcript,bag=norm(heard).split(" ");U.res={heard,w:t.split(" ").map(w=>[w,norm(w).split(" ").every(p=>bag.includes(p))])};U.cnt=(U.cnt||0)+1;if(U.cnt>=Math.ceil(g.s.length/2))credit("g_"+g.id,4);render()};r.onerror=e=>alert("Microphone: "+e.error);r.start()};
-  return gBack()+card(`<div class="btn-row"><span class="badge badge-primary">${g.lv}</span><b>${esc(g.title)}</b><span class="muted">sentence ${j+1} of ${g.s.length}</span></div>`)
+  return card(`${cb()}<div class="btn-row"><span class="badge badge-primary">${g.lv}</span><b>${esc(g.title)}</b><span class="muted">sentence ${j+1} of ${g.s.length}</span></div>`)
    +card(`<div class="flashcard" style="cursor:default"><div class="fc-word">${U.res?U.res.w.map(w=>`<span class="${w[1]?"word-hit":"word-miss"}">${esc(w[0])}</span>`).join(" "):esc(t)}</div><div class="fc-ex">${esc(g.s[j][1])}</div></div><div class="btn-row">${spk(t)}${btn("🎙️ Record",rec,"btn-primary")}${j>0?btn("← Previous",()=>{U.j=j-1;U.res=null;render()}):""}${btn("Next →",()=>{U.j=(j+1)%g.s.length;U.res=null;render()})}</div>${U.res?`<p class="muted mt-8">Heard: ${esc(U.res.heard)}</p>`:""}`)},
  grammar(){const g=gOpen("grammar");
   if(!g)return gHub("grammar","Ask any grammar question","Type a topic or a doubt. AI explains it for your level with examples and practice.","");
-  return gBack()+card(`<span class="badge badge-primary">${g.lv}</span><h2 class="mt-8">${esc(g.title)}</h2><p>${md(g.ex)}</p>`)+card("<h3>Examples</h3>"+g.s.map(p=>`<div class="sentence-block">${esc(p[0])} ${spk(p[0])}<div class="sentence-id">${esc(p[1])}</div></div>`).join(""))+gQuestions(g,"Practice",5)},
+  return card(`${cb()}<span class="badge badge-primary">${g.lv}</span><h2 class="mt-8">${esc(g.title)}</h2><p>${md(g.ex)}</p>`)+card("<h3>Examples</h3>"+g.s.map(p=>`<div class="sentence-block">${esc(p[0])} ${spk(p[0])}<div class="sentence-id">${esc(p[1])}</div></div>`).join(""))+gQuestions(g,"Practice",5)},
  quiz(){const g=gOpen("quiz");const mist=openErr().length?card(`<h3>Quiz from my mistakes</h3><p class="muted">${openErr().length} questions you got wrong and have not mastered yet.</p>${btn("Start 10 questions",()=>nav("review",{rv:openErr().slice(0,10),i:0,ok:0,from:"exam"}),"btn-primary")}`):"";
   if(!g)return gHub("quiz","A fresh quiz on any topic","10 mixed questions. Wrong answers go to your Mistake Book and come back as reviews.",mist);
-  return gBack()+hero("Quiz · "+g.lv,esc(g.title),g.q.length+" questions · topic: "+esc(g.topic))+gQuestions(g,"Questions",6)},
- vocab(){return _v.vocab()+`<div class="btn-row" style="justify-content:space-between;align-items:center;margin:14px 0 10px"><h3 style="margin:0">Add words with AI</h3>${btn(U.gnew||U.gbusy?"✕ Close":"＋ New",()=>{U.gnew=!U.gnew;render()},"btn-sm")}</div>`+(U.gnew||U.gbusy?genPanel("words",(it,u)=>{addWords(it.words);u.gmsg2=it.words.length+" words added: "+it.words.map(w=>w[0]).join(", ");u.gnew=0}):"")+(U.gmsg2?`<p><b>${esc(U.gmsg2)}</b></p>`:"")}
+  return card(`${cb()}<span class="badge badge-primary">${g.lv}</span><h2 class="mt-8">${esc(g.title)}</h2><p class="muted">${g.q.length} questions · topic: ${esc(g.topic)}</p>`)+gQuestions(g,"Questions",6)},
+ vocab(){const tab=U.gbusy?"add":(U.vtab||"rev");
+  const tabs=`<div class="tabs">${[["rev","Review"],["add","Add words"]].map(([k,l])=>`<button class="${tab===k?"on":""}" ${act(()=>{U.vtab=k;render();scrollTo(0,0)})}>${l}</button>`).join("")}</div>`;
+  if(tab==="rev")return tabs+_v.vocab();
+  return `<h1 class="pg">Vocab & SRS</h1>`+tabs+`<p class="muted" style="margin:0 0 10px">AI picks useful words for your topic and level. They are added straight to your review cards.</p>`+genPanel("words",(it,u)=>{addWords(it.words);u.gmsg2=it.words.length+" words added: "+it.words.map(w=>w[0]).join(", ")})+(U.gmsg2?card(`<b>${esc(U.gmsg2)}</b>`):"")}
 };
 const _v={};["reading","listening","shadowing","grammar","vocab"].forEach(k=>{_v[k]=VIEWS[k];VIEWS[k]=()=>S.mode==="ai"?AIV[k]():_v[k]()});
 const _ex=VIEWS.exam;VIEWS.exam=()=>S.mode==="ai"?AIV.quiz():_ex();
@@ -2649,17 +2654,18 @@ function speakingView(){
   if(U.sp)return U.sp.over?spSummary(U.sp):spCall(U.sp);
   const nm=U.scn||S.lastScn||SCN[0][0],lv=U.slv||S.plv||"A2";if(!U.scn)U.scn=nm;U.slv=lv;if(U.coach===undefined)U.coach=S.coach!==false;if(U.vc===undefined)U.vc=S.vc!==false;
   const sc=spScn(nm),calls=S.calls||[],tm=calls.reduce((a,c)=>a+(c.mins||0),0);
-  return `<h1 class="pg">Live Speaking</h1><p class="muted" style="margin:-4px 0 16px">A real voice conversation. The tutor talks, you answer out loud, and it keeps going like a phone call.</p>`
+  const tab=U.stab||"call";
+  const tabs=`<div class="tabs">${[["call","Call"],["hist","History"+(calls.length?" · "+calls.length:"")]].map(([k,l])=>`<button class="${tab===k?"on":""}" ${act(()=>{U.stab=k;render();scrollTo(0,0)})}>${l}</button>`).join("")}</div>`;
+  if(tab==="hist")return `<h1 class="pg">Live Speaking</h1>`+tabs+(calls.length?`<div class="card mcard" style="padding:4px 14px"><p class="muted" style="margin:10px 0 4px">${calls.length} calls · ${tm} min in total</p>${calls.map(c=>`<div class="drow"><div class="mrow" style="cursor:default"><span class="mnum">📞</span><div class="mt"><b>${esc(c.name)}</b><span class="muted">${esc(c.date)} · ${c.mins} min · ${c.turns} turns${c.tips?` · ${c.tips} tips`:""}</span></div></div></div>`).join("")}</div>`:card('<p class="muted">No calls yet. Start one in the Call tab.</p>'));
+  return `<h1 class="pg">Live Speaking</h1>`+tabs+`<p class="muted" style="margin:0 0 10px">A real voice conversation. The tutor talks, you answer out loud, like a phone call.</p>`
   +(S.key?"":noKey())
-  +card(`<label style="display:block">Who are you talking to?</label>${dd("sc",{ph:"Choose a scenario",cur:()=>U.scn,items:()=>spNames().map(x=>x),addPh:"Describe your own situation…",rm:m=>{S.myscn=(S.myscn||[]).filter(x=>x!==m)},canRm:m=>(S.myscn||[]).includes(m),add:n=>{S.myscn=S.myscn||[];if(!spNames().includes(n))S.myscn.push(n)},pick:m=>{U.scn=m;S.lastScn=m;save();const e=$("#spPh");if(e)e.innerHTML=spPh(m)}})}
-   <p class="muted" style="margin-top:6px">Pick one, or describe your own situation at the bottom of the list.</p>
-   <label class="mt-14" style="display:block">Your level</label><div class="chips mt-8">${["A1","A2","B1","B2","C1"].map(l=>`<button class="chip ${lv===l?"on":""}" ${act(()=>{U.slv=l;S.plv=l;save();render()})}>${l}</button>`).join("")}</div>
-   <label class="mt-14" style="display:flex;gap:8px;align-items:center"><input type="checkbox" ${U.coach?"checked":""} ${act(()=>{U.coach=!U.coach;S.coach=U.coach;save()})}> <span><b>Coach me during the call</b>: small tips under your sentences, saved to your Mistake Book</span></label>
-   <label class="mt-8" style="display:flex;gap:8px;align-items:center"><input type="checkbox" ${U.vc?"checked":""} ${act(()=>{U.vc=!U.vc;S.vc=U.vc;save()})}> <span>Tutor speaks aloud</span></label>
+  +card(`<div class="row2"><div><div class="fb-l">Who are you talking to?</div>${dd("sc",{ph:"Choose a scenario",cur:()=>U.scn,items:()=>spNames().map(x=>x),addPh:"Describe your own situation…",rm:m=>{S.myscn=(S.myscn||[]).filter(x=>x!==m)},canRm:m=>(S.myscn||[]).includes(m),add:n=>{S.myscn=S.myscn||[];if(!spNames().includes(n))S.myscn.push(n)},pick:m=>{U.scn=m;S.lastScn=m;save();const e=$("#spPh");if(e)e.innerHTML=spPh(m)}})}</div>
+   <div><div class="fb-l">Level</div>${dd("sl",{ph:"Level",cur:()=>lv,items:()=>["A1","A2","B1","B2","C1"],pick:m=>{U.slv=m;S.plv=m;save();setTimeout(render,0)}})}</div></div>
+   <label class="mt-14" style="display:flex;gap:8px;align-items:center;font-size:.85rem"><input type="checkbox" ${U.coach?"checked":""} ${act(()=>{U.coach=!U.coach;S.coach=U.coach;save()})}> <span><b>Coach me</b>: small tips under your sentences, saved to Mistake Book</span></label>
+   <label class="mt-8" style="display:flex;gap:8px;align-items:center;font-size:.85rem"><input type="checkbox" ${U.vc?"checked":""} ${act(()=>{U.vc=!U.vc;S.vc=U.vc;save()})}> <span>Tutor speaks aloud</span></label>
    <div class="mt-14">${btn("📞 Start call",()=>{if(!S.key)return alert("Add your Gemini API key in Settings first.");spStart(U.scn,U.slv,U.coach,U.vc);render()},"btn-primary")}</div>
    ${SR?"":'<p class="muted mt-8">Voice input needs Chrome (or an installed Chrome app). You can still type your replies.</p>'}`)
-  +`<div id="spPh">${spPh(nm)}</div>`
-  +(calls.length?card(`<h3>Your calls</h3><p class="muted">${calls.length} calls · ${tm} min in total</p>${calls.slice(0,5).map(c=>`<div class="mrow" style="cursor:default;padding:8px 0"><span class="mnum">📞</span><div class="mt"><b>${esc(c.name)}</b><span class="muted">${esc(c.date)} · ${c.mins} min · ${c.turns} turns${c.tips?` · ${c.tips} tips`:""}</span></div></div>`).join("")}`):"")}
+  +`<div id="spPh">${spPh(nm)}</div>`}
 const spPh=n=>{const p=spScn(n)[4];return p.length?card(`<h3>Warm-up phrases</h3><p class="muted">Tap 🔊 to hear them, then try to use them in the call.</p>`+p.map(x=>`<div class="fb-fix" style="display:flex;gap:8px;align-items:center;margin-top:6px"><span style="flex:1">${esc(x)}</span>${spk(x)}</div>`).join("")):""};
 VIEWS.speaking=speakingView;
 
@@ -2778,7 +2784,7 @@ function uiPost(){const m={home:"home",jalur:"jalur",step:"jalur",review:"errboo
 
 /* topics */
 const allTopics=()=>TOPICS.concat(S.mytopics||[]);
-const topicDD=(k,ph)=>dd("tp_"+k,{ph:"Choose a topic…",cur:()=>U[k]||"",items:allTopics,addPh:"Type your own topic…",rm:m=>{S.mytopics=(S.mytopics||[]).filter(x=>x!==m)},canRm:m=>(S.mytopics||[]).includes(m),add:n=>{S.mytopics=S.mytopics||[];if(!allTopics().includes(n))S.mytopics.push(n)},pick:m=>{U[k]=m}})+`<p class="muted" style="margin-top:6px">${ph?esc(ph)+" · ":""}Pick one, or type your own at the bottom of the list. Your topics are saved here.</p>`;
+const topicDD=(k,ph)=>dd("tp_"+k,{ph:"Choose a topic…",cur:()=>U[k]||"",items:allTopics,addPh:"Type your own topic…",rm:m=>{S.mytopics=(S.mytopics||[]).filter(x=>x!==m)},canRm:m=>(S.mytopics||[]).includes(m),add:n=>{S.mytopics=S.mytopics||[];if(!allTopics().includes(n))S.mytopics.push(n)},pick:m=>{U[k]=m}})+(ph===false?"":`<p class="muted" style="margin-top:6px">${ph?esc(ph)+" · ":""}Pick one, or type your own at the bottom of the list. Your topics are saved here.</p>`);
 /* today tiles */
 function todayTiles(){const t=today(),mins=S.log[t]||0,goal=S.mins||15,dc=(S.dc||{})[t]||{a:0,c:0},fx=Object.values(S.mem||{}).filter(m=>m.fx===t).length,wr=(S.wlog||{})[t]||0;
   const T=(tn,ic,v,l,extra="")=>`<div class="tile t${tn}"><div class="ico i${tn}">${ic}</div><b class="big2">${v}</b><span class="muted">${l}</span>${extra}</div>`;
