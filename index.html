@@ -2680,8 +2680,8 @@ function spStart(name,lv,coach,voice){if(!S.key)return;const sc=spScn(name);
   const C=U.sp={name,sit:sc[2],lv,coach,voice,hands:!!SR&&voice,msgs:[{role:"model",text:sc[3]}],tips:[],t0:Date.now(),phase:"idle",interim:"",typing:!SR};
   clearInterval(SPI);SPI=setInterval(()=>{if(U.sp===C&&!C.over)spUpd()},1000);spSpeak(C,sc[3])}
 async function spEnd(C){C.over=true;spStop();stopVoice();C.mins=spMin(C);const turns=C.msgs.filter(m=>m.role==="user").length;C.sum=null;C.sumBusy=turns>=2;render();
-  const rec={date:today(),name:C.name,lv:C.lv,mins:C.mins,turns,tips:C.tips.length,words:spWords(C)};
-  S.calls=S.calls||[];S.calls.unshift(rec);S.calls=S.calls.slice(0,80);save();
+  const rec={date:today(),name:C.name,lv:C.lv,mins:C.mins,turns,tips:C.tips.length,words:spWords(C),msgs:C.msgs.slice(0,60).map(m=>({role:m.role,text:String(m.text).slice(0,400),tip:m.tip||undefined}))};
+  S.calls=S.calls||[];S.calls.unshift(rec);S.calls=S.calls.slice(0,80);S.calls.forEach((c,i)=>{if(i>=30)delete c.msgs});save();
   if(turns<2){return}
   try{const d=await aiJson("You are a supportive English speaking coach for an Indonesian learner. Reply with one JSON object only.",
    `Scenario: ${C.name}. Learner level ${C.lv}.\nTranscript:\n${C.msgs.map(m=>(m.role==="user"?"Learner: ":"Tutor: ")+m.text).join("\n")}\n\nReturn: {"good":"one or two sentences in casual Indonesian about what the learner did well","next":["3 short natural English phrases or sentences the learner could have used or should try next time, relevant to this conversation"],"focus":"one thing to focus on next time, in casual Indonesian, one sentence"}`,600);
@@ -2714,13 +2714,26 @@ function spSummary(C){const turns=C.msgs.filter(m=>m.role==="user").length;
   +(C.tips.length?card(`<h3>Fix these</h3>`+C.tips.map(t=>`<div class="fb-fix"><div class="fb-old"><del>${esc(t.o)}</del></div><div class="fb-new">${esc(t.c)}</div>${t.f&&spNorm(t.f)!==spNorm(t.c)?`<div class="fb-new" style="margin-top:4px">✔ ${esc(t.f)}</div>`:""}${t.why?`<div class="muted">${esc(t.why)}</div>`:""}</div>`).join("")):"")
   +card(`<h3 style="cursor:pointer" ${act(()=>{C.tr=!C.tr;render()})}>Transcript ${C.tr?"▾":"▸"}</h3>${C.tr?`<div class="chat-box">${spBubbles(C)}</div>`:""}`)
   +card(`<div class="btn-row">${btn("Call again",()=>{const s=C;U.sp=null;spStart(s.name,s.lv,s.coach,s.voice);render()},"btn-primary")}${btn("New scenario",()=>{U.sp=null;render()})}</div>`)}
+function spDetail(c,ci){const t=U.ctab||"s",tips=(c.msgs||[]).filter(m=>m.tip).map(m=>m.tip);
+  const opts=[["s","Summary"],["t","Transcript"]].concat(tips.length?[["f","Fixes · "+tips.length]]:[]);const tt=opts.some(o=>o[0]===t)?t:"s";
+  const sg=`<div class="seg">${opts.map(([k,l])=>`<button class="${tt===k?"on":""}" ${act(()=>{U.ctab=k;render();scrollTo(0,0)})}>${l}</button>`).join("")}</div>`;
+  const head=card(`<span class="cback" ${act(()=>{U.cd=null;render();scrollTo(0,0)})}>‹‹</span><div class="btn-row"><span class="badge badge-primary">${c.lv}</span><span class="badge">${esc(c.date)}</span></div><h2 class="mt-8">${esc(c.name)}</h2><div class="mt-8">${sg}</div>`);
+  let body;
+  if(tt==="s")body=`<div class="grid-2"><div class="tile t1"><b class="big2">${c.mins}</b><span class="muted">minutes</span></div><div class="tile t3"><b class="big2">${c.turns}</b><span class="muted">things you said</span></div><div class="tile t5"><b class="big2">${c.words||0}</b><span class="muted">English words</span></div><div class="tile t4"><b class="big2">${c.tips||0}</b><span class="muted">tips</span></div></div>`
+    +(c.sum?card(`<h3>Coach notes</h3>${c.sum.good?`<p>👍 ${esc(c.sum.good)}</p>`:""}${(c.sum.next||[]).length?`<div class="fb-l mt-14">Try these next time</div>`+c.sum.next.map(x=>`<div class="fb-fix" style="display:flex;gap:8px;align-items:center"><span style="flex:1">${esc(x)}</span>${spk(x)}</div>`).join(""):""}${c.sum.focus?`<p class="mt-8">🎯 ${esc(c.sum.focus)}</p>`:""}`):"")
+    +(c.msgs?"":card('<p class="muted">The transcript was not saved for this older call.</p>'))
+    +card(`<div class="btn-row">${btn("Call again",()=>{U={};spStart(c.name,c.lv,S.coach!==false,S.vc!==false);render()},"btn-primary btn-sm")}${btn("Delete",()=>{uiConfirm("Delete this call?",()=>{S.calls.splice(ci,1);save();U.cd=null;render()})},"btn-sm")}</div>`);
+  else if(tt==="t")body=card(`<div class="chat-box">${spBubbles({msgs:c.msgs||[]})}</div>`);
+  else body=card(tips.map(t=>`<div class="fb-fix"><div class="fb-old"><del>${esc(t.o)}</del></div><div class="fb-new">${esc(t.c)}</div>${t.f&&spNorm(t.f)!==spNorm(t.c)?`<div class="fb-new" style="margin-top:4px">✔ ${esc(t.f)}</div>`:""}${t.why?`<div class="muted">${esc(t.why)}</div>`:""}</div>`).join(""));
+  return `<h1 class="pg">Live Speaking</h1>`+head+body}
 function speakingView(){
   if(U.sp)return U.sp.over?spSummary(U.sp):spCall(U.sp);
+  if(U.cd!=null&&(S.calls||[])[U.cd])return spDetail(S.calls[U.cd],U.cd);
   const nm=U.scn||S.lastScn||SCN[0][0],lv=U.slv||S.plv||"A2";if(!U.scn)U.scn=nm;U.slv=lv;if(U.coach===undefined)U.coach=S.coach!==false;if(U.vc===undefined)U.vc=S.vc!==false;
   const sc=spScn(nm),calls=S.calls||[],tm=calls.reduce((a,c)=>a+(c.mins||0),0);
   const tab=U.stab||"call";
   const tabs=`<div class="tabs">${[["call","Call"],["hist","History"+(calls.length?" · "+calls.length:"")]].map(([k,l])=>`<button class="${tab===k?"on":""}" ${act(()=>{U.stab=k;render();scrollTo(0,0)})}>${l}</button>`).join("")}</div>`;
-  if(tab==="hist")return `<h1 class="pg">Live Speaking</h1>`+tabs+(calls.length?`<div class="card mcard" style="padding:4px 14px"><p class="muted" style="margin:10px 0 4px">${calls.length} calls · ${tm} min in total</p>${calls.map(c=>`<div class="drow"><div class="mrow" style="cursor:default"><span class="mnum">📞</span><div class="mt"><b>${esc(c.name)}</b><span class="muted">${esc(c.date)} · ${c.mins} min · ${c.turns} turns${c.tips?` · ${c.tips} tips`:""}</span></div></div></div>`).join("")}</div>`:card('<p class="muted">No calls yet. Start one in the Call tab.</p>'));
+  if(tab==="hist")return `<h1 class="pg">Live Speaking</h1>`+tabs+(calls.length?`<div class="card mcard" style="padding:4px 14px"><p class="muted" style="margin:10px 0 4px">${calls.length} calls · ${tm} min in total</p>${calls.map((c,ci)=>`<div class="drow"><div class="mrow" ${act(()=>{U.cd=ci;U.ctab="s";render();scrollTo(0,0)})}><span class="mnum">📞</span><div class="mt"><b>${esc(c.name)}</b><span class="muted">${esc(c.date)} · ${c.mins} min · ${c.turns} turns${c.tips?` · ${c.tips} tips`:""}</span></div><span class="mchev">›</span></div></div>`).join("")}</div>`:card('<p class="muted">No calls yet. Start one in the Call tab.</p>'));
   return `<h1 class="pg">Live Speaking</h1>`+tabs+`<p class="muted" style="margin:0 0 10px">A real voice conversation. The tutor talks, you answer out loud, like a phone call.</p>`
   +(S.key?"":noKey())
   +card(`<div class="row2"><div><div class="fb-l">Who are you talking to?</div>${dd("sc",{ph:"Choose a scenario",cur:()=>U.scn,items:()=>spNames().map(x=>x),addPh:"Describe your own situation…",rm:m=>{S.myscn=(S.myscn||[]).filter(x=>x!==m)},canRm:m=>(S.myscn||[]).includes(m),add:n=>{S.myscn=S.myscn||[];if(!spNames().includes(n))S.myscn.push(n)},pick:m=>{U.scn=m;S.lastScn=m;save();const e=$("#spPh");if(e)e.innerHTML=spPh(m)}})}</div>
