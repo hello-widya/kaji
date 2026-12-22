@@ -1639,7 +1639,7 @@ function writing(){
   +S.diary.map(x=>card(`<span class="badge">${x.date}</span><p>${esc(x.text)}</p>${x.fb?`<p class="muted" style="white-space:pre-wrap">${esc(x.fb)}</p>`:""}`)).join("")}
 
 /* ---- quiz ---- */
-function settings(){return hero("Settings","Settings","Your API key is stored only in this browser. Do not share it.")+card(`<h3>Your name</h3><input type="text" id="n0" maxlength="24" value="${esc(S.uname)}" placeholder="Leave empty for English Studio"><h3 class="mt-14">Gemini API key</h3><input type="password" id="k" value="${esc(S.key)}"><h3 class="mt-14">Model</h3>${modelSetting()}<p class="muted" style="margin-top:6px">Tap to open the list. Add your own model name at the bottom of the list, or remove ones you do not use (×).</p><label class="mt-8" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="afb" ${S.autofb!==false?"checked":""}> <span>After a wrong typed answer, let AI explain what is wrong in <b>my</b> answer (uses one AI request each time)</span></label><div class="mt-8">${btn("Save",()=>{S.uname=$("#n0").value.trim().slice(0,24);paintBrand();S.key=$("#k").value.trim();S.autofb=$("#afb").checked;readVoice();save();alert("Saved.")},"btn-primary")}</div>`)+voiceCard()+installCard()+backupCard()}
+function settings(){return hero("Settings","Settings","Your API key is stored only in this browser. Do not share it.")+card(`<h3>Your name</h3><input type="text" id="n0" maxlength="24" value="${esc(S.uname)}" placeholder="Leave empty for English Studio"><h3 class="mt-14">Gemini API key</h3><input type="password" id="k" value="${esc(S.key)}"><h3 class="mt-14">Model (used for everything)</h3>${modelSetting()}<p class="muted" style="margin-top:6px">Used for corrections, answer checks, roleplay, speaking, writing help and all other AI features. Only creating new paths, modules and practice material can use a different model, chosen on those screens. Tap to open the list. Add your own model name at the bottom of the list, or remove ones you do not use (×).</p><label class="mt-8" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="afb" ${S.autofb!==false?"checked":""}> <span>Let AI check my typed answers and explain what is wrong (uses one AI request per typed answer)</span></label><div class="mt-8">${btn("Save",()=>{S.uname=$("#n0").value.trim().slice(0,24);paintBrand();S.key=$("#k").value.trim();S.autofb=$("#afb").checked;readVoice();save();alert("Saved.")},"btn-primary")}</div>`)+voiceCard()+installCard()+backupCard()}
 
 const VIEWS={placement,dashboard,roadmap,reading,listening,shadowing,grammar,vocab,speaking,writing,exam,settings};
 
@@ -2364,8 +2364,10 @@ function target(){
 /* ================= AI PATHS ================= */
 const LVHINT={A0:"Absolute beginner: sentences of 3-6 words, the verb be and have, this/that, numbers, very common words only.",A1:"Beginner: short simple sentences, present simple, basic questions, there is/are, very common words.",A2:"Elementary: simple everyday English, past simple, going to, basic modals, comparatives, common phrasal verbs.",B1:"Intermediate: connected everyday English, present perfect, conditionals 0 and 1, passive basics, giving opinions and reasons.",B2:"Upper-intermediate: fluent natural English, conditionals 2 and 3, reported speech, nuance and register, longer reasoning.",C1:"Advanced: precise idiomatic English, inversion, cleft sentences, hedging, register shifts, collocations.",C2:"Proficient: subtle nuance, irony, rhetoric, rare idioms and stylistic choices; text must sound fully native."};
 const TOPICS=["Games and hobbies","Ordering food and cafes","Travel and transport","Online friends and casual chat","Health and fitness","Movies, music and drama","Online shopping and complaints","City life and neighbors","Technology and social media","Childhood and family stories"];
-async function aiJson(system,user,maxTok){
-  const model=S.gmodel||S.model;let tok=Math.max(maxTok||0,8192),last="";
+const genModel=()=>S.gmodel||S.model;
+const aiGen=(s,u,t)=>aiJson(s,u,t,genModel());
+async function aiJson(system,user,maxTok,mdl){
+  const model=mdl||S.model;let tok=Math.max(maxTok||0,8192),last="";
   for(let a=0;a<3;a++){
     const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":S.key},body:JSON.stringify({systemInstruction:{parts:[{text:system}]},contents:[{role:"user",parts:[{text:user}]}],generationConfig:{responseMimeType:"application/json",temperature:a?.3:.7,maxOutputTokens:tok}})});
     const d=await r.json().catch(()=>({}));if(!r.ok){const e=new Error(d.error?.message||("HTTP "+r.status));e.http=1;throw e}
@@ -2379,7 +2381,7 @@ function vSyllabus(d,n){const E=[],a=Array.isArray(d)?d:d&&d.modules;if(!Array.i
 async function createCourse(lv,topic,n,cb){
   let err="";
   for(let a=1;a<=3;a++){cb&&cb(a===1?"AI is drafting the outline…":"Fixing the outline…");
-    let d;try{d=await aiJson("You design English courses for Indonesian learners. Reply with JSON only.",`CEFR level: ${lv}. ${LVHINT[lv]}\nTopic chosen by the learner: ${topic}\nDesign a course of exactly ${n} modules that build on each other, from easier to harder within this level. Everyday, natural English that real people use (do not turn it into business or client-meeting English unless the topic asks for it). Every module must have a DIFFERENT grammar or language focus suited to ${lv}.\nReturn: {"modules":[{"title":"short Indonesian title, max 6 words","goal":"one Indonesian can-do sentence that starts with 'Aku bisa'","focus":"the grammar or language function, in English","scene":"one English sentence describing the situation or theme"}]}`+(err?"\nYour previous answer had problems: "+err:""),4096)}catch(e){if(e.http||a===3)throw e;err="not valid JSON";continue}
+    let d;try{d=await aiGen("You design English courses for Indonesian learners. Reply with JSON only.",`CEFR level: ${lv}. ${LVHINT[lv]}\nTopic chosen by the learner: ${topic}\nDesign a course of exactly ${n} modules that build on each other, from easier to harder within this level. Everyday, natural English that real people use (do not turn it into business or client-meeting English unless the topic asks for it). Every module must have a DIFFERENT grammar or language focus suited to ${lv}.\nReturn: {"modules":[{"title":"short Indonesian title, max 6 words","goal":"one Indonesian can-do sentence that starts with 'Aku bisa'","focus":"the grammar or language function, in English","scene":"one English sentence describing the situation or theme"}]}`+(err?"\nYour previous answer had problems: "+err:""),4096)}catch(e){if(e.http||a===3)throw e;err="not valid JSON";continue}
     const v=vSyllabus(d,n);if(!v.E.length&&v.mods.length>=Math.min(n,4)){const id="k"+Date.now().toString(36);
       const c={id,lv,topic,created:today(),mods:v.mods.map((x,i)=>({id:id+"_"+i,lv,t:x.title,goal:x.goal,focus:x.focus,scn:x.scene,steps:AISTEPS.slice(),ready:false}))};
       S.courses.push(c);S.mode="ai";S.path=id;S.lastAI=id;S.fm=0;save();return c}
@@ -2435,7 +2437,7 @@ Rules:
 async function makeModule(c,i,cb){
   const m=c.mods[i];let err="";
   for(let a=1;a<=3;a++){cb&&cb(a===1?"AI is writing the module…":"Fixing the module (attempt "+a+" of 3)…");
-    let d;try{d=await aiJson("You are an experienced English teacher writing course material for Indonesian learners. Reply with a single valid JSON object only.",modPrompt(c,i,err),12000)}catch(e){if(e.http||a===3)throw e;err="the output was not complete valid JSON";continue}
+    let d;try{d=await aiGen("You are an experienced English teacher writing course material for Indonesian learners. Reply with a single valid JSON object only.",modPrompt(c,i,err),12000)}catch(e){if(e.http||a===3)throw e;err="the output was not complete valid JSON";continue}
     cb&&cb("Checking the result…");const v=vModule(d);
     if(!v.errs.length){Object.assign(m,v.mod,{ready:true});save();return m}
     err=v.errs.slice(0,8).join("; ");
@@ -2448,7 +2450,7 @@ function kursus(){
   const open=cs.length===0||U.knew||U.busy;
   const panel=card(`<h3>Create a new AI path</h3>`+(S.key?`<label>Level</label><div class="chips mt-8">${LV.map(l=>`<button class="chip ${U.lv===l?"on":""}" ${act(()=>{U.lv=l;render()})}>${l}</button>`).join("")}</div>${U.lv==="C1"||U.lv==="C2"?'<p class="muted mt-8">Note: at C1 and C2 the AI is more likely to slip on nuance and idioms. Treat the result as a draft.</p>':""}<label class="mt-14" style="display:block">Topic</label>${topicDD("topic")}<label class="mt-14" style="display:block">Number of modules</label><div class="chips mt-8">${[6,8,10,12].map(n=>`<button class="chip ${U.n===n?"on":""}" ${act(()=>{U.n=n;render()})}>${n}</button>`).join("")}</div><div class="mt-14">${btn(U.busy?"⏳ "+esc(U.msg||"…"):"Create outline",make,"btn-primary")}</div><p class="muted mt-8">AI drafts only the outline first. Each module is generated when you reach it (about 20-60 seconds), which saves quota and lets it adapt.</p>`:noKey())
     +(U.err?`<p style="color:var(--danger)">${esc(U.err)}</p>`:U.msg&&!U.busy?`<p><b>${esc(U.msg)}</b></p>`:"")+(U.busy&&cs.length?`<p class="muted">⏳ ${esc(U.msg||"")}</p>`:""))
-  +card(`<h3>AI model</h3>${modelPicker()}<p class="muted">Used when generating outlines and modules, free-practice material and AI corrections. Edit the dropdown list in Settings.</p>`);
+  +card(`<h3>AI model</h3>${modelPicker()}<p class="muted">Only used to create new paths, modules and free-practice material. Corrections, roleplay, speaking and everything else use the model chosen in Settings.</p>`);
   return hero("AI Path",cs.length?"Your AI paths":"Create your first AI path","Ask AI to build a structured course from any topic. Progress on AI paths is saved separately from the Built-in path. Switch back any time with the button at the bottom of the sidebar.")
   +(cs.length?`<div class="btn-row" style="justify-content:space-between;align-items:center;margin-bottom:12px"><h3 style="margin:0">Your paths</h3>${btn(open?"✕ Close":"＋ New path",()=>{U.knew=!U.knew;render()},"btn-sm")}</div>`:"")
   +(open?panel:"")
@@ -2495,7 +2497,7 @@ const KINDS={
 };
 async function genItem(kind,lv,topic,cb){const K=KINDS[kind];let err="";
   for(let a=1;a<=3;a++){cb&&cb(a===1?"AI is writing…":"Fixing the result (attempt "+a+" of 3)…");
-    let d;try{d=await aiJson("You are an experienced English teacher writing practice material for Indonesian learners. Reply with a single valid JSON object only.",K.prompt(lv,topic)+(err?"\nYour previous answer was rejected for: "+err+". Fix these problems and return the full JSON again.":""),10000)}catch(e){if(e.http||a===3)throw e;err="not complete valid JSON";continue}
+    let d;try{d=await aiGen("You are an experienced English teacher writing practice material for Indonesian learners. Reply with a single valid JSON object only.",K.prompt(lv,topic)+(err?"\nYour previous answer was rejected for: "+err+". Fix these problems and return the full JSON again.":""),10000)}catch(e){if(e.http||a===3)throw e;err="not complete valid JSON";continue}
     const v=K.val(d);
     if(!v.E.length){const item=Object.assign({id:"g"+Date.now().toString(36)+Math.random().toString(36).slice(2,5),lv,topic,date:today()},v.it);if(!K.nosave){G(kind).unshift(item);S.gen[kind]=G(kind).slice(0,40);save()}return item}
     err=v.E.slice(0,6).join("; ");if(a===3)throw new Error("The AI did not produce a valid result ("+err+"). Please try again.")}}
@@ -2817,7 +2819,7 @@ function ddPick(id,i,ev){ev&&ev.stopPropagation();const o=DDS[id];o.pick(o.items
 function ddDel(id,i,ev){ev&&ev.stopPropagation();const o=DDS[id];o.rm(o.items()[i]);save();ddAll();const e=document.getElementById("dd_"+id);e&&e.classList.add("open")}
 function ddAdd(id,ev){ev&&ev.stopPropagation();const inp=document.getElementById("dda_"+id),n=(inp.value||"").trim().replace(/^models\//,"");if(!n)return;DDS[id].add(n);DDS[id].pick(n);save();document.querySelectorAll(".dd.open").forEach(x=>x.classList.remove("open"));ddAll()}
 document.addEventListener("click",e=>{if(!e.target.closest(".dd"))document.querySelectorAll(".dd.open").forEach(x=>x.classList.remove("open"))});
-const modelPicker=()=>`<label style="display:block" class="mt-8">AI model used for generating</label>`+dd("g",{ph:"Choose a model",cur:()=>S.gmodel||S.model,items:modelList,addPh:"Add a model name…",rm:m=>{S.models=modelList().filter(x=>x!==m)},canRm:()=>modelList().length>1,add:n=>{const l=modelList();if(!l.includes(n))l.push(n);S.models=l},pick:m=>{S.gmodel=m;save()}});
+const modelPicker=()=>`<label style="display:block" class="mt-8">AI model for generating new material only</label>`+dd("g",{ph:"Choose a model",cur:()=>S.gmodel||S.model,items:modelList,addPh:"Add a model name…",rm:m=>{S.models=modelList().filter(x=>x!==m)},canRm:()=>modelList().length>1,add:n=>{const l=modelList();if(!l.includes(n))l.push(n);S.models=l},pick:m=>{S.gmodel=m;save()}});
 const modelSetting=()=>dd("s",{ph:"Choose a model",cur:()=>S.model,items:modelList,addPh:"Add a model name…",rm:m=>{S.models=modelList().filter(x=>x!==m)},canRm:()=>modelList().length>1,add:n=>{const l=modelList();if(!l.includes(n))l.push(n);S.models=l},pick:m=>{S.model=m;save()}});
 
 /* ---- Achievements ---- */
