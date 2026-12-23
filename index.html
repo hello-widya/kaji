@@ -2046,7 +2046,7 @@ async function say(t,rate){
   stopVoice();const tok=VTOKEN,slow=!!rate&&rate<.8;
   if(aiVoiceOn()&&vs().scope!=="long"){const v=vs();
     try{vToast("Loading voice…");
-      const b=await ttsReq((slow?"Say slowly and clearly, with natural intonation: ":"Say in a warm, natural, relaxed conversational tone: ")+t,vcfg(v.a),v.a+"|"+(slow?"s":"n")+"|"+t);
+      const b=await ttsReq((slow?"Say slowly: ":"")+t,vcfg(v.a),"v2|"+v.a+"|"+(slow?"s":"n")+"|"+t);
       if(tok!==VTOKEN)return;vToast("");playBuf(b,tok);return}
     catch(e){if(tok!==VTOKEN)return;ttsWarn(e)}}
   browserSay([["A",t]],rate)}
@@ -2055,9 +2055,9 @@ async function playLines(lines,o){
   if(aiVoiceOn()){const v=vs(),two=new Set(lines.map(l=>l[0])).size>1;
     try{vToast("Loading voice…");let b;
       if(two){const P={A:"Maya",B:"Leo"},script=lines.map(l=>P[l[0]==="B"?"B":"A"]+": "+l[1]).join("\n");
-        b=await ttsReq("Read this conversation as two real people chatting naturally"+(slow?", slowly and clearly":"")+":\n"+script,{multiSpeakerVoiceConfig:{speakerVoiceConfigs:[{speaker:"Maya",voiceConfig:vcfg(v.a)},{speaker:"Leo",voiceConfig:vcfg(v.b)}]}},"m|"+v.a+v.b+(slow?"s":"n")+"|"+script)}
+        b=await ttsReq("TTS the following conversation between Maya and Leo"+(slow?" slowly":"")+":\n"+script,{multiSpeakerVoiceConfig:{speakerVoiceConfigs:[{speaker:"Maya",voiceConfig:vcfg(v.a)},{speaker:"Leo",voiceConfig:vcfg(v.b)}]}},"v2|m|"+v.a+v.b+(slow?"s":"n")+"|"+script)}
       else{const txt=lines.map(l=>l[1]).join(" ");
-        b=await ttsReq((slow?"Read slowly and clearly":"Read this aloud naturally, like a friendly person")+": "+txt,vcfg(v.a),v.a+"|p"+(slow?"s":"n")+"|"+txt)}
+        b=await ttsReq((slow?"Say slowly: ":"")+txt,vcfg(v.a),"v2|"+v.a+"|p"+(slow?"s":"n")+"|"+txt)}
       if(tok!==VTOKEN)return;vToast("");playBuf(b,tok);return}
     catch(e){if(tok!==VTOKEN)return;ttsWarn(e)}}
   browserSay(lines,slow?.7:null)}
@@ -2669,7 +2669,7 @@ function spSpeak(C,text){
 const spNorm=s=>String(s||"").toLowerCase().replace(/[^a-z0-9' ]+/g," ").replace(/\s+/g," ").trim();
 async function spSend(C,t){t=t.trim();if(!t||C.phase==="think")return;C.msgs.push({role:"user",text:t});C.draft="";C.phase="think";C.help=null;render();
   const hist=C.msgs.slice(-14).map(m=>(m.role==="user"?"Learner: ":"You: ")+m.text).join("\n");
-  const sys=`You are a warm, natural conversation partner helping an Indonesian learner (CEFR ${C.lv}) practise SPOKEN English in a phone-call style chat. ${C.sit} Stay in the role. The "reply" must be 1-2 short sentences in spoken style with contractions, react to what the learner said before asking anything, ask at most one question, no emojis, no lists, no stage directions. Match the level: very simple words for A1-A2, richer language for B2 and above. The learner's text comes from speech recognition, so ignore capitalization, punctuation and tiny recognition slips. Reply with one JSON object only.`;
+  const sys=`You are a warm, natural conversation partner helping an Indonesian learner (CEFR ${C.lv}) practise SPOKEN English in a phone-call style chat. ${C.sit} Act fully in character as a real person in this situation, never as a language teacher or assistant, and never mention practising or tutoring. Take the lead: move the scene forward yourself with questions, news or requests that fit your role, so the learner never has to prompt you. If the learner asks who you are or what is going on, answer in character. The "reply" must be 1-2 short sentences in spoken style with contractions, react to what the learner said before asking anything, ask at most one question, no emojis, no lists, no stage directions. Match the level: very simple words for A1-A2, richer language for B2 and above. The learner's text comes from speech recognition, so ignore capitalization, punctuation and tiny recognition slips. Reply with one JSON object only.`;
   const usr=`Conversation so far:\n${hist}\n\nReturn: {"reply":"your next spoken line","tip":${C.coach?`null or {"said":"EXACT words copied from the learner's last message that are wrong or unnatural","better":"how a natural speaker would say it","full":"the learner's WHOLE last message rewritten correctly","why":"one short reason in casual Indonesian"}. Give a tip only for a real grammar mistake or clearly unnatural phrasing. Most turns should be null.`:"null"}}`;
   try{const d=await aiJson(sys,usr,400);if(U.sp!==C||C.over)return;
     const rp=d&&typeof d.reply==="string"&&d.reply.trim();if(!rp)throw new Error("The tutor gave an empty answer. Try again.");
@@ -2677,10 +2677,14 @@ async function spSend(C,t){t=t.trim();if(!t||C.phase==="think")return;C.msgs.pus
     if(C.coach&&tp&&typeof tp.said==="string"&&typeof tp.better==="string"&&spNorm(tp.said)!==spNorm(tp.better)&&spNorm(t).includes(spNorm(tp.said))){lm.tip={o:tp.said.trim(),c:tp.better.trim(),why:String(tp.why||"").trim(),f:typeof tp.full==="string"?tp.full.trim():""};C.tips.push(lm.tip);track({t:"x",s:lm.tip.o,a:lm.tip.c,w:lm.tip.why},false,{k:"sp"+hash(spNorm(lm.tip.o)+"|"+spNorm(lm.tip.c)),src:"Speaking"})}
     C.msgs.push({role:"model",text:rp.trim()});spSpeak(C,rp.trim())}
   catch(e){if(U.sp!==C)return;C.msgs.pop();C.err="ai";C.errMsg=e.message;C.phase="idle";C.hands=false;render()}}
-function spStart(name,lv,coach,voice){if(!S.key)return;const sc=spScn(name);
+async function spDef(name,lv){S.scnDef=S.scnDef||{};const k=name+"|"+lv;if(S.scnDef[k])return S.scnDef[k];
+  try{const d=await aiJson("You design realistic role-play scenes for English speaking practice. Reply with one JSON object only.",`The learner wants to practise this situation: "${name}". You will act as a real person in that situation (never as a teacher). Learner level: ${lv}.\nReturn {"role":"who you are, with a first name, e.g. Ms. Carter, the hiring manager","situation":"2-3 sentences: where and why you are talking and how you behave, in second person (You are ...)","open":"your first spoken line, in character, 1-2 short simple sentences at ${lv} level, that starts the scene directly (a real greeting plus a first question or remark; never 'let's get started' and never mention practising)"}`,1200);
+    const r={sit:"You are "+String(d.role||"a real person in this situation")+". "+String(d.situation||"").trim(),open:String(d.open||"").trim()};if(r.open.length<3)throw 0;S.scnDef[k]=r;save();return r}catch(e){return null}}
+async function spStart(name,lv,coach,voice){if(!S.key)return;let sc=spScn(name);
+  if(!SCN.find(s=>s[0]===name)){const d=await spDef(name,lv);if(d)sc=[name,"💬",d.sit,d.open,[]]}
   try{vctx().resume()}catch(e){}
   const C=U.sp={name,sit:sc[2],lv,coach,voice,hands:!!SR&&voice,msgs:[{role:"model",text:sc[3]}],tips:[],t0:Date.now(),phase:"idle",interim:"",typing:!SR};
-  clearInterval(SPI);SPI=setInterval(()=>{if(U.sp===C&&!C.over)spUpd()},1000);spSpeak(C,sc[3])}
+  clearInterval(SPI);SPI=setInterval(()=>{if(U.sp===C&&!C.over)spUpd()},1000);spSpeak(C,sc[3]);render()}
 async function spEnd(C){C.over=true;spStop();stopVoice();C.mins=spMin(C);const turns=C.msgs.filter(m=>m.role==="user").length;C.sum=null;C.sumBusy=turns>=2;render();
   const rec={date:today(),name:C.name,lv:C.lv,mins:C.mins,turns,tips:C.tips.length,words:spWords(C),msgs:C.msgs.slice(0,60).map(m=>({role:m.role,text:String(m.text).slice(0,400),tip:m.tip||undefined}))};
   S.calls=S.calls||[];S.calls.unshift(rec);S.calls=S.calls.slice(0,80);S.calls.forEach((c,i)=>{if(i>=30)delete c.msgs});save();
@@ -2742,7 +2746,7 @@ function speakingView(){
    <div><div class="fb-l">Level</div>${dd("sl",{ph:"Level",cur:()=>lv,items:()=>["A1","A2","B1","B2","C1"],pick:m=>{U.slv=m;S.plv=m;save();setTimeout(render,0)}})}</div></div>
    <label class="mt-14" style="display:flex;gap:8px;align-items:center;font-size:.85rem"><input type="checkbox" ${U.coach?"checked":""} ${act(()=>{U.coach=!U.coach;S.coach=U.coach;save()})}> <span><b>Coach me</b>: small tips under your sentences, saved to Mistake Book</span></label>
    <label class="mt-8" style="display:flex;gap:8px;align-items:center;font-size:.85rem"><input type="checkbox" ${U.vc?"checked":""} ${act(()=>{U.vc=!U.vc;S.vc=U.vc;save()})}> <span>Tutor speaks aloud</span></label>
-   <div class="mt-14">${btn("📞 Start call",()=>{if(!S.key)return alert("Add your Gemini API key in Settings first.");spStart(U.scn,U.slv,U.coach,U.vc);render()},"btn-primary")}</div>
+   <div class="mt-14">${btn(U.spBusy?"⏳ Setting the scene…":"📞 Start call",()=>{if(!S.key)return alert("Add your Gemini API key in Settings first.");U.spBusy=1;render();spStart(U.scn,U.slv,U.coach,U.vc).finally(()=>{U.spBusy=0;render()})},"btn-primary")}</div>
    ${SR?"":'<p class="muted mt-8">Voice input needs Chrome (or an installed Chrome app). You can still type your replies.</p>'}`)
   +`<div id="spPh">${spPh(nm)}</div>`}
 const spPh=n=>{const p=spScn(n)[4];return p.length?card(`<h3>Warm-up phrases</h3><p class="muted">Tap 🔊 to hear them, then try to use them in the call.</p>`+p.map(x=>`<div class="fb-fix" style="display:flex;gap:8px;align-items:center;margin-top:6px"><span style="flex:1">${esc(x)}</span>${spk(x)}</div>`).join("")):""};
