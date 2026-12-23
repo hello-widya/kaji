@@ -554,6 +554,11 @@ label{font-size:.78rem}textarea,input[type=text]{font-size:.92rem}
 .fullfix{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:6px 0 10px}
 .fullfix span{display:block;font-size:.68rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
 .fullfix b{font-size:.95rem;line-height:1.45}
+.dfl{font-size:.95rem;line-height:1.7;margin:4px 0 10px;padding:9px 11px;border-radius:12px;background:var(--surface)}
+.dfl del.dx{color:#b3402b;text-decoration:line-through;text-decoration-thickness:2px}
+.dfl ins.dy{color:#2f7a3d;font-weight:700;text-decoration:none;background:rgba(80,160,90,.14);border-radius:5px;padding:0 3px}
+textarea{width:100%;line-height:1.45}
+#rpi,#spIn{flex:1;min-height:52px}
 
   </style>
 </head>
@@ -1572,12 +1577,13 @@ function question(q,id,onAns,opt){
       +(r?"":`<div style="margin-top:22px;padding-top:14px;border-top:1px solid var(--border);display:flex;gap:10px;align-items:center"><button class="btn ${full?"btn-primary":""}" style="flex:1;min-height:52px;font-size:1.05rem;${full?"":"opacity:.45"}" ${full?act(check):"disabled"}>✓ Check answer</button><button class="btn btn-sm" ${act(()=>{pk.length=0;render()})}>Reset</button></div>`)}
   else{const words=null;
     const check=()=>{const v=$("#in_"+id).value.trim();if(!v)return;const keys=String(q.a).split("|");const full=q.t==="f"?keys.map(k=>q.q.replace(/\s*\([^)]*\)\s*$/,"").replace(/_{3,}/,k)):[];const cm=q.t==="d"?(s=>norm(s).replace(/\b(hey|hello)\b/g,"hi").replace(/\bokay\b/g,"ok")):norm;done(keys.concat(full).some(k=>cm(k)===cm(v)),v)};
-    body=(q.t==="d"?`<div class="btn-row mb-12">${window.speechSynthesis?spk(q.a):`<span class="muted">Speech is unavailable. Copy the sentence: ${esc(q.a)}</span>`}</div>`:"")+(words?`<p class="muted">${words.map(esc).join(" / ")}</p>`:"")+(String(q.s||q.q||q.a).length>90?`<textarea id="in_${id}" rows="4" autocomplete="off" autocapitalize="off" spellcheck="false" ${r?"disabled":`onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();ACT[${ACT.push(check)-1}]()}"`} placeholder="Your answer">${esc(r?r.val:"")}</textarea>`:`<input type="text" id="in_${id}" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(r?r.val:"")}" ${r?"disabled":`onkeydown="if(event.key==='Enter')ACT[${ACT.push(check)-1}]()"`} placeholder="Your answer">`)+(r?"":`<div class="mt-8">${btn("Check",check,"btn-sm")}</div>`)}
+    body=(q.t==="d"?`<div class="btn-row mb-12">${window.speechSynthesis?spk(q.a):`<span class="muted">Speech is unavailable. Copy the sentence: ${esc(q.a)}</span>`}</div>`:"")+(words?`<p class="muted">${words.map(esc).join(" / ")}</p>`:"")+(q.t!=="f"?`<textarea id="in_${id}" rows="${Math.max(2,Math.min(6,Math.ceil(String(q.a).split("|")[0].length/30)+(q.t==="x"?1:0)))}" autocomplete="off" autocapitalize="off" spellcheck="false" ${r?"disabled":`onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();ACT[${ACT.push(check)-1}]()}"`} placeholder="Your answer">${esc(r?r.val:"")}</textarea>`:`<input type="text" id="in_${id}" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(r?r.val:"")}" ${r?"disabled":`onkeydown="if(event.key==='Enter')ACT[${ACT.push(check)-1}]()"`} placeholder="Your answer">`)+(r?"":`<div class="mt-8">${btn("Check",check,"btn-sm")}</div>`)}
+  const df=(r&&!r.ok&&(q.t==="t"||q.t==="x"||q.t==="d"))?diffBlock(r.val,key,r.fb):null;
   const same=r&&!r.ok&&!r.chk&&!r.pend&&!S.key&&(q.t==="t"||q.t==="x")?btn("I meant the same",()=>{r.ok=true;learnVar(q,opt,r.val);redeem(q,opt);render()},"btn-sm"):"";
   const askai=r&&!r.ok&&!r.chk&&!r.fb&&(q.t==="t"||q.t==="x"||q.t==="f")&&S.key?btn("✨ Check my answer with AI",()=>judgeAnswer(q,r,opt),"btn-sm"):"";
   const fbx=r&&(r.chk?`<div class="muted mt-8">⏳ AI is checking your answer…</div>`:r.fb?`<div class="fb-box mt-8"><div class="fb-l">AI note</div><div style="white-space:pre-wrap">${esc(r.fb)}</div></div>`:r.msg?`<div class="muted mt-8">${esc(r.msg)}</div>`:"");
-  const res=!r?"":r.ok?`<div class="mt-8"><span class="badge badge-success">Correct</span> <span class="muted">${esc(r.fb?"":q.w||"")}</span></div>${fbx}`:`<div class="ans-box mt-8"><div class="ans-l">Correct answer</div><div><b>${esc(key)}</b></div>${!r.ok&&r.fb?`<div class="ans-l" style="margin-top:12px">What to fix in your answer</div><div style="white-space:pre-wrap">${esc(r.fb)}</div>`:""}</div>${r.chk||(!r.fb&&r.msg)?fbx:""}${q.w&&!r.fb?`<div class="muted mt-8">${esc(q.w)}</div>`:""}${same||askai?`<div class="btn-row mt-8">${same}${askai}</div>`:""}`;
-  const ctxH=q.c?`<details style="margin:8px 0 16px"${ownX?" open":""}><summary class="muted" style="cursor:pointer;padding:8px 0">📄 ${ownX?"Context: your full text":"Show the text this question is about"}</summary><div class="sentence-block mt-8" style="white-space:pre-wrap">${esc(q.c)}</div></details>`:"";
+  const res=!r?"":r.ok?`<div class="mt-8"><span class="badge badge-success">Correct</span> <span class="muted">${esc(r.fb?"":q.w||"")}</span></div>${fbx}`:`<div class="ans-box mt-8"><div class="ans-l">Correct answer</div><div><b>${esc(key)}</b></div>${!r.ok&&(r.fb||df)?`<div class="ans-l" style="margin-top:12px">What to fix in your answer</div>${df&&df.html?`<div class="dfl">${df.html}</div>`:""}<div style="white-space:pre-wrap">${esc([r.fb,df&&df.extra].filter(Boolean).join("\n"))}</div>`:""}</div>${r.chk||(!r.fb&&r.msg)?fbx:""}${q.w&&!r.fb?`<div class="muted mt-8">${esc(q.w)}</div>`:""}${same||askai?`<div class="btn-row mt-8">${same}${askai}</div>`:""}`;
+  const ctxH=q.c?`<details style="margin:8px 0 16px"${ownX?" open":""}><summary class="muted" style="cursor:pointer;padding:8px 0">📄 ${ownX?"Context: your full text":"Show the text this question is about"}</summary><div class="sentence-block mt-8" style="white-space:pre-wrap">${ctxFmt(q.c)}</div></details>`:"";
   return `<div class="sentence-block">${q._old?`<span class="badge">🔁 From earlier · ${esc(q._lbl||"")}</span> `:""}<h3>${esc(text)}</h3>${ownX&&!q.c?`<div class="muted" style="margin:-4px 0 8px;font-size:.82rem">The full text was not saved for this older item.</div>`:""}${ctxH}${body}${res}</div>`}
 
 /* ---- reading & listening ---- */
@@ -2267,6 +2273,19 @@ const lemma=w=>{w=String(w).trim();let x=w;if(/ies$/.test(w))x=w.slice(0,-3)+"y"
 function fixFill(q){const m=String(q.q).match(/\s*\(([^)]*)\)\s*$/);if(!m)return q;const h=m[1].trim(),keys=String(q.a).split("|").map(norm);let nh=h;
   if(/;;|\|/.test(h))nh="";else if(keys.includes(norm(h))){const b=lemma(h);nh=norm(b)!==norm(h)?b:""}
   if(nh===h)return q;const base=String(q.q).slice(0,m.index);return Object.assign({},q,{q:base+(nh?" ("+nh+")":"")})}
+function wdiff(a,b){const X=String(a).trim().split(/\s+/).filter(Boolean),Y=String(b).trim().split(/\s+/).filter(Boolean),nx=X.map(w=>norm(w)),ny=Y.map(w=>norm(w));
+  const n=X.length,m=Y.length,D=Array.from({length:n+1},()=>new Array(m+1).fill(0));
+  for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)D[i][j]=nx[i]===ny[j]?D[i+1][j+1]+1:Math.max(D[i+1][j],D[i][j+1]);
+  const segs=[];let i=0,j=0,cur=null;const flush=()=>{if(cur){segs.push(cur);cur=null}};
+  while(i<n||j<m){if(i<n&&j<m&&nx[i]===ny[j]){flush();segs.push({t:"eq",x:[X[i]],y:[Y[j]]});i++;j++}
+    else{cur=cur||{t:"chg",x:[],y:[]};if(j<m&&(i>=n||D[i][j+1]>=D[i+1][j])){cur.y.push(Y[j]);j++}else{cur.x.push(X[i]);i++}}}
+  flush();return segs.filter(s=>!(s.t==="chg"&&!norm(s.x.join(" "))&&!norm(s.y.join(" "))))}
+function diffBlock(val,key,fb){const segs=wdiff(val,key),ch=segs.filter(s=>s.t==="chg");if(!ch.length)return"";
+  const html=segs.map(s=>s.t==="eq"?esc(s.x[0]):(s.x.length?`<del class="dx">${esc(s.x.join(" "))}</del>`:"")+(s.y.length?` <ins class="dy">${esc(s.y.join(" "))}</ins>`:"")).join(" ");
+  const f=norm(fb||"");const miss=ch.filter(s=>{const a=norm(s.x.join(" ")),b=norm(s.y.join(" "));return !((a&&f.includes(a))||(b&&f.includes(b)))});
+  const extra=miss.map(s=>`✗ ${s.x.length?'"'+s.x.join(" ")+'"':"(missing)"} → ✓ ${s.y.length?'"'+s.y.join(" ")+'"':"(remove)"}`).join("\n");
+  return {html,extra}}
+const ctxFmt=c=>{const s=String(c),i=s.indexOf("\n");return i>0&&i<120?"<b>"+esc(s.slice(0,i))+"</b>\n"+esc(s.slice(i+1)):esc(s)};
 const qScroll=()=>setTimeout(()=>{const e=document.querySelector(".qprog");if(e)scrollTo({top:Math.max(0,e.getBoundingClientRect().top+scrollY-64)})},40);
 function playCtl(id,lines,cls){const on=window.PL&&PL.id===id&&PL.tok===VTOKEN;return btn(on?"■ Stop":"▶ Play all",()=>{if(on){stopVoice();render();return}if(!window.speechSynthesis&&!aiVoiceOn())return noSpeech();window.vDone=()=>{if(window.PL&&PL.id===id){window.PL=null;render()}};playLines(lines);window.PL={id,tok:VTOKEN};render()},cls||"btn-primary btn-sm")}
 const xin=fn=>`<span class="xin" ${act(fn)}>‹ Exit</span>`;
@@ -2312,7 +2331,7 @@ function step(){
         msgs.push({role:"model",text:reply})}
       catch(e){const i=msgs.indexOf(um);if(i>=0)msgs.splice(i,1);alert("AI failed: "+e.message)}mine.busy=0;if(V==="step"&&U===mine)render()};
     body=card(`<h3>Scenario</h3><p>${esc(rp.scene)}</p><p class="muted">You're talking with: ${esc(rp.role)}. Reply at least 5 times and use at least 2 target phrases. Start a message with HELP: if you get stuck (AI answers in Indonesian).</p><div>${used.map(x=>`<span class="badge ${x[1]?"badge-success":"badge-warn"}">${x[1]?"✓":"○"} ${esc(x[0])}</span>`).join(" ")}</div>`)
-      +(S.key?card(`<div class="chat-box" id="chat">${msgs.map(x=>{const main=x.text.split("✏️")[0],f=x.fx;return `<div class="msg ${x.role==="user"?"msg-user":"msg-ai"}">${esc(main)}${f&&f.c?`<div class="msg-feedback">✏️ <b>${esc(f.c)}</b>${f.w?`<br><span>${esc(f.w)}</span>`:""}</div>`:f&&f.ok?`<div class="msg-feedback ok">✓ Sounds natural</div>`:""}${x.role==="model"?" "+btn("🔊",()=>say(main),"btn-sm"):""}</div>`}).join("")}${U.busy?'<div class="msg msg-ai">…</div>':""}</div><input type="text" id="rpi" placeholder="Reply in English" onkeydown="if(event.key==='Enter')ACT[${ACT.push(send)-1}]()"><div class="btn-row mt-8">${btn("Send",send,"btn-primary")}<span class="muted">${users.length} replies · ${nu}/${rp.targets.length} target phrases used</span></div>`):noKey())
+      +(S.key?card(`<div class="chat-box" id="chat">${msgs.map(x=>{const main=x.text.split("✏️")[0],f=x.fx;return `<div class="msg ${x.role==="user"?"msg-user":"msg-ai"}">${esc(main)}${f&&f.c?`<div class="msg-feedback">✏️ <b>${esc(f.c)}</b>${f.w?`<br><span>${esc(f.w)}</span>`:""}</div>`:f&&f.ok?`<div class="msg-feedback ok">✓ Sounds natural</div>`:""}${x.role==="model"?" "+btn("🔊",()=>say(main),"btn-sm"):""}</div>`}).join("")}${U.busy?'<div class="msg msg-ai">…</div>':""}</div><textarea id="rpi" rows="2" placeholder="Reply in English" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();ACT[${ACT.push(send)-1}]()}"></textarea><div class="btn-row mt-8">${btn("Send",send,"btn-primary")}<span class="muted">${users.length} replies · ${nu}/${rp.targets.length} target phrases used</span></div>`):noKey())
       +(ok?card(`<b>Scenario complete ✅</b><div class="mt-8">${btn(last?"Done ✓":"Next ▶",()=>finishStep(1),"btn-primary")}</div>`):"")}
   else if(k==="rev")body=qs("Final check: mixed questions");
   return head+body}
@@ -2435,6 +2454,7 @@ Write ONE complete module as a JSON object with exactly these keys:
 "roleplay":{"scene":"English: the situation","role":"who the AI partner plays","opening":"the AI partner's first line in English","targets":["3 to 5 short target phrases of this module, written with ... for the open part, for example I'd like to..."]},
 "write":{"prompt":"Indonesian instruction for a 4-6 sentence free writing task connected to the module","min":30,"checks":[{"pattern":"JavaScript regex source, case-insensitive, no slashes, that matches the target grammar","label":"short Indonesian label","min":1}],"example":"a model answer that satisfies every check"}}
 Rules:
+- Vocabulary pairs: every English word must be real and correctly spelled, and its Indonesian meaning must be exact. Check each pair twice.
 - FILL rules: the learner must THINK, not copy. If a hint in parentheses is used, it is only the BASE (dictionary) form of the missing word, for example "I ___ to school yesterday. (go)" with answer "went"; the hint must NEVER be the answer itself and never contain ;; or |. Make the blank need a real decision: change the verb form (tense, he/she/it, negative, -ing), choose an auxiliary or two-word form (for example "have been", "don't"), or pick a preposition, article or connector from context. Use no hint at all in at least 3 of the 8 items, and keep those answerable from context. Use ;; only between accepted answers in the second field.
 - Natural, current, everyday English at the right level. No business or client-meeting themes unless the topic asks for them.
 - Indonesian must be natural and casual (aku, kamu), not stiff.
@@ -2500,7 +2520,7 @@ const KINDS={
   prompt:(lv,t)=>gBase(lv,t)+`Write a 10-question quiz on the topic that checks real use of English at this level (vocabulary in context, grammar, natural phrasing). Mix the types.\nReturn: {"title":"English title","questions":[ ... exactly 10 items, each one of: ${MIXFMT}]}`,
   val:d=>{const E=[],it={};if(!d||typeof d!=="object")return{E:["not an object"]};it.title=sOK(d.title)?T1(d.title):"Quiz";it.q=vMixed(d.questions,8,12,"questions",E);return{E,it}}},
  words:{label:"Vocabulary",ph:"For example: things at a night market",min:4,nosave:1,
-  prompt:(lv,t)=>gBase(lv,t)+`Give 10 useful words or short phrases for this topic that fit the level (not too basic, not rare), each with a natural example sentence.\nReturn: {"words":[["English word or phrase","Indonesian meaning","example sentence (6-12 words)"], ... exactly 10]}`,
+  prompt:(lv,t)=>gBase(lv,t)+`Give 10 useful words or short phrases for this topic that fit the level (not too basic, not rare), each with a natural example sentence. Each English item must be a real, correctly spelled English word or phrase, and the Indonesian must be its exact meaning (check every pair twice).\nReturn: {"words":[["English word or phrase","Indonesian meaning","example sentence (6-12 words)"], ... exactly 10]}`,
   val:d=>{const E=[],it={};if(!d||typeof d!=="object")return{E:["not an object"]};it.words=vArr(d.words,8,12,"words",E).filter(x=>Array.isArray(x)&&sOK(x[0])&&sOK(x[1])&&sOK(x[2])).map(x=>[T1(x[0]),T1(x[1]),T1(x[2])]);if(it.words.length<8)E.push("words need 3 texts each");return{E,it}}}
 };
 async function genItem(kind,lv,topic,cb){const K=KINDS[kind];let err="";
@@ -2561,7 +2581,7 @@ const AIV={
   return card(`${cb()}<span class="badge badge-primary">${g.lv}</span><h2 class="mt-8">${esc(g.title)}</h2><p class="muted">${g.q.length} questions · topic: ${esc(g.topic)}</p>`)+gQuestions(g,"Questions",6)},
  vocab(){const tab=U.gbusy?"add":(U.vtab||"rev");
   const tabs=`<div class="tabs">${[["rev","Review"],["add","Add words"]].map(([k,l])=>`<button class="${tab===k?"on":""}" ${act(()=>{U.vtab=k;render();scrollTo(0,0)})}>${l}</button>`).join("")}</div>`;
-  if(tab==="rev")return tabs+_v.vocab();
+  if(tab==="rev")return `<h1 class="pg">Vocab & SRS</h1>`+tabs+vocabReview();
   return `<h1 class="pg">Vocab & SRS</h1>`+tabs+`<p class="muted" style="margin:0 0 10px">AI picks useful words for your topic and level. They are added straight to your review cards.</p>`+genPanel("words",(it,u)=>{addWords(it.words);u.gmsg2=it.words.length+" words added: "+it.words.map(w=>w[0]).join(", ")})+(U.gmsg2?card(`<b>${esc(U.gmsg2)}</b>`):"")}
 };
 
@@ -2592,9 +2612,33 @@ const BIV={
   const find=(U.q||"").toLowerCase(),list=LESSONS.filter(x=>(x.t+" "+x.g).toLowerCase().includes(find));
   return `<h1 class="pg">Grammar</h1><p class="muted" style="margin:0 0 10px">${LESSONS.length} lessons. Search a topic, read, then practice.</p><input type="text" id="gq" value="${esc(U.q||"")}" placeholder="Search: past, article, preposition..." onchange="U.q=this.value;render()" style="margin-bottom:12px">`+["A1","A2","B1","B2"].map(lv=>{const a=list.filter(x=>x.lv===lv);return a.length?`<div class="eyebrow" style="margin:10px 2px 6px">${lv}</div>`+bList(a.map(x=>({id:x.id,t:x.t,s:x.g})),id=>{U={id,q:U.q};render();scrollTo(0,0)}):""}).join("")}
 };
-const _bs=VIEWS.shadowing,_bv=VIEWS.vocab;
+const _bs=VIEWS.shadowing,_bv=VIEWS.vocab;BIV.vocab=()=>`<h1 class="pg">Vocab & SRS</h1>`+vocabReview()+(WORDS.filter(w=>!S.cards[w[0]]).length?"":"");
 const _ex2=VIEWS.exam;VIEWS.exam=()=>{if(!U.qs)return _ex2();const n=U.qs.length;
   return wiz(U.qs,"Level "+S.level+" quiz","e",()=>`<div class="stat-val">${Math.round(U.ok/n*100)}%</div><p class="muted">${U.ok} of ${n} correct. Wrong answers are in your Mistake Book.</p><div class="mt-8">${btn("New quiz",()=>{U={};render()},"btn-primary")}</div>`,ok=>{if(ok)U.ok++},`<span class="cback" ${act(()=>{U={};render()})}>‹‹</span>`)};
+
+/* ---- Vocab review: clearer SRS, fix / delete / AI-check a card ---- */
+const VIV=[1,1,3,7,14,30];
+function vocabReview(){const q=due(),k=q[0],c=k&&S.cards[k],left=WORDS.filter(w=>!S.cards[w[0]]),total=Object.keys(S.cards).length;
+  const dayTxt=d=>d===1?"tomorrow":"in "+d+" days";
+  const rate=lvl=>{const old=c.box;c.box=lvl===0?0:Math.min(c.box+lvl,5);const d=lvl===0?1:VIV[c.box];const dt=new Date();dt.setDate(dt.getDate()+d);c.due=dt.getFullYear()+"-"+String(dt.getMonth()+1).padStart(2,"0")+"-"+String(dt.getDate()).padStart(2,"0");save();U={vmsg:`"${k}" comes back ${dayTxt(d)}.`};render()};
+  const del=()=>uiConfirm('Delete the card "'+k+'"?',()=>{delete S.cards[k];save();U={vmsg:"Card deleted."};render()});
+  const saveEdit=()=>{const en=$("#ve_en").value.trim(),id=$("#ve_id").value.trim(),ex=$("#ve_ex").value.trim();if(!en||!id)return;const o=S.cards[k];delete S.cards[k];S.cards[en]=Object.assign({},o,{id,ex});save();U={vmsg:"Card updated."};render()};
+  const aiCheck=async()=>{const mine=U;mine.vbusy=1;render();
+    try{const d=await aiJson("You are a careful English-Indonesian dictionary. Reply with one JSON object only.",`Flashcard: Indonesian "${c.id}" is paired with English "${k}". Example: "${c.ex||""}".\nIs "${k}" a real, correctly spelled English word or phrase whose meaning is exactly "${c.id}"? Return {"ok":true or false,"en":"the best English word or phrase (A2-B1) for the Indonesian meaning","id":"short exact Indonesian meaning of en","ex":"one short natural English example sentence using en"}`,900);
+      if(d&&d.ok===true){mine.vmsg='AI says "'+k+'" = "'+c.id+'" is correct.'}
+      else if(d&&d.en&&d.id){const o=S.cards[k];delete S.cards[k];S.cards[String(d.en).trim()]=Object.assign({},o,{id:String(d.id).trim(),ex:String(d.ex||"").trim()});save();mine.vmsg='Fixed by AI: "'+d.id+'" = "'+d.en+'".'}
+      else mine.vmsg="AI could not decide. You can edit the card yourself."}
+    catch(e){mine.vmsg="AI check failed: "+e.message}mine.vbusy=0;if(U===mine)render()};
+  const head=`<p class="muted" style="margin:0 0 10px"><b>${q.length}</b> due today · ${total} cards saved · ${left.length} words not added yet</p>`;
+  const how=`<details class="mt-8"><summary class="muted">How does review work?</summary><p class="muted">Cards are shown with the Indonesian meaning. Say the English word, flip, then rate yourself. <b>Got it</b> moves the card to the next step and it comes back after 1, 3, 7, 14, then 30 days. <b>Easy</b> skips one step ahead. <b>Forgot</b> sends it back to the start and you see it again tomorrow. So a card you know still returns soon at first, then less and less often. That is how it moves into long-term memory.</p></details>`;
+  const msg=U.vmsg?`<div class="fb-box" style="margin-bottom:10px">${esc(U.vmsg)}</div>`:"";
+  if(!k)return head+msg+card("<b>No cards due.</b><p class=\"muted\">Come back tomorrow, or add new words in the Add words tab.</p>"+(left.length?`<div class="mt-8">${btn("+ Add 10 ready-made words",()=>{left.slice(0,10).forEach(w=>addCard(w[0],w[1],w[2]));save();render()},"btn-sm")}</div>`:"")+how);
+  const box=c.box,nx=Math.min(box+1,5),ez=Math.min(box+2,5);
+  const front=`<div class="flashcard" ${act(()=>{U.flip=!U.flip;render()})}><div class="fc-word">${U.flip?esc(k):esc(c.id)}</div>${U.flip?`<div class="fc-ex">${esc(c.ex)}</div>`:`<div class="fc-sub">Say it in English, then tap</div>`}</div>`;
+  const rateRow=U.flip?`<div class="btn-row">${spk(k)}${btn("Forgot",()=>rate(0),"btn-danger btn-sm")}${btn("Got it",()=>rate(1),"btn-success btn-sm")}${btn("Easy",()=>rate(2),"btn-sm")}</div><p class="muted" style="margin:6px 0 0;font-size:.78rem">Got it: back ${dayTxt(VIV[nx])} · Easy: ${dayTxt(VIV[ez])} · Forgot: tomorrow</p>`:"";
+  const edit=U.vedit?`<div class="mt-14"><div class="fb-l">English</div><input type="text" id="ve_en" value="${esc(k)}"><div class="fb-l mt-8">Indonesian meaning</div><input type="text" id="ve_id" value="${esc(c.id)}"><div class="fb-l mt-8">Example</div><input type="text" id="ve_ex" value="${esc(c.ex||"")}"><div class="btn-row mt-8">${btn("Save",saveEdit,"btn-primary btn-sm")}${btn("Cancel",()=>{U.vedit=0;render()},"btn-sm")}</div></div>`:"";
+  const tools=U.flip&&!U.vedit?`<div class="btn-row mt-14" style="gap:6px">${S.key?btn(U.vbusy?"⏳ Checking…":"✨ Is this card correct?",aiCheck,"btn-sm"):""}${btn("Edit",()=>{U.vedit=1;render()},"btn-sm")}${btn("Delete",del,"btn-sm")}</div>`:"";
+  return head+msg+card(front+rateRow+tools+edit)+how+(left.length?`<div class="mt-14">${btn("+ Add 10 ready-made words",()=>{left.slice(0,10).forEach(w=>addCard(w[0],w[1],w[2]));save();render()},"btn-sm")}</div>`:"")}
 const _v={};["reading","listening","shadowing","grammar","vocab"].forEach(k=>{_v[k]=VIEWS[k];VIEWS[k]=()=>S.mode==="ai"?AIV[k]():(BIV[k]?BIV[k]():_v[k]())});
 const _ex=VIEWS.exam;VIEWS.exam=()=>S.mode==="ai"?AIV.quiz():_ex();
 
@@ -2709,7 +2753,7 @@ function spCall(C){
    ${SR?"":'<p class="muted" style="text-align:center">This browser has no speech recognition. Use Chrome for voice, or type your answers.</p>'}
    ${C.noMic?'<p style="color:var(--danger);text-align:center">Microphone is blocked. Allow it in your browser site settings, or type instead.</p>':""}
    ${C.err==="ai"?`<p style="color:var(--danger);text-align:center">${esc(C.errMsg||"AI failed")} · ${esc("say or type it again")}</p>`:""}
-   ${C.typing?`<div class="btn-row mt-8" style="flex-wrap:nowrap"><input type="text" id="spIn" value="${esc(C.draft||"")}" placeholder="Type your reply…" oninput="U.sp.draft=this.value" onkeydown="if(event.key==='Enter'){event.preventDefault();spTypeSend()}"><button class="btn btn-primary" onclick="spTypeSend()">Send</button></div>`:""}
+   ${C.typing?`<div class="btn-row mt-8" style="flex-wrap:nowrap"><textarea id="spIn" rows="2" placeholder="Type your reply…" oninput="U.sp.draft=this.value" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();spTypeSend()}">${esc(C.draft||"")}</textarea><button class="btn btn-primary" onclick="spTypeSend()">Send</button></div>`:""}
    ${C.help&&C.help.length?`<div class="mt-8"><div class="fb-l">You could say</div>${C.help.map(h=>`<div class="fb-fix" style="display:flex;gap:8px;align-items:center"><span style="flex:1">${esc(h)}</span>${spk(h)}${btn("Use",()=>spSend(C,h),"btn-sm btn-primary")}</div>`).join("")}</div>`:""}
    <div class="btn-row mt-8" style="justify-content:space-between"><label style="display:flex;gap:6px;align-items:center"><input type="checkbox" ${C.voice?"checked":""} ${act(()=>{C.voice=!C.voice;if(!C.voice)stopVoice();render()})}> Tutor speaks aloud</label>${btn("End call",()=>spEnd(C),"btn-danger btn-sm")}</div></div>
   `+card(`<h3>Transcript</h3><div class="chat-box" id="chat">${spBubbles(C)}</div>`)}
