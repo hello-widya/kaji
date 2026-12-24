@@ -600,6 +600,8 @@ h1.pg{font-size:1.2rem!important;margin:4px 0 10px!important}
 .rec-on{animation:recp 1.2s infinite}@keyframes recp{50%{opacity:.7}}
 .fb-nat{background:var(--t4)}.fb-box:not(.fb-nat){background:var(--t3)}.fb-fix{background:var(--t1)}
 
+.dhead{display:flex;align-items:flex-start;gap:8px;padding-right:38px;min-height:30px}.dhead .cback{margin:0;flex:none}.dmeta{font-size:.78rem;line-height:1.4;overflow-wrap:anywhere;min-width:0;padding-top:2px}.dhead .btn-row{margin:0}
+
   </style>
 </head>
 <body>
@@ -2907,7 +2909,7 @@ function spSummary(C){const turns=C.msgs.filter(m=>m.role==="user").length;
 function spDetail(c,ci){const t=U.ctab||"s",tips=(c.msgs||[]).filter(m=>m.tip).map(m=>m.tip);
   const opts=[["s","Summary"],["t","Transcript"]].concat(tips.length?[["f","Fixes · "+tips.length]]:[]);const tt=opts.some(o=>o[0]===t)?t:"s";
   const sg=`<div class="seg">${opts.map(([k,l])=>`<button class="${tt===k?"on":""}" ${act(()=>{U.ctab=k;render();scrollTo(0,0)})}>${l}</button>`).join("")}</div>`;
-  const head=card(`<div class="vc-wrap">${kebab("cd",[["Delete call",()=>uiConfirm("Delete this call?",()=>{S.calls.splice(ci,1);save();U.cd=null;render()}),1]])}<span class="cback" ${act(()=>{U.cd=null;render();scrollTo(0,0)})}>‹‹</span><div class="btn-row"><span class="badge badge-primary">${c.lv}</span><span class="badge">${esc(c.date)}</span></div><h2 class="mt-8">${esc(c.name)}</h2><div class="mt-8">${sg}</div></div>`);
+  const head=card(`<div class="vc-wrap">${kebab("cd",[["Delete call",()=>uiConfirm("Delete this call?",()=>{S.calls.splice(ci,1);save();U.cd=null;render()}),1]])}<div class="dhead"><span class="cback" ${act(()=>{U.cd=null;render();scrollTo(0,0)})}>‹‹</span><div class="btn-row"><span class="badge badge-primary">${c.lv}</span><span class="badge">${esc(c.date)}</span></div></div><h2 class="mt-8">${esc(c.name)}</h2><div class="mt-8">${sg}</div></div>`);
   let body;
   if(tt==="s")body=`<div class="grid-2"><div class="tile t1"><b class="big2">${c.mins}</b><span class="muted">minutes</span></div><div class="tile t3"><b class="big2">${c.turns}</b><span class="muted">things you said</span></div><div class="tile t5"><b class="big2">${c.words||0}</b><span class="muted">English words</span></div><div class="tile t4"><b class="big2">${c.tips||0}</b><span class="muted">tips</span></div></div>`
     +(c.sum?card(`<h3>Coach notes</h3>${c.sum.good?`<p>👍 ${esc(c.sum.good)}</p>`:""}${(c.sum.next||[]).length?`<div class="fb-l mt-14">Try these next time</div>`+c.sum.next.map(x=>`<div class="fb-fix" style="display:flex;gap:8px;align-items:center"><span style="flex:1">${esc(x)}</span>${spk(x)}</div>`).join(""):""}${c.sum.focus?`<p class="mt-8">🎯 ${esc(c.sum.focus)}</p>`:""}`):"")
@@ -2986,7 +2988,7 @@ function wEntry(x,i){const T=WT[x.type||"diary"]||WT.diary,t=U.etab||"t";
   const has=!!(x.fb||x.nat),opts=[["t","Text"]].concat(has?[["f","Feedback"]]:[]).concat([["m","More"]]);const tt=opts.some(o=>o[0]===t)?t:"t";
   const sg=`<div class="seg">${opts.map(([k,l])=>`<button class="${tt===k?"on":""}" ${act(()=>{U.etab=k;render();scrollTo(0,0)})}>${l}</button>`).join("")}</div>`;
   const meta=`${dFmt(x.date)} · ${T.n}${x.mod?` · Module ${x.mod.n}${x.mod.lv?" · "+x.mod.lv:""}${x.mod.tp?" · "+esc(x.mod.tp):""}`:""} · ${x.words||wWords(x.text)} words`;
-  const head=card(`<div class="vc-wrap">${kebab("we",[["Delete entry",()=>uiConfirm("Delete this entry?",()=>{S.diary.splice(i,1);save();U.wopen=null;render()}),1]])}<span class="cback" ${act(()=>{U.wopen=null;render();scrollTo(0,0)})}>‹‹</span><div class="muted dsub" style="display:inline-block;vertical-align:middle">${meta}</div>${x.prompt?`<h3 class="mt-8">${esc(x.prompt)}</h3>`:""}<div class="mt-8">${sg}</div></div>`);
+  const head=card(`<div class="vc-wrap">${kebab("we",[["Delete entry",()=>uiConfirm("Delete this entry?",()=>{S.diary.splice(i,1);save();U.wopen=null;render()}),1]])}<div class="dhead"><span class="cback" ${act(()=>{U.wopen=null;render();scrollTo(0,0)})}>‹‹</span><div class="muted dmeta">${meta}</div></div></div>${x.prompt?`<h3 class="mt-8">${esc(x.prompt)}</h3>`:""}<div class="mt-8">${sg}</div></div>`);
   let body;
   if(tt==="t")body=card(`<p style="white-space:pre-wrap">${esc(x.text)}</p>`);
   else if(tt==="f")body=(x.fb?fbHtml(x.fbd||fbParse(x.fb),1):"")+(x.nat?`<div class="fb-box fb-nat mt-8"><div class="fb-l">More natural version</div><div style="white-space:pre-wrap">${esc(x.nat)}</div></div>`:"");
