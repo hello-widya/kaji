@@ -465,12 +465,12 @@ h1.pg,.hero h1{font-weight:900;letter-spacing:-.02em}h1.pg{font-size:2rem;margin
 /* dropdown */
 .dd{position:relative;width:100%}
 .dd-btn{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;border:2px solid var(--border);background:var(--surface);color:var(--text);font:inherit;font-weight:700;cursor:pointer;text-align:left}
-.dd-btn span{white-space:normal;overflow-wrap:anywhere;text-align:left}.dd-btn i{font-style:normal;transition:transform .15s;color:var(--muted)}
+.dd-btn span{white-space:normal;overflow-wrap:break-word;text-align:left}.dd-btn i{font-style:normal;transition:transform .15s;color:var(--muted)}
 .dd.open .dd-btn{border-color:var(--primary)}.dd.open .dd-btn i{transform:rotate(180deg)}
 .dd-menu{display:none;position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:60;background:var(--surface);border:2px solid var(--border);border-radius:16px;box-shadow:0 14px 40px rgba(40,22,12,.25);padding:6px;max-height:340px;overflow:auto}
 .dd.open .dd-menu{display:block}
 .dd-i{display:flex;align-items:center;border-radius:10px}.dd-i:hover{background:var(--surface-2)}.dd-i.on{background:var(--primary-soft)}
-.dd-t{flex:1;display:flex;gap:8px;padding:11px 10px;cursor:pointer;font-weight:600;word-break:break-all}.dd-t em{width:16px;font-style:normal;color:var(--success);font-weight:900}
+.dd-t{flex:1;display:flex;gap:8px;padding:11px 10px;cursor:pointer;font-weight:600;word-break:normal;overflow-wrap:break-word;min-width:0}.dd-t em{width:16px;font-style:normal;color:var(--success);font-weight:900}
 .dd-x{padding:6px 12px;cursor:pointer;color:var(--danger);font-size:1.2rem}
 .dd-add{display:flex;gap:6px;padding:8px 4px 4px;border-top:1px solid var(--border);margin-top:4px}.dd-add input{flex:1;padding:9px 10px;border-radius:10px}.dd-add button{border:0;border-radius:10px;padding:0 14px;background:var(--g1);color:#f6ecda;font-weight:800;cursor:pointer}
 select{appearance:none;-webkit-appearance:none;border:2px solid var(--border);border-radius:14px;padding:12px 38px 12px 14px;font-weight:700;background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%237b6757' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 14px center}
@@ -529,7 +529,7 @@ details summary{cursor:pointer;font-weight:700}
 .ei{display:inline-flex;width:1.15em;height:1.15em;vertical-align:-.2em;flex:none}.ei svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .ico .ei{width:26px;height:26px;color:#fff}.bt .ei{width:23px;height:23px}.avatar .ei{width:58px;height:58px;color:#f6ecda}.cbtn .ei{width:26px;height:26px}.cbtn.big .ei{width:32px;height:32px}
 .nav-item .ei{width:1.2em;height:1.2em;margin-right:2px}.cd s .ei{width:9px;height:9px;color:var(--i2)}.mnum .ei{width:18px;height:18px}.chip .ei,.btn .ei{margin-right:2px}
-.dsub{display:block;white-space:normal;overflow-wrap:anywhere}
+.dsub{display:block;white-space:normal;overflow-wrap:break-word}
 .row2{display:grid;grid-template-columns:1.5fr 1fr;gap:10px}.row2 .fb-l{margin-bottom:4px}
 .msg-feedback b{font-weight:700}.msg-feedback span{opacity:.85}.msg-feedback.ok{opacity:.7}
 /* compact type scale */
@@ -600,18 +600,18 @@ h1.pg{font-size:1.2rem!important;margin:4px 0 10px!important}
 .rec-on{animation:recp 1.2s infinite}@keyframes recp{50%{opacity:.7}}
 .fb-nat{background:var(--t4)}.fb-box:not(.fb-nat){background:var(--t3)}.fb-fix{background:var(--t1)}
 
-.dhead{display:flex;align-items:flex-start;gap:8px;padding-right:38px;min-height:30px}.dhead .cback{margin:0;flex:none}.dmeta{font-size:.78rem;line-height:1.4;overflow-wrap:anywhere;min-width:0;padding-top:2px}.dhead .btn-row{margin:0}
+.dhead{display:flex;align-items:flex-start;gap:8px;padding-right:38px;min-height:30px}.dhead .cback{margin:0;flex:none}.dmeta{font-size:.78rem;line-height:1.4;overflow-wrap:break-word;min-width:0;padding-top:2px}.dhead .btn-row{margin:0}
 
-.vc-ctx,.vc-hint,.mt,.mt b,.fc-sub,.fc-word{overflow-wrap:anywhere;min-width:0}.vc-hint{max-width:100%}.vc-ctx{text-align:center}
+.vc-ctx,.vc-hint,.mt,.mt b,.fc-sub,.fc-word{overflow-wrap:break-word;min-width:0}.vc-hint{max-width:100%}.vc-ctx{text-align:center}
 #mobileTimer{opacity:1!important;background:var(--surface)!important;color:var(--text)!important;border:1px solid rgba(110,80,55,.35)!important;box-shadow:0 2px 8px rgba(60,35,15,.18);font-weight:800!important}#mobileTimer.run{background:var(--primary)!important;color:#fff!important;border-color:transparent!important}
 .sidebar .clk{color:var(--text)!important;font-size:.8rem;font-weight:800}
 .tabs.eq{display:flex;justify-content:space-between;gap:6px}.tabs.eq button{font-size:.86rem}
 .vgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.vgrid .btn{width:100%;padding-left:6px;padding-right:6px;white-space:normal;line-height:1.2;text-align:center}
-.tst{margin-top:8px;font-size:.86rem;font-weight:700;color:var(--muted);overflow-wrap:anywhere}.tst.ok{color:#2f7a3a}.tst.bad{color:#b3402e}
+.tst{margin-top:8px;font-size:.86rem;font-weight:700;color:var(--muted);overflow-wrap:break-word}.tst.ok{color:#2f7a3a}.tst.bad{color:#b3402e}
 .pbar{position:relative;margin:0 0 12px}.ppill{display:flex;align-items:center;gap:8px;width:100%;border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:9px 14px;font:inherit;font-size:.84rem;cursor:pointer;color:var(--text);text-align:left}
-.ppill .pdot{width:9px;height:9px;border-radius:50%;background:var(--primary);flex:none}.ppill .pt{color:var(--muted);flex:1;min-width:0;overflow-wrap:anywhere}.ppill i{font-style:normal;color:var(--muted);margin-left:auto;font-size:.78rem;flex:none}
+.ppill .pdot{width:9px;height:9px;border-radius:50%;background:var(--primary);flex:none}.ppill .pt{color:var(--muted);flex:1;min-width:0;overflow-wrap:break-word}.ppill i{font-style:normal;color:var(--muted);margin-left:auto;font-size:.78rem;flex:none}
 .pmenu{position:absolute;left:0;right:0;top:46px;z-index:20;background:var(--surface);border:1px solid var(--border);border-radius:16px;box-shadow:0 8px 24px rgba(60,35,20,.18);padding:6px;display:flex;flex-direction:column;max-height:60vh;overflow:auto}
-.pmenu button{border:0;background:transparent;text-align:left;font:inherit;font-size:.86rem;font-weight:700;padding:10px 12px;border-radius:10px;cursor:pointer;color:inherit;overflow-wrap:anywhere}.pmenu button.cur{background:var(--primary-soft)}.pmenu .mng{color:var(--muted);border-top:1px solid var(--border);border-radius:0 0 10px 10px}
+.pmenu button{border:0;background:transparent;text-align:left;font:inherit;font-size:.86rem;font-weight:700;padding:10px 12px;border-radius:10px;cursor:pointer;color:inherit;overflow-wrap:break-word}.pmenu button.cur{background:var(--primary-soft)}.pmenu .mng{color:var(--muted);border-top:1px solid var(--border);border-radius:0 0 10px 10px}
 .mfold{display:flex;align-items:center;gap:8px;padding:10px 14px;margin:0 0 10px;border:1px dashed var(--border);border-radius:14px;font-size:.86rem;font-weight:700;color:var(--muted);cursor:pointer}
 #mobileTimer.drag{transform:scale(1.08);box-shadow:0 8px 22px rgba(60,35,15,.35)!important;touch-action:none}#mobileTimer{touch-action:manipulation;-webkit-touch-callout:none}
 .tabs.eq button{font-size:.78rem}.tabs.eq{gap:4px}
@@ -619,13 +619,19 @@ h1.pg{font-size:1.2rem!important;margin:4px 0 10px!important}
 .tgc{border:0;padding:16px}.tgh{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:.95rem}.tgi{width:32px;height:32px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;background:rgba(255,255,255,.65);font-size:1rem}
 .tg1{background:var(--t1)}.tg2{background:var(--t3)}.tg3{background:var(--t4)}.tg1 .tgi{background:var(--i1);color:#fff}.tg2 .tgi{background:var(--i3);color:#fff}.tg3 .tgi{background:var(--i4);color:#fff}
 .tgc label{font-size:.8rem}.tgc input[type=range]{accent-color:var(--primary)}.tgc,.tgc label,.tgc b{color:var(--text)}
-.tgres{font-size:1.05rem;font-weight:800;color:var(--text);margin-top:10px;overflow-wrap:anywhere}
+.tgres{font-size:1.05rem;font-weight:800;color:var(--text);margin-top:10px;overflow-wrap:break-word}
 .pcard{cursor:pointer}.pcard .btn-row{margin-top:8px}.pcard>.btn-row:first-child{margin-top:0}
 
 .mobile-bar{top:auto!important;bottom:calc(86px + env(safe-area-inset-bottom))!important;right:12px}#mobileTimer{opacity:.85!important}#mobileTimer.drag{opacity:1!important}
 
 [data-theme="dark"] .tst.ok{color:#8fcf8a}[data-theme="dark"] .tst.bad{color:#f0a090}[data-theme="dark"] #mobileTimer{color:var(--text)!important}
 .vc-easy{margin-top:26px;text-align:center}[data-theme="dark"] .dfl del.dx{color:#f09a86}[data-theme="dark"] .dfl ins.dy{color:#9fd8a0}
+
+html:not(.emo-ok) .bottom-nav i,html:not(.emo-ok) .sidebar i{visibility:hidden}
+
+.xmini{margin-left:auto;width:26px;height:26px;border-radius:50%;border:1px solid var(--border);background:transparent;color:var(--muted);font-size:.8rem;line-height:1;cursor:pointer;padding:0}
+.mbw{width:100%}.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.mgrid .btn{width:100%;padding-left:6px;padding-right:6px;white-space:normal;line-height:1.2}.mlink{margin-top:10px;text-align:center}
+.pron{margin-top:8px}.pron-t{margin-top:6px;padding:8px 12px;border-radius:12px;background:var(--t1);font-weight:700;font-size:.95rem;letter-spacing:.2px;overflow-wrap:break-word}
 
   </style>
 </head>
@@ -2442,9 +2448,9 @@ function errbook(){
   const list=days.map(d=>{const ks=groups[d],head=d.slice(0,7)!==mon?(mon=d.slice(0,7),`<h3 class="mt-14">${monLbl(mon)}</h3>`):"",allSel=ks.every(k=>U.sel[k]);
     return head+card(`<div class="btn-row" style="justify-content:space-between"><div class="btn-row"><b style="cursor:pointer" ${act(()=>{U.exp[d]=!isExp(d);render()})}>${isExp(d)?"▾":"▸"} 📅 ${dayLbl(d)}</b><span class="badge badge-warn">${ks.length} to fix</span></div><div class="btn-row">${btn("Review this day",()=>rv(ks.slice(0,30)),"btn-sm btn-primary")}${btn(allSel?"Unselect":"Select all",()=>{ks.forEach(k=>U.sel[k]=!allSel);render()},"btn-sm")}</div></div>`
       +(isExp(d)?ks.map(k=>{const m=S.mem[k],q=m.q,mod=findMod(k);
-        return `<div class="sentence-block mt-8"><div class="btn-row"><input type="checkbox" ${U.sel[k]?"checked":""} ${act(()=>{U.sel[k]=!U.sel[k];render()})}><span class="badge">${esc(m.src||"")}</span><span class="muted">wrong ${m.w}×</span><span style="flex:1"></span>${btn("Remove",()=>{delete S.mem[k];delete U.sel[k];save();vcToast("Removed from Mistake Book.");render()},"btn-sm")}</div><p class="mt-8">${esc(qShow(q))}</p><div class="sentence-id">Answer: ${esc(qAns(q))}</div>${q.w?`<div class="muted">${esc(q.w)}</div>`:""}${mod&&mod.g?`<div class="mt-8">${btn(U.ex===k?"Hide grammar notes":"Grammar notes",()=>{U.ex=U.ex===k?null:k;render()},"btn-sm")}</div>${U.ex===k?`<div class="sentence-block mt-8">${md(mod.g)}</div>`:""}`:""}</div>`}).join(""):""))}).join("");
+        return `<div class="sentence-block mt-8"><div class="btn-row"><input type="checkbox" ${U.sel[k]?"checked":""} ${act(()=>{U.sel[k]=!U.sel[k];render()})}><span class="badge">${esc(m.src||"")}</span><span class="muted">wrong ${m.w}×</span><span style="flex:1"></span><button class="xmini" aria-label="Remove" ${act(()=>{uiConfirm("Remove this from your Mistake Book?",()=>{delete S.mem[k];delete U.sel[k];save();vcToast("Removed.");render()})})}>✕</button></div><p class="mt-8">${esc(qShow(q))}</p><div class="sentence-id">Answer: ${esc(qAns(q))}</div>${q.w?`<div class="muted">${esc(q.w)}</div>`:""}${mod&&mod.g?`<div class="mt-8">${btn(U.ex===k?"Hide grammar notes":"Grammar notes",()=>{U.ex=U.ex===k?null:k;render()},"btn-sm")}</div>${U.ex===k?`<div class="sentence-block mt-8">${md(mod.g)}</div>`:""}`:""}</div>`}).join(""):""))}).join("");
   return hero("Mistake Book",`${op.length} to fix`,`Answer a mistake correctly in a review and it leaves this list. ${fixed.length} fixed so far. You can review any mistake at any time; the dates below are just when you got them wrong.`)
-  +card(`<div class="btn-row">${btn("Review all, oldest first ("+op.length+")",()=>rv(op.slice(0,30)),op.length?"btn-primary":"")}${btn("10 oldest",()=>rv(op.slice(0,10)))}${sel.length?btn("Review selected ("+sel.length+")",()=>rv(sel),"btn-primary"):""}${sel.length?btn("Clear selection",()=>{U.sel={};render()},"btn-sm"):""}${sel.length?btn("Remove selected",()=>{uiConfirm("Remove "+sel.length+" selected from your Mistake Book?",()=>{sel.forEach(k=>delete S.mem[k]);U.sel={};save();render()})},"btn-sm"):""}</div>${(()=>{const sp=Object.keys(S.mem).filter(k=>isOpen(S.mem[k])&&S.mem[k].src==="Speaking");return sp.length?`<div class="btn-row mt-8">${btn("Clear all Speaking mistakes ("+sp.length+")",()=>{uiConfirm("Remove all "+sp.length+" Speaking items from your Mistake Book? Your call history keeps them.",()=>{sp.forEach(k=>delete S.mem[k]);save();render()})},"btn-sm")}</div>`:""})()}<div class="btn-row mt-8">${btn("Spaced review: due today ("+dq.length+")",()=>rv(dq.slice(0,15)),"btn-sm")}</div><p class="muted mt-8">Spaced review is the automatic schedule that brings older items back. It never blocks you from reviewing manually.</p>`)
+  +card(`${btn("Review all, oldest first ("+op.length+")",()=>rv(op.slice(0,30)),op.length?"btn-primary mbw":"mbw")}<div class="mgrid">${btn("10 oldest",()=>rv(op.slice(0,10)))}${btn("Due today ("+dq.length+")",()=>rv(dq.slice(0,15)))}</div>${sel.length?`<div class="mgrid">${btn("Review selected ("+sel.length+")",()=>rv(sel),"btn-primary")}${btn("Remove selected",()=>{uiConfirm("Remove "+sel.length+" selected from your Mistake Book?",()=>{sel.forEach(k=>delete S.mem[k]);U.sel={};save();render()})})}</div><div class="mlink">${btn("Clear selection",()=>{U.sel={};render()},"btn-sm")}</div>`:""}${(()=>{const sp=Object.keys(S.mem).filter(k=>isOpen(S.mem[k])&&S.mem[k].src==="Speaking");return sp.length?`<div class="mlink">${btn("Clear Speaking mistakes ("+sp.length+")",()=>{uiConfirm("Remove all "+sp.length+" Speaking items from your Mistake Book? Your call history keeps them.",()=>{sp.forEach(k=>delete S.mem[k]);save();render()})},"btn-sm")}</div>`:""})()}`)
   +(op.length?list:card("<b>Nothing to fix right now 🎉</b><p class='muted'>New mistakes show up here as soon as you answer something wrong.</p>"))
   +(fixed.length?card(btn(U.fx?"Hide fixed ("+fixed.length+")":"Show fixed ("+fixed.length+")",()=>{U.fx=!U.fx;render()},"btn-sm")+(U.fx?fixed.slice(0,40).map(k=>`<div class="sentence-block mt-8">✅ ${esc(qShow(S.mem[k].q))}<div class="sentence-id">${esc(qAns(S.mem[k].q))}</div></div>`).join(""):"")):"")
   +card(`<h3>Trend: wrong answers per week</h3>`+["This week","1 week ago","2 weeks ago","3 weeks ago"].map((l,i)=>`<div class="btn-row" style="flex-wrap:nowrap;margin-bottom:6px"><span class="muted" style="width:110px">${l}</span><div class="bar2" style="flex:1"><i class="b2" style="width:${wk[i]/mx*100}%"></i></div><b style="width:28px;text-align:right">${wk[i]}</b></div>`).join("")+`<p class="muted">More practice can make the number rise at first. What matters is that it falls over the weeks.</p>`)}
@@ -2706,7 +2712,15 @@ function shRec(onHeard){const R=window.SpeechRecognition||window.webkitSpeechRec
   r.onerror=e=>{if(e.error==="aborted"||e.error==="no-speech")return;alert("Microphone: "+e.error)};
   r.onend=()=>{SHREC=null;mine.rec=0;if(!got)mine.nohear=1;if(U===mine)render()};
   try{r.start()}catch(e){SHREC=null;mine.rec=0;render()}}
-const shBtns=(t,prev,next)=>`<div class="btn-row nw">${spk(t)}${btn(U.rec?"● Listening… tap to stop":"🎙️ Record",()=>shRec(U.shcb),U.rec?"btn-danger rec-on":"btn-primary")}${prev?btn("‹",prev,"btn-sq"):""}${btn("›",next,"btn-sq")}</div>${U.nohear?'<p class="muted mt-8">Did not hear anything. Tap Record and try again.</p>':""}`;
+/* pronunciation respelling (Indonesian-style phonics), cached */
+const pronBox=t=>{const k="pr"+hash(t),v=(S.pron||{})[k],on=(U.pron||{})[k];
+  const go1=async()=>{U.pron=U.pron||{};if(v){U.pron[k]=!on;render();return}if(!S.key){vcToast("Add your Gemini key in Settings first.");return}
+    U.pron[k]=1;U.pronB=k;render();
+    try{const d=await aiJson("You are an English pronunciation coach for Indonesian speakers. Reply with JSON only.",`Respell this English text so an Indonesian reader can read it aloud correctly. Use Indonesian letter sounds (phonics style), word by word, hyphens between syllables, CAPITAL LETTERS on the stressed syllable of each word. Example: "I talk to him" -> "ai TOK tu him". Keep punctuation out. Text: ${t}\nReturn {"p":"..."}`,400);
+      const p=String(d&&d.p||"").trim();if(!p)throw new Error("empty");S.pron=S.pron||{};S.pron[k]=p.slice(0,400);save()}catch(e){U.pron[k]=0;vcToast("Could not get the sound guide. Try again.")}
+    U.pronB=null;render()};
+  return `<div class="pron">${btn(on?"Hide sound guide":"🗣 How to say it",go1,"btn-sm")}${on?`<div class="pron-t">${U.pronB===k?"…":esc(v||"")}</div>`:""}</div>`};
+const shBtns=(t,prev,next)=>`<div class="btn-row nw">${spk(t)}${btn(U.rec?"● Listening… tap to stop":"🎙️ Record",()=>shRec(U.shcb),U.rec?"btn-danger rec-on":"btn-primary")}${prev?btn("‹",prev,"btn-sq"):""}${btn("›",next,"btn-sq")}</div>${pronBox(t)}${U.nohear?'<p class="muted mt-8">Did not hear anything. Tap Record and try again.</p>':""}`;
 /* ---- Vocab cards: rich details, fixed direction per card, 3-level grading ---- */
 const VIV=[1,2,4,8,15,30],VCF={};
 const dayTxt=d=>d===1?"tomorrow":"in "+d+" days";
@@ -2918,8 +2932,12 @@ async function spHelp(C){C.helpBusy=1;render();
     C.help=(Array.isArray(d.options)?d.options:[]).filter(x=>typeof x==="string").slice(0,3)}catch(e){C.help=[]}
   C.helpBusy=0;if(U.sp===C)render()}
 const spKey=t=>"sp"+hash(spNorm(t.o)+"|"+spNorm(t.c));
-const spSaveBtn=t=>S.mem[spKey(t)]?`<div class="muted" style="margin-top:6px;font-size:.8rem">✓ In your Mistake Book · <a class="vc-link" ${act(()=>{delete S.mem[spKey(t)];save();render()})}>remove</a></div>`:`<div style="margin-top:6px"><a class="vc-link" ${act(()=>{track({t:"x",s:t.o,a:t.c,w:t.why},false,{k:spKey(t),src:"Speaking"});vcToast("Saved to Mistake Book.");render()})}>＋ Save to Mistake Book</a></div>`;
-const spBubbles=C=>C.msgs.map(m=>`<div class="msg ${m.role==="user"?"msg-user":"msg-ai"}">${esc(m.text)}${m.tip?`<div class="msg-feedback">✏️ <del>${esc(m.tip.o)}</del> → <b>${esc(m.tip.c)}</b>${m.tip.f&&spNorm(m.tip.f)!==spNorm(m.tip.c)?`<br>✔ ${esc(m.tip.f)}`:""}${m.tip.why?`<br><span class="muted">${esc(m.tip.why)}</span>`:""}${spSaveBtn(m.tip)}</div>`:""}</div>`).join("");
+const spSaveBtn=(t,lv)=>(lv?"":spSay(t))+(S.mem[spKey(t)]?`<div class="muted" style="margin-top:6px;font-size:.8rem">✓ In your Mistake Book · <a class="vc-link" ${act(()=>{delete S.mem[spKey(t)];save();render()})}>remove</a></div>`:`<div style="margin-top:6px"><a class="vc-link" ${act(()=>{track({t:"x",s:t.o,a:t.c,w:t.why},false,{k:spKey(t),src:"Speaking"});vcToast("Saved to Mistake Book.");render()})}>＋ Save to Mistake Book</a></div>`);
+const spTgt=t=>(t.f&&spNorm(t.f)!==spNorm(t.c)?t.f:t.c);
+const spSay=t=>{const key=spKey(t),tg=spTgt(t),h=(U.say||{})[key],on=U.rec&&U.recK===key;
+  let res="";if(h!==undefined){const hw=spNorm(h).split(" ").filter(Boolean),miss=spNorm(tg).split(" ").filter(w=>w&&!hw.includes(w));res=`<div class="muted" style="margin-top:6px;font-size:.82rem">Heard: “${esc(h)}” · ${miss.length?"missing: <b>"+esc(miss.join(", "))+"</b>":"<b>✓ all words matched</b>"}</div>`}
+  return `<div class="btn-row nw" style="margin-top:8px;align-items:center"><span class="muted" style="flex:1;font-size:.82rem;overflow-wrap:anywhere">${esc(tg)}</span>${spk(tg)}${btn(on?"● Listening…":"🎤 Say it",()=>{U.say=U.say||{};U.recK=key;shRec(x=>{U.say[key]=x;render()})},"btn-sm"+(on?" rec-on":""))}</div>${pronBox(tg)}${res}`};
+const spBubbles=C=>C.msgs.map(m=>`<div class="msg ${m.role==="user"?"msg-user":"msg-ai"}">${esc(m.text)}${m.tip?`<div class="msg-feedback">✏️ <del>${esc(m.tip.o)}</del> → <b>${esc(m.tip.c)}</b>${m.tip.f&&spNorm(m.tip.f)!==spNorm(m.tip.c)?`<br>✔ ${esc(m.tip.f)}`:""}${m.tip.why?`<br><span class="muted">${esc(m.tip.why)}</span>`:""}${spSaveBtn(m.tip,1)}</div>`:""}</div>`).join("");
 function spCall(C){
   const ring=C.phase==="listen"?"ring-l":C.phase==="speak"?"ring-s":C.phase==="think"?"ring-t":"";
   return `<div class="callcard"><div class="callhead"><span>${esc(C.name)} · ${C.lv}</span><b id="spT">00:00</b></div>
@@ -3166,7 +3184,7 @@ function emo(root){if(!root||root.nodeType!==1&&root.nodeType!==3)return;const b
   const L=[];let n;while(n=w.nextNode())L.push(n);
   L.forEach(t=>{const parts=t.nodeValue.split(EMORE),f=document.createDocumentFragment();parts.forEach((s,i)=>{if(i%2){const h=document.createElement("span");h.innerHTML=icoSvg(EMO[s]);f.appendChild(h.firstChild)}else if(s)f.appendChild(document.createTextNode(s))});t.parentNode.replaceChild(f,t)})}
 new MutationObserver(ms=>{ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1||n.nodeType===3)emo(n)}))}).observe(document.body,{childList:true,subtree:true});
-emo(document.body);
+emo(document.body);document.documentElement.classList.add("emo-ok");
 /* status bar / theme colour follows the app background */
 function metaTheme(){let m=document.querySelector('meta[name="theme-color"]');if(!m){m=document.createElement("meta");m.name="theme-color";document.head.appendChild(m)}m.content=getComputedStyle(document.body).backgroundColor||"#f3eadb"}
 new MutationObserver(metaTheme).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});metaTheme();
