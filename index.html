@@ -587,7 +587,7 @@ html{font-size:14.5px}
 .mobile-bar{position:fixed!important;top:calc(8px + env(safe-area-inset-top));right:12px;left:auto!important;width:auto!important;min-height:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;z-index:45}
 #mobileTimer{background:rgba(110,80,55,.10)!important;color:var(--muted)!important;font-size:.7rem!important;padding:4px 9px!important;opacity:.6;backdrop-filter:blur(4px)}
 #mobileTimer.run{background:rgba(110,80,55,.16)!important;color:var(--text)!important;opacity:.85}
-.main{padding-top:calc(34px + env(safe-area-inset-top))!important}
+.main{padding-top:calc(6px + env(safe-area-inset-top))!important}
 .topline{margin-bottom:2px}.gback{font-size:.74rem!important;padding:2px 8px 2px 0!important}
 h1.pg{font-size:1.2rem!important;margin:4px 0 10px!important}
 .tabs.eq{display:grid;grid-template-columns:1fr auto 1fr;gap:0;overflow:visible}.tabs.eq button:nth-child(1){justify-self:start}.tabs.eq button:nth-child(2){justify-self:center}.tabs.eq button:nth-child(3){justify-self:end}
@@ -688,7 +688,7 @@ h1.pg{font-size:1.2rem!important;margin:4px 0 10px!important}
     <div class="topline"><button id="gback" class="gback" style="display:none" onclick="hBack()">‹ Back</button></div>
     <div id="viewContainer"></div>
   </main>
-  <nav class="bottom-nav" id="bnav"><button class="bt" data-v="home" onclick="go('home')"><i>🏠</i>Home</button><button class="bt" data-v="jalur" onclick="go('kursus')"><i>🧭</i>Path</button><button class="bt" data-v="hub" onclick="go('hub')"><i>🧩</i>Practice</button><button class="bt" data-v="errbook" onclick="go('errbook')"><i>📕</i>Mistakes</button><button class="bt" onclick="document.getElementById('sidebar').classList.toggle('open')"><i>☰</i>More</button></nav>
+  <nav class="bottom-nav" id="bnav"><button class="bt" data-v="home" onclick="go('home')"><i>🏠</i>Home</button><button class="bt" data-v="jalur" onclick="go(S.mode==='ai'?'kursus':'jalur')"><i>🧭</i>Path</button><button class="bt" data-v="hub" onclick="go('hub')"><i>🧩</i>Practice</button><button class="bt" data-v="errbook" onclick="go('errbook')"><i>📕</i>Mistakes</button><button class="bt" onclick="document.getElementById('sidebar').classList.toggle('open')"><i>☰</i>More</button></nav>
 
   <script>
 const SEED=[
@@ -2301,7 +2301,7 @@ function home(){
   const M=MODS(),mins=S.mins||15,tm=S.log[today()]||0,pos=curPos(),want=tm>=mins?10:Math.max(5,mins-tm),plan=buildPlan(want),[wm,wd]=weekMin(),gn=goalNow(),openN=openErr().length;
   const stats=`<div class="grid-4"><div class="card"><div class="stat-val">${wm}</div><div class="stat-lbl">minutes, last 7 days (est.)</div></div><div class="card"><div class="stat-val">${wd}/7</div><div class="stat-lbl">study days this week</div></div><div class="card"><div class="stat-val">${masteredN()}</div><div class="stat-lbl">items mastered (3 correct)</div></div><div class="card card-click" ${act(()=>go("errbook"))}><div class="stat-val">${openN}</div><div class="stat-lbl">open mistakes</div></div></div>`;
   const hd=pos?hero("Today · "+pathName(),"Continue: "+esc(M[pos.m].t),`Module ${pos.m+1} of ${M.length} · step ${pos.s+1}: ${ST(M[pos.m],pos.s).n}. Unfinished steps are saved, so tomorrow you pick up right here.`,`<div class="progress-track"><div class="progress-fill" style="width:${pathPct()}%"></div></div>`):hero("Today · "+pathName(),"Path complete 🎉","Best next steps: review your cards and mistakes, write freely in Writing & Diary, or create a new AI path.");
-  return todayTiles()+hd
+  return todayTiles()+pathBar()+hd
   +card(`<h3>${tm>=mins?"Want more?":"Session plan"} <span class="badge">~ ${plan.reduce((a,t)=>a+t.min,0)} min</span></h3><p class="muted">Studied ${tm} min today · session length ${mins} min (change it in the Focus Timer).</p><div class="progress-track mb-12"><div class="progress-fill" style="width:${Math.min(100,tm/mins*100)}%"></div></div>`+(plan.length?plan.map(t=>t.t==="rev"?`<div class="plan-item"><span>🔁</span><b>Review ${t.keys.length} due items</b><span class="muted">~ ${t.min} min</span></div>`:`<div class="plan-item"><span>${ST(M[t.m],t.s).ic}</span><b>Module ${t.m+1} · ${ST(M[t.m],t.s).n}</b><span class="muted">~ ${t.min} min</span></div>`).join("")+`<div class="mt-8">${btn("▶ Start session",()=>startPlan(buildPlan(want)),"btn-primary")}</div><p class="muted mt-8">Stop any time. Steps you pass are saved.</p>`:`<p class="muted">Nothing is waiting. Try Writing & Diary or Live Speaking.</p>`))
   +(S.uname||S.nameSkip?"":card(`<h3>What's your name?</h3><p class="muted">Your name becomes the app title, for example <b>Dina's Lab</b>.</p><input type="text" id="nm" maxlength="24" placeholder="Your name" onkeydown="if(event.key==='Enter')saveName(this.value)"><div class="btn-row mt-8">${btn("Save",()=>saveName($("#nm").value),"btn-primary btn-sm")}${btn("Later",()=>{S.nameSkip=1;save();render()},"btn-sm")}</div>`))
 }
@@ -2312,7 +2312,7 @@ function jalur(){
   const M=MODS(),pos=curPos(),c=curCourse();
   const tot=M.reduce((a,m)=>a+m.steps.reduce((b,k)=>b+STEPDEF[k].min,0),0);
   const can=card(`<h3 style="cursor:pointer" ${act(()=>{U.can=!U.can;render()})}>🏁 I can now… ${U.can?"▾":"▸"}</h3>`+(U.can?M.map((m,i)=>`<div class="sentence-block" style="${stepsDone(i)===m.steps.length?"":"opacity:.55"}">${stepsDone(i)===m.steps.length?"✅":"⬜"} ${esc(m.goal)}</div>`).join(""):'<p class="muted">The goals you unlock as you finish each module.</p>'));
-  return hero(c?"AI Path · "+c.lv:"Built-in Path",c?esc(c.topic):"A2 → B1 · Everyday English",`${M.length} modules · ~${tot} min in total. Tap a step number to open it.`+(c?" Modules are generated by AI when you reach them.":""),`<div class="progress-track"><div class="progress-fill" style="width:${pathPct()}%"></div></div>`)
+  return hero(c?"AI Path · "+c.lv:"Your Built-in Path",c?esc(c.topic):"A2 → B1 · Everyday English",`${M.length} modules · ~${tot} min in total. Tap a step number to open it.`+(c?" Modules are generated by AI when you reach them.":""),`<div class="progress-track"><div class="progress-fill" style="width:${pathPct()}%"></div></div>`)
   +can
   +(()=>{const f=U.fold||{};const doneN=M.filter((m,i)=>stepsDone(i)===m.steps.length&&!(pos&&pos.m===i)).length,cp=pos?pos.m:M.length;
     const hideDone=!f.d&&doneN>2,hideLate=!f.l&&M.length-cp>5;
@@ -2554,9 +2554,8 @@ function kursus(){
   return hero("AI Path",cs.length?"Your AI paths":"Create your first AI path","Tap a path to open its modules. Progress is saved separately for each path.")
   +(cs.length?`<div class="btn-row" style="justify-content:space-between;align-items:center;margin-bottom:12px"><h3 style="margin:0">Your paths</h3>${btn(open?"✕ Close":"＋ New path",()=>{U.knew=!U.knew;render()},"btn-sm")}</div>`:"")
   +(open?panel:"")
-  +(()=>{const sv=[S.mode,S.path];S.mode="builtin";S.path="b";let bp=0,bn=0;try{const M=MODS();bp=pathPctOf(M);bn=M.length}catch(e){}S.mode=sv[0];S.path=sv[1];const onB=S.mode!=="ai";
-    const skip=()=>{try{return event&&event.target&&event.target.closest&&event.target.closest("button")}catch(e){return 0}};
-    return `<div class="card card-click pcard" ${act(()=>{if(skip())return;setMode("builtin");go("jalur")})}><div class="btn-row"><span class="badge badge-primary">A2 → B1</span>${onB?'<span class="badge badge-success">Active</span>':""}<b>Built-in Path</b></div><p class="muted">${bn} modules · ${bp}% done · ready to use</p></div>`
+  +(()=>{const skip=()=>{try{return event&&event.target&&event.target.closest&&event.target.closest("button")}catch(e){return 0}};
+    return ""
     +cs.map(c=>{const nx=c.mods.findIndex(x=>!x.ready),on=cur&&cur.id===c.id;return `<div class="card card-click pcard" ${act(()=>{if(skip())return;S.mode="ai";S.path=c.id;S.lastAI=c.id;S.fm=0;save();go("jalur")})}><div class="btn-row"><span class="badge badge-primary">${c.lv}</span>${on?'<span class="badge badge-success">Active</span>':""}<b>${esc(c.topic)}</b></div><p class="muted">${esc(prog(c))} · created ${c.created}</p><div class="btn-row">${nx>=0&&S.key?btn("Prepare module "+(nx+1)+" now",()=>gen(c,nx),"btn-sm"):""}${btn("Delete",()=>{uiConfirm("Delete this AI path and its progress?",()=>{S.courses=S.courses.filter(x=>x.id!==c.id);c.mods.forEach(m=>{delete S.ps[m.id];Object.keys(S.mem).forEach(k=>{if(k.startsWith(m.id+":"))delete S.mem[k]})});if(S.path===c.id){S.path=S.courses[0]?S.courses[0].id:"b";S.lastAI=S.path}save();render()})},"btn-sm")}</div></div>`}).join("")})()
 }
 
@@ -3174,8 +3173,8 @@ function sbTick(){const n=new Date(),d=document.getElementById("sbD"),t=document
 VIEWS.target=()=>{U.ht="target";return VIEWS.home()};
 const pathBar=()=>{if(aiEmpty())return"";const c=curCourse(),on=U.mm==="pp",cs=S.courses||[];
   const items=[["📚 Built-in Path",()=>setMode("builtin"),S.mode!=="ai"]].concat(cs.map(x=>["✨ "+x.lv+" · "+x.topic,()=>setPath(x.id),S.mode==="ai"&&S.path===x.id]));
-  return `<div class="pbar"><button class="ppill" ${act(()=>{U.mm=on?null:"pp";render()})}><span class="pdot"></span><b>${c?"AI Path · "+esc(c.lv):"Built-in Path"}</b>${c?`<span class="pt">${esc(c.topic)}</span>`:""}<i>Switch ▾</i></button>${on?`<div class="pmenu">${items.map(([l,f,cur])=>`<button class="${cur?"cur":""}" ${act(()=>{U.mm=null;f()})}>${esc(l)}${cur?" ✓":""}</button>`).join("")}<button class="mng" ${act(()=>{U.mm=null;go("kursus")})}>Manage AI paths…</button></div>`:""}</div>`};
-(function(){const j0=VIEWS.jalur,h1=VIEWS.home;VIEWS.jalur=()=>pathBar()+j0();VIEWS.home=()=>{const t=U.ht||"today",r=h1();return t==="today"&&!aiEmpty()?pathBar()+r:r}})();
+  return `<div class="pbar"><button class="ppill" ${act(()=>{U.mm=on?null:"pp";render()})}><span class="pdot"></span><b>${c?"AI Path · "+esc(c.lv):"Built-in Path"}</b>${c?`<span class="pt">${esc(c.topic)}</span>`:""}<i>Switch ▾</i></button>${on?`<div class="pmenu">${items.map(([l,f,cur])=>`<button class="${cur?"cur":""}" ${act(()=>{U.mm=null;f()})}>${esc(l)}${cur?" ✓":""}</button>`).join("")}<button class="mng" ${act(()=>{U.mm=null;go("kursus");U.mgr=1;render();scrollTo(0,0)})}>Manage AI paths…</button></div>`:""}</div>`};
+
 /* settings */
 const STABS=[["ai","AI & Profile"],["voice","Voice"],["data","Backup & App"]];
 function saveAi(msg){const n=$("#n0");if(!n)return;S.uname=n.value.trim().slice(0,24);paintBrand();S.key=$("#k").value.trim();S.autofb=$("#afb").checked;save();if(msg)vcToast("Saved.")}
