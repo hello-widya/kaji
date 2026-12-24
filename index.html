@@ -613,6 +613,14 @@ h1.pg{font-size:1.2rem!important;margin:4px 0 10px!important}
 .pmenu{position:absolute;left:0;right:0;top:46px;z-index:20;background:var(--card,#fffaf3);border:1px solid var(--border);border-radius:16px;box-shadow:0 8px 24px rgba(60,35,20,.18);padding:6px;display:flex;flex-direction:column;max-height:60vh;overflow:auto}
 .pmenu button{border:0;background:transparent;text-align:left;font:inherit;font-size:.86rem;font-weight:700;padding:10px 12px;border-radius:10px;cursor:pointer;color:inherit;overflow-wrap:anywhere}.pmenu button.cur{background:var(--primary-soft)}.pmenu .mng{color:var(--muted);border-top:1px solid var(--border);border-radius:0 0 10px 10px}
 .mfold{display:flex;align-items:center;gap:8px;padding:10px 14px;margin:0 0 10px;border:1px dashed var(--border);border-radius:14px;font-size:.86rem;font-weight:700;color:var(--muted);cursor:pointer}
+#mobileTimer.drag{transform:scale(1.08);box-shadow:0 8px 22px rgba(60,35,15,.35)!important;touch-action:none}#mobileTimer{touch-action:manipulation;-webkit-touch-callout:none}
+.tabs.eq button{font-size:.78rem}.tabs.eq{gap:4px}
+.tgtop{margin-bottom:12px}.big3{font-size:1.5rem;line-height:1.1}.big3 small{font-size:.75rem;font-weight:700;opacity:.7}
+.tgc{border:0;padding:16px}.tgh{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:.95rem}.tgi{width:32px;height:32px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;background:rgba(255,255,255,.65);font-size:1rem}
+.tg1{background:linear-gradient(135deg,#f7e3c3,#f3d2a8)}.tg2{background:linear-gradient(135deg,#dfe9cb,#c9dbb0)}.tg3{background:linear-gradient(135deg,#e6dcf0,#d6c6e8)}
+.tgc label{font-size:.8rem}.tgc input[type=range]{accent-color:#6b3f27}
+.tgres{font-size:1.05rem;font-weight:800;color:#4a2a18;margin-top:10px;overflow-wrap:anywhere}
+.pcard{cursor:pointer}.pcard .btn-row{margin-top:8px}.pcard>.btn-row:first-child{margin-top:0}
 
   </style>
 </head>
@@ -680,7 +688,7 @@ h1.pg{font-size:1.2rem!important;margin:4px 0 10px!important}
     <div class="topline"><button id="gback" class="gback" style="display:none" onclick="hBack()">‹ Back</button></div>
     <div id="viewContainer"></div>
   </main>
-  <nav class="bottom-nav" id="bnav"><button class="bt" data-v="home" onclick="go('home')"><i>🏠</i>Home</button><button class="bt" data-v="jalur" onclick="go('jalur')"><i>🧭</i>Path</button><button class="bt" data-v="hub" onclick="go('hub')"><i>🧩</i>Practice</button><button class="bt" data-v="errbook" onclick="go('errbook')"><i>📕</i>Mistakes</button><button class="bt" onclick="document.getElementById('sidebar').classList.toggle('open')"><i>☰</i>More</button></nav>
+  <nav class="bottom-nav" id="bnav"><button class="bt" data-v="home" onclick="go('home')"><i>🏠</i>Home</button><button class="bt" data-v="jalur" onclick="go('kursus')"><i>🧭</i>Path</button><button class="bt" data-v="hub" onclick="go('hub')"><i>🧩</i>Practice</button><button class="bt" data-v="errbook" onclick="go('errbook')"><i>📕</i>Mistakes</button><button class="bt" onclick="document.getElementById('sidebar').classList.toggle('open')"><i>☰</i>More</button></nav>
 
   <script>
 const SEED=[
@@ -2296,7 +2304,7 @@ function home(){
   return todayTiles()+hd
   +card(`<h3>${tm>=mins?"Want more?":"Session plan"} <span class="badge">~ ${plan.reduce((a,t)=>a+t.min,0)} min</span></h3><p class="muted">Studied ${tm} min today · session length ${mins} min (change it in the Focus Timer).</p><div class="progress-track mb-12"><div class="progress-fill" style="width:${Math.min(100,tm/mins*100)}%"></div></div>`+(plan.length?plan.map(t=>t.t==="rev"?`<div class="plan-item"><span>🔁</span><b>Review ${t.keys.length} due items</b><span class="muted">~ ${t.min} min</span></div>`:`<div class="plan-item"><span>${ST(M[t.m],t.s).ic}</span><b>Module ${t.m+1} · ${ST(M[t.m],t.s).n}</b><span class="muted">~ ${t.min} min</span></div>`).join("")+`<div class="mt-8">${btn("▶ Start session",()=>startPlan(buildPlan(want)),"btn-primary")}</div><p class="muted mt-8">Stop any time. Steps you pass are saved.</p>`:`<p class="muted">Nothing is waiting. Try Writing & Diary or Live Speaking.</p>`))
   +(S.uname||S.nameSkip?"":card(`<h3>What's your name?</h3><p class="muted">Your name becomes the app title, for example <b>Dina's Lab</b>.</p><input type="text" id="nm" maxlength="24" placeholder="Your name" onkeydown="if(event.key==='Enter')saveName(this.value)"><div class="btn-row mt-8">${btn("Save",()=>saveName($("#nm").value),"btn-primary btn-sm")}${btn("Later",()=>{S.nameSkip=1;save();render()},"btn-sm")}</div>`))
-  +card(gn?`<h3>Time Target</h3><p>Finish by <b>${fmtDate(parseD(gn.end))}</b>. ${gn.late?"That date has passed. No problem, just move the target.":gn.rem?`From the remaining ${gn.rem} min you need <b>~${gn.per} min per study day</b>. It is recalculated daily from what is left, so a skipped day simply adjusts the number.`:"All steps complete."}</p><div class="btn-row">${btn("Edit target",()=>{U.ht="target";render();scrollTo(0,0)},"btn-sm")}${gn.per?btn("Use "+gn.per+" min as daily session",()=>{setMins(gn.per);render()},"btn-sm"):""}</div>`:`<h3>Time Target</h3><p class="muted">Want to finish in 4 weeks? Drag the calculator and see how many minutes a day that takes.</p>${btn("Open calculator",()=>go("target"),"btn-sm")}`)}
+}
 
 /* ---- Path ---- */
 function jalur(){
@@ -2304,7 +2312,7 @@ function jalur(){
   const M=MODS(),pos=curPos(),c=curCourse();
   const tot=M.reduce((a,m)=>a+m.steps.reduce((b,k)=>b+STEPDEF[k].min,0),0);
   const can=card(`<h3 style="cursor:pointer" ${act(()=>{U.can=!U.can;render()})}>🏁 I can now… ${U.can?"▾":"▸"}</h3>`+(U.can?M.map((m,i)=>`<div class="sentence-block" style="${stepsDone(i)===m.steps.length?"":"opacity:.55"}">${stepsDone(i)===m.steps.length?"✅":"⬜"} ${esc(m.goal)}</div>`).join(""):'<p class="muted">The goals you unlock as you finish each module.</p>'));
-  return hero(c?"AI Path · "+c.lv:"Built-in Path",c?esc(c.topic):"A2 → B1 · Everyday English",`${M.length} modules · ~${tot} min in total. Tap a step number to open it.`+(c?" Modules are generated by AI when you reach them.":""),`<div class="progress-track"><div class="progress-fill" style="width:${pathPct()}%"></div></div>`+(c?`<div class="level-pills">${btn("Manage AI paths",()=>go("kursus"),"btn-sm")}</div>`:""))
+  return hero(c?"AI Path · "+c.lv:"Built-in Path",c?esc(c.topic):"A2 → B1 · Everyday English",`${M.length} modules · ~${tot} min in total. Tap a step number to open it.`+(c?" Modules are generated by AI when you reach them.":""),`<div class="progress-track"><div class="progress-fill" style="width:${pathPct()}%"></div></div>`)
   +can
   +(()=>{const f=U.fold||{};const doneN=M.filter((m,i)=>stepsDone(i)===m.steps.length&&!(pos&&pos.m===i)).length,cp=pos?pos.m:M.length;
     const hideDone=!f.d&&doneN>2,hideLate=!f.l&&M.length-cp>5;
@@ -2444,11 +2452,12 @@ function tgUpd(){const rem=remMin(),w=+$("#tgW").value,d=+$("#tgD").value,pm=+$(
 function tgSave(){S.goal=Object.assign(S.goal||{},{weeks:+$("#tgW").value,dpw:+$("#tgD").value,pm:+$("#tgP").value});save()}
 function target(inTab){
   const rem=remMin(),g=S.goal||{},w=g.weeks||4,d=g.dpw||6,pm=g.pm||20,gn=goalNow();
-  return (inTab?"":hero("Time Target","How many minutes a day?","Drag the sliders to see the math. It counts what is left in your active path ("+esc(pathName())+"). This measures finishing the material in the app, not a guarantee of a real CEFR level."))
-  +card(`<h3>Remaining: ~ ${rem} min <span class="badge">${(rem/60).toFixed(1)} h</span></h3><p class="muted">Includes ~15% for review.</p>`)
-  +card(`<h3>1. I want to finish within…</h3><label>Time frame: <b id="tgWv">${w}</b> weeks</label><input type="range" id="tgW" min="1" max="16" value="${w}" oninput="tgUpd()" onchange="tgSave()"><label>Study days per week: <b id="tgDv">${d}</b></label><input type="range" id="tgD" min="1" max="7" value="${d}" oninput="tgUpd()" onchange="tgSave()"><div class="big mt-8" id="tgR"></div><div class="btn-row mt-8">${btn("Set this target",()=>{tgSave();S.goal.end=addDays(S.goal.weeks*7);save();render()},"btn-primary btn-sm")}${btn("Use as daily session length",()=>{setMins(Math.max(5,Math.ceil(remMin()/(+$("#tgW").value*+$("#tgD").value))));alert("Daily session length: "+S.mins+" min.")},"btn-sm")}</div>`)
-  +card(`<h3>2. I only have…</h3><label>Minutes per study day: <b id="tgPv">${pm}</b></label><input type="range" id="tgP" min="5" max="90" step="5" value="${pm}" oninput="tgUpd()" onchange="tgSave()"><div class="big mt-8" id="tgR2"></div><div class="mt-8">${btn("Use as daily session length",()=>{setMins(+$("#tgP").value);alert("Daily session length: "+S.mins+" min.")},"btn-sm")}</div>`)
-  +(gn?card(`<h3>Your current target</h3><p>Finish by <b>${fmtDate(parseD(gn.end))}</b>. ${gn.late?"That date has passed, just move it above.":gn.rem?"You need <b>~"+gn.per+" min per study day</b> from what is left now.":"All steps complete."}</p>${btn("Remove target",()=>{S.goal.end=null;save();render()},"btn-sm")}`):"")}
+  const tc=(c,ic,t,b)=>`<div class="card tgc ${c}"><div class="tgh"><span class="tgi">${ic}</span><b>${t}</b></div>${b}</div>`;
+  return (inTab?"":hero("Time Target","How many minutes a day?",""))
+  +`<div class="grid-2 tgtop"><div class="tile t1"><div class="ico i1">⏳</div><b class="big3">${rem}<small> min</small></b><span class="muted">left in ${esc(pathName())}</span></div><div class="tile t3"><div class="ico i3">🕐</div><b class="big3">${(rem/60).toFixed(1)}<small> h</small></b><span class="muted">incl. ~15% review</span></div></div>`
+  +tc("tg1","📅","Finish within…",`<label>Time frame: <b id="tgWv">${w}</b> weeks</label><input type="range" id="tgW" min="1" max="16" value="${w}" oninput="tgUpd()" onchange="tgSave()"><label>Study days per week: <b id="tgDv">${d}</b></label><input type="range" id="tgD" min="1" max="7" value="${d}" oninput="tgUpd()" onchange="tgSave()"><div class="tgres" id="tgR"></div><div class="btn-row mt-8">${btn("Set this target",()=>{tgSave();S.goal.end=addDays(S.goal.weeks*7);save();render()},"btn-primary btn-sm")}${btn("Use as daily session",()=>{setMins(Math.max(5,Math.ceil(remMin()/(+$("#tgW").value*+$("#tgD").value))));vcToast("Daily session: "+S.mins+" min")},"btn-sm")}</div>`)
+  +tc("tg2","⏱️","I only have…",`<label>Minutes per study day: <b id="tgPv">${pm}</b></label><input type="range" id="tgP" min="5" max="90" step="5" value="${pm}" oninput="tgUpd()" onchange="tgSave()"><div class="tgres" id="tgR2"></div><div class="btn-row mt-8">${btn("Use as daily session",()=>{setMins(+$("#tgP").value);vcToast("Daily session: "+S.mins+" min")},"btn-sm")}</div>`)
+  +(gn?tc("tg3","🎯","Your current target",`<div class="tgres">${gn.late?"Date passed. Set a new one above.":gn.rem?"~"+gn.per+" min per study day":"All steps complete 🎉"}</div><div class="muted">Finish by <b>${fmtDate(parseD(gn.end))}</b></div><div class="btn-row mt-8">${btn("Remove target",()=>{S.goal.end=null;save();render()},"btn-sm")}</div>`):"")}
 
 /* ================= AI PATHS ================= */
 const LVHINT={A0:"Absolute beginner: sentences of 3-6 words, the verb be and have, this/that, numbers, very common words only.",A1:"Beginner: short simple sentences, present simple, basic questions, there is/are, very common words.",A2:"Elementary: simple everyday English, past simple, going to, basic modals, comparatives, common phrasal verbs.",B1:"Intermediate: connected everyday English, present perfect, conditionals 0 and 1, passive basics, giving opinions and reasons.",B2:"Upper-intermediate: fluent natural English, conditionals 2 and 3, reported speech, nuance and register, longer reasoning.",C1:"Advanced: precise idiomatic English, inversion, cleft sentences, hedging, register shifts, collocations.",C2:"Proficient: subtle nuance, irony, rhetoric, rare idioms and stylistic choices; text must sound fully native."};
@@ -2542,10 +2551,13 @@ function kursus(){
   const panel=card(`<h3>Create a new AI path</h3>`+(S.key?`<label>Level</label><div class="chips mt-8">${LV.map(l=>`<button class="chip ${U.lv===l?"on":""}" ${act(()=>{U.lv=l;render()})}>${l}</button>`).join("")}</div>${U.lv==="C1"||U.lv==="C2"?'<p class="muted mt-8">Note: at C1 and C2 the AI is more likely to slip on nuance and idioms. Treat the result as a draft.</p>':""}<label class="mt-14" style="display:block">Topic</label>${topicDD("topic")}<label class="mt-14" style="display:block">Number of modules</label><div class="chips mt-8">${[6,8,10,12].map(n=>`<button class="chip ${U.n===n?"on":""}" ${act(()=>{U.n=n;render()})}>${n}</button>`).join("")}</div><div class="mt-14">${btn(U.busy?"⏳ "+esc(U.msg||"…"):"Create outline",make,"btn-primary")}</div><p class="muted mt-8">AI drafts only the outline first. Each module is generated when you reach it (about 20-60 seconds), which saves quota and lets it adapt.</p>`:noKey())
     +(U.err?`<p style="color:var(--danger)">${esc(U.err)}</p>`:U.msg&&!U.busy?`<p><b>${esc(U.msg)}</b></p>`:"")+(U.busy&&cs.length?`<p class="muted">⏳ ${esc(U.msg||"")}</p>`:""))
   +card(`<h3>AI model</h3>${modelPicker()}<p class="muted">Only used to create new paths, modules and free-practice material. Corrections, roleplay, speaking and everything else use the model chosen in Settings.</p>`);
-  return hero("AI Path",cs.length?"Your AI paths":"Create your first AI path","Ask AI to build a structured course from any topic. Progress on AI paths is saved separately from the Built-in path. Switch back any time with the button at the bottom of the sidebar.")
+  return hero("AI Path",cs.length?"Your AI paths":"Create your first AI path","Tap a path to open its modules. Progress is saved separately for each path.")
   +(cs.length?`<div class="btn-row" style="justify-content:space-between;align-items:center;margin-bottom:12px"><h3 style="margin:0">Your paths</h3>${btn(open?"✕ Close":"＋ New path",()=>{U.knew=!U.knew;render()},"btn-sm")}</div>`:"")
   +(open?panel:"")
-  +cs.map(c=>{const nx=c.mods.findIndex(x=>!x.ready),on=cur&&cur.id===c.id;return card(`<div class="btn-row"><span class="badge ${on?"badge-success":"badge-primary"}">${on?"Active":c.lv}</span><b>${esc(c.topic)}</b></div><p class="muted">${esc(prog(c))} · created ${c.created}</p><div class="btn-row">${on?"":btn("Use this path",()=>setPath(c.id),"btn-sm")}${nx>=0&&S.key?btn("Prepare module "+(nx+1)+" now",()=>gen(c,nx),"btn-sm"):""}${btn("Delete",()=>{uiConfirm("Delete this AI path and its progress?",()=>{S.courses=S.courses.filter(x=>x.id!==c.id);c.mods.forEach(m=>{delete S.ps[m.id];Object.keys(S.mem).forEach(k=>{if(k.startsWith(m.id+":"))delete S.mem[k]})});if(S.path===c.id){S.path=S.courses[0]?S.courses[0].id:"b";S.lastAI=S.path}save();render()})},"btn-sm")}</div>`)}).join("")
+  +(()=>{const sv=[S.mode,S.path];S.mode="builtin";S.path="b";let bp=0,bn=0;try{const M=MODS();bp=pathPctOf(M);bn=M.length}catch(e){}S.mode=sv[0];S.path=sv[1];const onB=S.mode!=="ai";
+    const skip=()=>{try{return event&&event.target&&event.target.closest&&event.target.closest("button")}catch(e){return 0}};
+    return `<div class="card card-click pcard" ${act(()=>{if(skip())return;setMode("builtin");go("jalur")})}><div class="btn-row"><span class="badge badge-primary">A2 → B1</span>${onB?'<span class="badge badge-success">Active</span>':""}<b>Built-in Path</b></div><p class="muted">${bn} modules · ${bp}% done · ready to use</p></div>`
+    +cs.map(c=>{const nx=c.mods.findIndex(x=>!x.ready),on=cur&&cur.id===c.id;return `<div class="card card-click pcard" ${act(()=>{if(skip())return;S.mode="ai";S.path=c.id;S.lastAI=c.id;S.fm=0;save();go("jalur")})}><div class="btn-row"><span class="badge badge-primary">${c.lv}</span>${on?'<span class="badge badge-success">Active</span>':""}<b>${esc(c.topic)}</b></div><p class="muted">${esc(prog(c))} · created ${c.created}</p><div class="btn-row">${nx>=0&&S.key?btn("Prepare module "+(nx+1)+" now",()=>gen(c,nx),"btn-sm"):""}${btn("Delete",()=>{uiConfirm("Delete this AI path and its progress?",()=>{S.courses=S.courses.filter(x=>x.id!==c.id);c.mods.forEach(m=>{delete S.ps[m.id];Object.keys(S.mem).forEach(k=>{if(k.startsWith(m.id+":"))delete S.mem[k]})});if(S.path===c.id){S.path=S.courses[0]?S.courses[0].id:"b";S.lastAI=S.path}save();render()})},"btn-sm")}</div></div>`}).join("")})()
 }
 
 /* ---- wire into the app ---- */
@@ -3063,7 +3075,7 @@ function achList(){const bs=bestStreak(),tm=totalMin(),fx=fixedN(),dm=doneMods()
   A("📗","Module done","Finish 1 module",dm,1,5),A("📚","Five modules","Finish 5 modules",dm,5,5),A("🧭","Halfway","Reach 50% of your path",pp,50,6),A("🤖","AI explorer","Create an AI path",cr,1,1),
   A("✍️","Diary keeper","Save 3 writing entries",dr,3,2),A("🃏","Word collector","Save 20 vocab cards",cd,20,3)]}
 const achTile=a=>{const on=a.cur>=a.goal,p=Math.min(100,Math.round(a.cur/a.goal*100));return `<div class="tile t${a.tone} ${on?"":"locked"}"><div class="ico i${a.tone}">${a.ic}</div><b>${a.t}</b><span class="muted">${a.d}</span>${on?'<span class="stat-chip ok">UNLOCKED</span>':`<div class="mini"><i style="width:${p}%"></i></div><span class="stat-chip">${Math.min(a.cur,a.goal)} / ${a.goal}</span>`}</div>`};
-const tabBar=t=>`<div class="tabs eq">${[["today","Today"],["progress","Progress"],["ach","Achievements"],["target","Target"]].map(([k,l])=>`<button class="${t===k?"on":""}" ${act(()=>{U.ht=k;render();scrollTo(0,0)})}>${l}</button>`).join("")}</div>`;
+const tabBar=t=>`<div class="tabs eq">${[["today","Today"],["progress","Progress"],["ach","Achievements"],["target","Time Target"]].map(([k,l])=>`<button class="${t===k?"on":""}" ${act(()=>{U.ht=k;render();scrollTo(0,0)})}>${l}</button>`).join("")}</div>`;
 function progressTab(){const M=MODS(),pp=pathPct(),days=[];let mx=1;for(let i=6;i>=0;i--){const d=addDays(-i),v=S.log[d]||0;mx=Math.max(mx,v);days.push([d,v])}
   const dn=n=>["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][parseD(n).getDay()];
   return card(`<div class="eyebrow">${esc(pathName())}</div><div class="bignum">${pp}<small>%</small></div><div class="stat-lbl">of your path completed · ${doneMods()} of ${M.length} modules</div><div class="progress-track thick mt-8"><div class="progress-fill" style="width:${pp}%"></div></div>`)
@@ -3181,6 +3193,17 @@ VIEWS.settings=()=>{const t=U.st||"ai";
   else if(t==="voice")body=voiceCard()+card(`${btn("Save voice settings",()=>{readVoice();save();vcToast("Saved.")},"btn-primary")}`);
   else body=installCard()+backupCard();
   return hero("Settings","Settings","")+tabs+body};
+/* draggable timer pill: long-press, then drag */
+(function(){const m=document.getElementById("mobileTimer");if(!m)return;let lp=null,drag=0,sx=0,sy=0,ox=0,oy=0,moved=0;
+ const bar=m.parentElement,place=(x,y)=>{const w=m.offsetWidth,h=m.offsetHeight;x=Math.max(4,Math.min(innerWidth-w-4,x));y=Math.max(4,Math.min(innerHeight-h-4,y));const st=bar.style;st.setProperty("left",x+"px","important");st.setProperty("top",y+"px","important");st.setProperty("right","auto","important");return[x,y]};
+ try{const p=JSON.parse(localStorage.getItem("el_tpos")||"null");if(p)setTimeout(()=>place(p[0],p[1]),0)}catch(e){}
+ m.addEventListener("touchstart",e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;const r=m.getBoundingClientRect();ox=r.left;oy=r.top;moved=0;drag=0;clearTimeout(lp);lp=setTimeout(()=>{drag=1;m.classList.add("drag");if(navigator.vibrate)navigator.vibrate(15)},380)},{passive:true});
+ m.addEventListener("touchmove",e=>{const t=e.touches[0];if(!drag){if(Math.abs(t.clientX-sx)+Math.abs(t.clientY-sy)>8)clearTimeout(lp);return}e.preventDefault();moved=1;place(ox+t.clientX-sx,oy+t.clientY-sy)},{passive:false});
+ const end=()=>{clearTimeout(lp);if(drag){const r=m.getBoundingClientRect();try{localStorage.setItem("el_tpos",JSON.stringify([Math.round(r.left),Math.round(r.top)]))}catch(e){}setTimeout(()=>{drag=0;m.classList.remove("drag")},60)}};
+ m.addEventListener("touchend",end);m.addEventListener("touchcancel",end);
+ m.addEventListener("click",e=>{if(drag||moved){e.stopImmediatePropagation();e.preventDefault();moved=0}},true);
+ m.addEventListener("contextmenu",e=>e.preventDefault());
+ addEventListener("resize",()=>{const r=m.getBoundingClientRect();if(bar.style.left)place(r.left,r.top)})})();
 
 /* ---- timer bebas ---- */
 let left=(S.mins||15)*60,tick=null;
