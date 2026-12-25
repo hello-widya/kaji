@@ -634,6 +634,38 @@ html:not(.emo-ok) .bottom-nav i,html:not(.emo-ok) .sidebar i{visibility:hidden}
 .pron{margin-top:8px}.pron-t{margin-top:6px;padding:8px 12px;border-radius:12px;background:var(--t1);font-weight:700;font-size:.95rem;letter-spacing:.2px;overflow-wrap:break-word}
 
 .cmpl{display:flex;gap:8px;align-items:flex-start;margin:4px 0}.cmpl .badge{flex:none;min-width:30px;text-align:center}.cmpl span:last-child{min-width:0;overflow-wrap:break-word}
+/* ---- vocab card: one layout for front, typing and back ---- */
+.vc-sz{height:clamp(430px,68vh,700px);padding:0!important;justify-content:flex-start!important;align-items:stretch!important;text-align:left;overflow:auto}
+.vc-sz.bk{height:auto;min-height:clamp(430px,68vh,700px);overflow:visible}
+.vc-body.top{gap:8px}
+.vc-sz.sm{height:clamp(260px,40vh,420px)}
+.vc-top{padding:14px 16px 0;flex:none}
+.vc-prog{height:6px;border-radius:99px;background:var(--border);overflow:hidden}.vc-prog i{display:block;height:100%;background:var(--primary);border-radius:99px;transition:width .3s}
+.vc-hrow{position:relative;display:flex;justify-content:space-between;align-items:center;min-height:40px;margin-top:6px;border-bottom:1px solid var(--border);font-size:.82rem;color:var(--muted);font-weight:700}
+.vc-hrow .vc-more{position:static;width:34px;height:34px}.vc-hrow .vc-menu{top:40px;right:0}
+.vc-body{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:14px 18px;min-width:0}
+.vc-body.top{justify-content:flex-start;align-items:stretch;text-align:left;gap:10px}
+.vc-lab{font-size:.74rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--primary);margin-bottom:10px}
+.vc-hbox{margin-top:14px;display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;border:1px solid var(--border);border-radius:14px;padding:8px 14px;background:var(--surface);max-width:100%}
+.vc-hbox .vc-pos{margin-right:0}
+.vc-bd{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.vc-bd .vc-pos{margin-right:0}
+.vc-wd{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.vc-wd .fc-word{font-size:1.9rem;line-height:1.15}
+.vc-ipa{color:var(--muted);font-size:.9rem;margin-top:-4px}
+.vc-box{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px 14px}
+.vc-exb{background:var(--primary-soft)}
+.vc-lb{font-size:.68rem;font-weight:800;letter-spacing:.08em;color:var(--muted);margin-bottom:6px}
+.vc-mn{font-size:1.02rem;font-weight:700;line-height:1.4;overflow-wrap:break-word}
+.vc-al{font-size:.85rem;color:var(--muted);margin-top:6px;overflow-wrap:break-word}
+.vc-q{font-size:1rem;font-weight:600;line-height:1.45;overflow-wrap:break-word}
+.vc-id{font-size:.88rem;font-style:italic;color:var(--muted);margin-top:6px;overflow-wrap:break-word}
+.vc-typed{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:10px 12px}
+.vc-trow{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;justify-content:space-between}
+.vc-tv{font-size:.9rem;min-width:0;overflow-wrap:break-word}.vc-ti{font-weight:900}.vc-ti.t-ok{color:var(--success)}.vc-ti.t-soft{color:var(--warn)}.vc-ti.t-no{color:var(--danger)}
+.vc-dcp{border:1px solid var(--border);border-radius:99px;padding:5px 12px;font-size:.78rem;font-weight:700;color:var(--muted);cursor:pointer;white-space:nowrap;background:var(--surface)}
+.vc-note{font-size:.82rem;color:var(--muted);line-height:1.5;margin-top:8px;overflow-wrap:break-word;text-align:left}.vc-note.err{color:var(--danger)}
+.vc-when{font-size:.8rem;color:var(--muted);margin:12px 0 0}
+.vc-act.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.vc-act.two .btn{width:100%;justify-content:center}
+.vc-sz+input{margin-top:12px}
 
   </style>
 </head>
@@ -2828,33 +2860,46 @@ async function vcDouble(k,c,st,o){if(st.busy||!S.key)return;const mine=U;st.busy
     else vcToast("Double-checked: same result.")}
   catch(e){vcToast("Double-check failed: "+String(e.message||e).slice(0,80))}
   st.busy=0;if(U===mine)render()}
-function vcFace(k,c,o){const st=vcState(k),d=vcD(c),cx=vcCtx(c,d),e=st.dir==="e",prompt=e?c.id:k,sub=e?"Say it in English":"Say what it means in Indonesian",pos=d&&(d.pos||cx)?`<div class="vc-hint">${d.pos?`<span class="vc-pos">${esc(d.pos)}</span>`:""}${cx?`<span class="vc-ctx">${esc(cx)}</span>`:""}</div>`:"";
-  const front=extra=>`<div class="flashcard vc-sz" style="cursor:default"><div class="fc-word">${esc(prompt)}</div><div class="fc-sub">${extra||sub}</div>${pos}</div>`;
+const VCI={};
+/* IPA for cards that do not have it yet (one small batch request, remembered on the card) */
+async function vcIpa(keys){const ks=keys.filter(k=>S.cards[k]&&S.cards[k].ipa===undefined&&!VCI[k]);if(!ks.length||!S.key)return;ks.forEach(k=>VCI[k]=1);
+  try{const r=await aiJudge("You are a careful English pronunciation dictionary. Reply with one JSON object only.",'Give the IPA transcription (General American, between slashes) of each English entry. For a phrase, transcribe every word in order. Entries:\n'+ks.map((k,i)=>(i+1)+'. "'+k+'"').join("\n")+'\nReturn {"items":[{"w":"the entry exactly as given","ipa":"/.../"}]}',1500,"low");
+    (r&&r.items||[]).forEach((it,ix)=>{const k=ks.find(x=>norm(x)===norm(it.w||""))||(r.items.length===ks.length?ks[ix]:null),v=String(it.ipa||"").trim();if(k&&S.cards[k]&&/^\/.{2,90}\/$/.test(v))S.cards[k].ipa=v});save()}catch(e){}
+  if(V==="vocab"){const a=document.activeElement;if(!(a&&/INPUT|TEXTAREA/.test(a.tagName)))render()}}
+/* the back of a card: same layout in the review and in the Cards tab */
+function vcBack(k,c,d,pre,post){
+  const ms=d?d.m.join(" · "):c.id,ex=d?d.ex:c.ex,syn=d&&d.syn&&d.syn.length?d.syn.join(", "):"",oth=d&&d.other&&d.other.length?d.other.join(" · "):"";
+  return `<div class="vc-body top">${pre||""}<div class="vc-wd"><span class="fc-word">${esc(k)}</span> ${spk(k)}</div>${c.ipa?`<div class="vc-ipa">${esc(c.ipa)}</div>`:""}<div class="vc-box"><div class="vc-lb">ARTI &amp; DEFINISI</div><div class="vc-mn">${esc(ms)}</div>${syn?`<div class="vc-al">Also: <i>${esc(syn)}</i></div>`:""}${oth?`<div class="vc-al">Other senses: ${esc(oth)}</div>`:""}</div>${ex?`<div class="vc-box vc-exb"><div class="vc-lb">CONTOH KALIMAT</div><div class="vc-q">“${esc(ex)}” ${spk(ex)}</div>${d&&d.exid&&d.ex===ex?`<div class="vc-id">“${esc(d.exid)}”</div>`:""}</div>`:""}${post||""}</div>`}
+function vcFace(k,c,o){const st=vcState(k),d=vcD(c),cx=vcCtx(c,d),e=st.dir==="e",prompt=e?c.id:k,sub=e?"Say it in English":"Say what it means in Indonesian";
+  const hint=d&&(d.pos||cx)?`<div class="vc-hbox">${d.pos?`<span class="vc-pos">${esc(d.pos)}</span>`:""}${cx?`<span class="vc-ctx">${esc(cx)}</span>`:""}</div>`:"";
+  const front=extra=>`<div class="flashcard vc-sz${st.ph==="t"?" sm":""}">${o.head(0)}<div class="vc-body"><div class="vc-lab">${extra||sub}</div><div class="fc-word">${esc(prompt)}</div>${hint}</div></div>`;
   if(st.ph==="f")return front()+`<div class="vc-act spread">${btn("Forgot / didn't know",()=>vcReveal(k,c,st,"no",o),"btn-danger btn-sm")}${btn("Got it",()=>{st.ph="t";render();setTimeout(()=>{const x=$("#vc_in");x&&x.focus()},30)},"btn-success btn-sm")}</div>`;
-  if(st.ph==="t"){const chk=()=>vcCheck(k,c,st,o);return front("Prove it: type "+(e?"the English":"the Indonesian meaning"))+`<input type="text" id="vc_in" class="mt-8" value="${esc(st.val||"")}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${e?"Type it in English":"Type the meaning in Indonesian"}" onkeydown="if(event.key==='Enter'){event.preventDefault();ACT[${ACT.push(chk)-1}]()}">${st.err?`<div class="vc-meta" style="color:#b3402e;text-align:left">AI check failed: ${esc(st.err.slice(0,110))}<br>Your answer was not graded. Tap Check to try again.</div>`:""}<div class="vc-act">${btn(st.busy?"⏳ Checking…":(st.err?"↻ Check again":"Check"),chk,"btn-primary vc-wide")}</div><div class="vc-skip"><a ${act(()=>vcReveal(k,c,st,"no",o))}>I don't know this one</a></div>`}
-  const flipBtn=lbl=>btn(lbl,()=>{st.flip=!st.flip;render()},"btn-sm");
-  if(st.flip)return front("Flipped back to the question")+`<div class="vc-act">${btn("Next ›",()=>o.next(),"btn-primary btn-sm")}${flipBtn("↺ Show answer")}</div>`;
-  const ms=d?d.m.join(" · "):c.id,ex=d?d.ex:c.ex,wait=S.key&&!d&&VCF[k]===1,rs=st.res,soft=rs==="form"||rs==="sense";
-  const badge=rs==="ok"?["badge-success","✓ Got it"]:rs==="form"?["badge-warn","≈ Close · right meaning, wrong form"]:rs==="sense"?["badge-warn","≈ Close · a different sense"]:["badge-warn",st.val!=null?"✗ Not quite · counted as didn't know":"Didn't know"];
+  if(st.ph==="t"){const chk=()=>vcCheck(k,c,st,o);return front(e?"Type it in English":"Type the meaning in Indonesian")+`<input type="text" id="vc_in" class="mt-8" value="${esc(st.val||"")}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${e?"Type it in English":"Type the meaning in Indonesian"}" onkeydown="if(event.key==='Enter'){event.preventDefault();ACT[${ACT.push(chk)-1}]()}">${st.err?`<div class="vc-note err">AI check failed: ${esc(st.err.slice(0,110))}<br>Your answer was not graded. Tap Check to try again.</div>`:""}<div class="vc-act">${btn(st.busy?"⏳ Checking…":(st.err?"↻ Check again":"Check"),chk,"btn-primary vc-wide")}</div><div class="vc-skip"><a ${act(()=>vcReveal(k,c,st,"no",o))}>I don't know this one</a></div>`}
+  const flipBtn=lbl=>btn(lbl,()=>{st.flip=!st.flip;render()},"");
+  if(st.flip)return front("Flipped back to the question")+`<div class="vc-act two">${flipBtn("↺ Show answer")}${btn("Next ›",()=>o.next(),"btn-primary")}</div>`;
+  const wait=S.key&&!d&&VCF[k]===1,rs=st.res,soft=rs==="form"||rs==="sense";
+  if(S.key)vcIpa([k]);
+  const badge=rs==="ok"?["badge-success","✓ Got it"]:rs==="form"?["badge-warn","≈ Close · wrong form"]:rs==="sense"?["badge-warn","≈ Close · other sense"]:["badge-warn",st.val!=null?"✗ Not quite · counted as didn't know":"Didn't know"];
   const when=rs==="ok"?"Comes back "+dayTxt(st.days)+(o.easy?" (Easy: "+dayTxt(VIV[Math.min(st.pb+2,5)])+")":""):soft?"Comes back tomorrow to lock it in.":"Comes back tomorrow.";
-  return `<div class="flashcard vc-sz" style="cursor:default"><span class="badge ${badge[0]}">${badge[1]}</span><div class="fc-word mt-8">${esc(k)} ${spk(k)}</div>
-   <div class="vc-meta">${d&&d.pos?`<span class="vc-pos">${esc(d.pos)}</span>`:""}${esc(ms)}</div>${d&&d.syn&&d.syn.length?`<div class="vc-meta">also: ${esc(d.syn.join(", "))}</div>`:""}${d&&d.other&&d.other.length?`<div class="vc-meta">other senses: ${esc(d.other.join(" · "))}</div>`:""}
-   ${ex?`<div class="vc-ex">“${esc(ex)}” ${spk(ex)}${d&&d.exid&&d.ex===ex?`<br><span>${esc(d.exid)}</span>`:""}</div>`:""}${wait?`<div class="vc-meta">Loading details…</div>`:(!d&&S.key&&VCF[k]>=2?`<div class="vc-meta">Details unavailable · <a class="vc-link" ${act(()=>{delete VCF[k];vcDetails([k]);render()})}>try again</a></div>`:"")}${st.val!=null?`<div class="vc-meta">You typed: <b>${esc(st.val)}</b>${st.note?`<br>${esc(st.note)}`:""}${S.key?`<br>${st.busy?"⏳ Double-checking…":`<a class="vc-link" ${act(()=>vcDouble(k,c,st,o))}>🔍 ${st.dc?"Double-check again":"Double-check this answer"}</a>`}`:""}</div>`:""}</div>
-  <div class="vc-act">${btn("Next ›",()=>o.next(),"btn-primary btn-sm")}${flipBtn("↺ Flip")}</div><p class="muted" style="margin:8px 0 0;font-size:.78rem">${st.easy?"⚡ Marked Easy · comes back "+dayTxt(st.days):when}</p>${rs==="ok"&&o.easy?`<div class="vc-easy">${st.easy?btn("↶ Undo Easy",()=>{c.n=(c.n||1)-1;c.box=st.pb;st.days=vcRate(k,c,1);st.easy=0;render()},"btn-sm"):btn("⚡ Easy · skip ahead",()=>{c.n=(c.n||1)-1;c.box=st.pb;st.days=vcRate(k,c,2);st.easy=1;render()},"btn-sm")}</div>`:""}`}
+  const pre=`<div class="vc-bd"><span class="badge ${badge[0]}">${badge[1]}</span>${d&&d.pos?`<span class="vc-pos">${esc(d.pos)}</span>`:""}</div>`;
+  const ic=rs==="ok"?"✓":soft?"≈":"✗";
+  const typed=(wait?`<div class="vc-note">Loading details…</div>`:(!d&&S.key&&VCF[k]>=2?`<div class="vc-note">Details unavailable · <a class="vc-link" ${act(()=>{delete VCF[k];vcDetails([k]);render()})}>try again</a></div>`:""))+(st.val!=null?`<div class="vc-typed"><div class="vc-trow"><span class="vc-tv">You typed: <b>${esc(st.val)}</b> <span class="vc-ti t-${rs==="ok"?"ok":soft?"soft":"no"}">${ic}</span></span>${S.key?(st.busy?`<span class="vc-dcp">⏳ Double-checking…</span>`:`<span class="vc-dcp" role="button" ${act(()=>vcDouble(k,c,st,o))}>${st.dc?"Check again":"Double-check"} 🔍</span>`):""}</div>${st.note?`<div class="vc-note">${esc(st.note)}</div>`:""}</div>`:"");
+  return `<div class="flashcard vc-sz bk">${o.head(1)}${vcBack(k,c,d,pre,typed)}</div>
+  <p class="vc-when">${st.easy?"⚡ Marked Easy · comes back "+dayTxt(st.days):when}</p><div class="vc-act two">${flipBtn("↺ Flip")}${btn("Next ›",()=>o.next(),"btn-primary")}</div>${rs==="ok"&&o.easy?`<div class="vc-easy">${st.easy?btn("↶ Undo Easy",()=>{c.n=(c.n||1)-1;c.box=st.pb;st.days=vcRate(k,c,1);st.easy=0;render()},"btn-sm"):btn("⚡ Easy · skip ahead",()=>{c.n=(c.n||1)-1;c.box=st.pb;st.days=vcRate(k,c,2);st.easy=1;render()},"btn-sm")}</div>`:""}`}
 async function vcBegin(list){const mine=U;Object.values(S.cards).forEach(x=>{if(x.dir&&x.dd!==today()){delete x.dir;delete x.dd}});save();
   if(S.key){mine.vprep=1;render();try{await vcDetails((list||due()).slice(0,4))}catch(e){}mine.vprep=0}
-  if(U===mine){U.vx=list?{list,done:{}}:null;U.vh=[];U.vback=null;U.vtab="rev";U.vgo=1;render();scrollTo(0,0)}}
+  if(U===mine){U.vx=list?{list,done:{}}:null;U.vtot=list?list.length:due().length;U.vh=[];U.vback=null;U.vtab="rev";U.vgo=1;render();scrollTo(0,0)}}
 const vcShuf=a=>a.slice().sort(()=>Math.random()-.5);
 const vcTabs=(tab,add)=>`<div class="tabs">${[["rev","Review"],["cards","Cards"]].concat(add?[["add","Add words"]]:[]).map(([k,l])=>`<button class="${tab===k?"on":""}" ${act(()=>{U.vtab=k;render();scrollTo(0,0)})}>${l}</button>`).join("")}</div>`;
 const VMODES=[["mix","Mixed","Random: English or Indonesian"],["i","English → Indonesian","You see English, answer in Indonesian"],["e","Indonesian → English","You see Indonesian, answer in English"]];
 function vocabReview(){const ex=U.vx,q=ex?ex.list.filter(x=>S.cards[x]&&!ex.done[x]):due(),k=(U.cur&&S.cards[U.cur])?U.cur:q[0],c=k&&S.cards[k],left=WORDS.filter(w=>!S.cards[w[0]]),total=Object.keys(S.cards).length;
-  const keep=o=>Object.assign({vgo:1,vx:U.vx,vh:U.vh},o||{});
+  const keep=o=>Object.assign({vgo:1,vx:U.vx,vh:U.vh,vtot:U.vtot},o||{});
   const del=()=>uiConfirm('Delete the card "'+k+'"?',()=>{delete S.cards[k];save();U=keep({vmsg:"Card deleted."});render()});
-  const saveEdit=()=>{const en=$("#ve_en").value.trim(),id=$("#ve_id").value.trim(),ex=$("#ve_ex").value.trim();if(!en||!id)return;const o=S.cards[k];delete S.cards[k];S.cards[en]=Object.assign({},o,{id,ex,d:undefined});save();U=keep({vmsg:"Card updated."});render()};
+  const saveEdit=()=>{const en=$("#ve_en").value.trim(),id=$("#ve_id").value.trim(),ex=$("#ve_ex").value.trim();if(!en||!id)return;const o=S.cards[k];delete S.cards[k];S.cards[en]=Object.assign({},o,{id,ex,d:undefined,ipa:en===k?o.ipa:undefined});save();U=keep({vmsg:"Card updated."});render()};
   const aiCheck=async()=>{const mine=U;mine.vmenu=0;mine.vbusy=1;vcToast("Checking this card…");render();
     try{const d=await aiJudge("You are a careful English-Indonesian dictionary. Reply with one JSON object only.",`Flashcard: Indonesian "${c.id}" is paired with English "${k}". Example: "${c.ex||""}".\nIs "${k}" a real, correctly spelled English word or phrase that really has the meaning "${c.id}" (one of its meanings counts)? Return {"ok":true or false,"en":"the best English word or phrase (A2-B1) for the Indonesian meaning","id":"short exact Indonesian meaning of en","ex":"one short natural English example sentence using en"}`,1500,"high");
       if(d&&d.ok===true){mine.vmsg='AI says "'+k+'" = "'+c.id+'" is correct.'}
-      else if(d&&d.en&&d.id){const en=String(d.en).trim(),idm=String(d.id).trim(),ex2=String(d.ex||"").trim();uiConfirm('AI suggests changing this card to "'+en+'" = "'+idm+'". Apply it?',()=>{const o=S.cards[k];if(!o)return;delete S.cards[k];S.cards[en]=Object.assign({},o,{id:idm,ex:ex2,d:undefined});save();U=keep({vmsg:"Card updated."});render()})}
+      else if(d&&d.en&&d.id){const en=String(d.en).trim(),idm=String(d.id).trim(),ex2=String(d.ex||"").trim();uiConfirm('AI suggests changing this card to "'+en+'" = "'+idm+'". Apply it?',()=>{const o=S.cards[k];if(!o)return;delete S.cards[k];S.cards[en]=Object.assign({},o,{id:idm,ex:ex2,d:undefined,ipa:en===k?o.ipa:undefined});save();U=keep({vmsg:"Card updated."});render()})}
       else mine.vmsg="AI could not decide. You can edit the card yourself."}
     catch(e){mine.vmsg="AI check failed: "+e.message}mine.vbusy=0;if(U===mine)render()};
   if(U.vmsg){const m=U.vmsg;U.vmsg=0;setTimeout(()=>vcToast(m),30)}
@@ -2871,20 +2916,23 @@ function vocabReview(){const ex=U.vx,q=ex?ex.list.filter(x=>S.cards[x]&&!ex.done
   const goPrev=()=>{if(U.vback==null){U.vfwd={cur:k,vs:U.vs};U.vback=vh.length-1}else if(U.vback>0)U.vback--;else return;setP(vh[U.vback])};
   const next=()=>{if(U.vback!=null){if(U.vback<vh.length-1){U.vback++;setP(vh[U.vback])}else{const f=U.vfwd;U.vback=null;U.vfwd=null;U.cur=f.cur;U.vs=f.vs;U.vmenu=0;render()}return}vh.push({k,st:U.vs});if(ex)ex.done[k]=1;U=keep();render()};
   const edit=U.vedit?`<div class="mt-14"><div class="fb-l">English</div><input type="text" id="ve_en" value="${esc(k)}"><div class="fb-l mt-8">Indonesian meaning</div><input type="text" id="ve_id" value="${esc(c.id)}"><div class="fb-l mt-8">Example</div><input type="text" id="ve_ex" value="${esc(c.ex||"")}"><div class="btn-row mt-8">${btn("Save",saveEdit,"btn-primary btn-sm")}${btn("Cancel",()=>{U.vedit=0;render()},"btn-sm")}</div></div>`:"";
-  const more=st.ph==="b"&&!U.vedit?`<button class="vc-more" aria-label="Card options" ${act(()=>{U.vmenu=!U.vmenu;render()})}>⋮</button>${U.vmenu?`<div class="vc-menu">${S.key?`<button ${act(aiCheck)}>✨ Is this card correct?</button>`:""}<button ${act(()=>{U.vmenu=0;U.vedit=1;render()})}>Edit card</button><button class="dng" ${act(()=>{U.vmenu=0;del()})}>Delete card</button></div>`:""}`:"";
-  return `<p class="muted" style="margin:0 0 8px;font-size:.8rem">${q.filter(x=>x!==k).length} more after this one</p>`+card(`<div class="vc-wrap">${more}${vcFace(k,c,{next,easy:1})}</div>`+edit)+(vh.length&&(U.vback==null||U.vback>0)?`<p style="text-align:center;margin:14px 0 0">${btn("‹ Previous card",goPrev,"btn-sm")}</p>`:"")}
+  const more=!U.vedit?`<button class="vc-more" aria-label="Card options" ${act(()=>{U.vmenu=!U.vmenu;render()})}>⋮</button>${U.vmenu?`<div class="vc-menu">${S.key?`<button ${act(aiCheck)}>✨ Is this card correct?</button>`:""}<button ${act(()=>{U.vmenu=0;U.vedit=1;render()})}>Edit card</button><button class="dng" ${act(()=>{U.vmenu=0;del()})}>Delete card</button></div>`:""}`:"";
+  vcIpa(q.slice(0,6));
+  const tot=Math.max(1,ex?ex.list.filter(x=>S.cards[x]).length:Math.max(U.vtot||0,vh.length+q.length)),idx=Math.min(tot,U.vback!=null?U.vback+1:(ex?Object.keys(ex.done).length:vh.length)+1),pct=Math.round((idx-1+(st.ph==="b"?1:0))/tot*100);
+  const head=m=>`<div class="vc-top"><div class="vc-prog"><i style="width:${pct}%"></i></div><div class="vc-hrow"><span>Card ${idx} / ${tot}</span>${m?more:""}</div></div>`;
+  return card(`<div class="vc-wrap">${vcFace(k,c,{next,easy:1,head})}</div>`+edit)+(vh.length&&(U.vback==null||U.vback>0)?`<p style="text-align:center;margin:14px 0 0">${btn("‹ Previous card",goPrev,"btn-sm")}</p>`:"")}
 /* Cards tab: browse and search. Opening a card marks it as seen today so it cannot be used to cheat a review. */
 const vcStat=c=>(c.n||0)===0&&c.box===0?"new":c.box>=4?"known":"learning";
 function vcKeys(){const t=(U.vq||"").toLowerCase().trim(),td=today(),f=U.vf||"all";return Object.keys(S.cards).filter(k=>{const c=S.cards[k];if(t&&!(k.toLowerCase().includes(t)||(c.id||"").toLowerCase().includes(t)))return false;return f==="all"||(f==="due"?c.due<=td:vcStat(c)===f)}).sort((a,b)=>S.cards[a].due<S.cards[b].due?-1:1)}
 function vcRows(){const ks=vcKeys(),td=today(),shown=ks.slice(0,80);
   if(!ks.length)return card('<p class="muted">No cards in this group.</p>');
-  return `<div class="card mcard" style="padding:4px 14px">${shown.map(k=>{const c=S.cards[k],d=vcD(c),st=c.due<=td?"due":vcStat(c);return `<div class="drow"><div class="mrow" ${act(()=>{U.vopen=k;U.vce=0;vcDetails([k]);render();scrollTo(0,0)})}><div class="mt"><b>${esc(k)}</b><span class="muted vc-sub">${d&&d.pos?`<span class="vc-pos">${esc(d.pos)}</span>`:""}<span class="vc-dots">${"●".repeat(c.box)+"○".repeat(5-c.box)}</span></span></div><span class="vst vst-${st}">${st==="due"?"Due":st[0].toUpperCase()+st.slice(1)}</span></div></div>`}).join("")}</div>${ks.length>80?`<p class="muted" style="font-size:.78rem">Showing 80 of ${ks.length}. Use search to narrow down.</p>`:""}<div class="vc-bar"><span>${ks.length} card${ks.length>1?"s":""}</span>${btn(U.vprep?"⏳ Preparing…":"Practice "+Math.min(20,ks.length),()=>vcBegin(vcShuf(ks).slice(0,20)),"btn-primary btn-sm")}</div>`}
+  return `<div class="card mcard" style="padding:4px 14px">${shown.map(k=>{const c=S.cards[k],d=vcD(c),st=c.due<=td?"due":vcStat(c);return `<div class="drow"><div class="mrow" ${act(()=>{U.vopen=k;U.vce=0;vcDetails([k]);vcIpa([k]);render();scrollTo(0,0)})}><div class="mt"><b>${esc(k)}</b><span class="muted vc-sub">${d&&d.pos?`<span class="vc-pos">${esc(d.pos)}</span>`:""}<span class="vc-dots">${"●".repeat(c.box)+"○".repeat(5-c.box)}</span></span></div><span class="vst vst-${st}">${st==="due"?"Due":st[0].toUpperCase()+st.slice(1)}</span></div></div>`}).join("")}</div>${ks.length>80?`<p class="muted" style="font-size:.78rem">Showing 80 of ${ks.length}. Use search to narrow down.</p>`:""}<div class="vc-bar"><span>${ks.length} card${ks.length>1?"s":""}</span>${btn(U.vprep?"⏳ Preparing…":"Practice "+Math.min(20,ks.length),()=>vcBegin(vcShuf(ks).slice(0,20)),"btn-primary btn-sm")}</div>`}
 function vocabCards(){const k=U.vopen,c=k&&S.cards[k];
-  if(c){const d=vcD(c),ms=d?d.m.join(" · "):c.id,ex=d?d.ex:c.ex;
-    const save2=()=>{const en=$("#ve_en").value.trim(),id=$("#ve_id").value.trim(),ex2=$("#ve_ex").value.trim();if(!en||!id)return;const o=S.cards[k];delete S.cards[k];S.cards[en]=Object.assign({},o,{id,ex:ex2,d:undefined});save();U.vopen=en;U.vce=0;render()};
+  if(c){vcIpa([k]);const d=vcD(c);
+    const save2=()=>{const en=$("#ve_en").value.trim(),id=$("#ve_id").value.trim(),ex2=$("#ve_ex").value.trim();if(!en||!id)return;const o=S.cards[k];delete S.cards[k];S.cards[en]=Object.assign({},o,{id,ex:ex2,d:undefined,ipa:en===k?o.ipa:undefined});save();U.vopen=en;U.vce=0;render()};
     const edit=U.vce?`<div class="mt-14"><div class="fb-l">English</div><input type="text" id="ve_en" value="${esc(k)}"><div class="fb-l mt-8">Indonesian meaning</div><input type="text" id="ve_id" value="${esc(c.id)}"><div class="fb-l mt-8">Example</div><input type="text" id="ve_ex" value="${esc(c.ex||"")}"><div class="btn-row mt-8">${btn("Save",save2,"btn-primary btn-sm")}${btn("Cancel",()=>{U.vce=0;render()},"btn-sm")}</div></div>`:"";
     const ks=vcKeys(),ix=ks.indexOf(k),del=()=>uiConfirm('Delete the card "'+k+'"?',()=>{const nx=ks[ix+1]||ks[ix-1]||null;delete S.cards[k];save();U.vopen=nx;U.vce=0;render()});
-    return card(`<div data-vswipe="1"><div class="btn-row" style="justify-content:space-between;margin-bottom:6px"><span class="cback" ${act(()=>{U.vopen=null;U.vce=0;render()})}>‹‹</span><span class="muted" style="font-size:.78rem">${ix+1} / ${ks.length}</span></div><div class="vc-wrap">${kebab("vd",[["Edit card",()=>{U.vce=1;render()}],["Delete card",del,1]])}<div class="flashcard vc-sz" style="cursor:default"><div class="fc-word">${esc(k)} ${spk(k)}</div><div class="vc-meta">${d&&d.pos?`<span class="vc-pos">${esc(d.pos)}</span>`:""}${esc(ms)}</div>${d&&d.syn&&d.syn.length?`<div class="vc-meta">also: ${esc(d.syn.join(", "))}</div>`:""}${d&&d.other&&d.other.length?`<div class="vc-meta">other senses: ${esc(d.other.join(" · "))}</div>`:""}${ex?`<div class="vc-ex">“${esc(ex)}” ${spk(ex)}${d&&d.exid&&d.ex===ex?`<br><span>${esc(d.exid)}</span>`:""}</div>`:""}</div></div>${edit}</div>`)}
+    return card(`<div data-vswipe="1"><div class="btn-row" style="justify-content:space-between;margin-bottom:6px"><span class="cback" ${act(()=>{U.vopen=null;U.vce=0;render()})}>‹‹</span><span class="muted" style="font-size:.78rem">${ix+1} / ${ks.length}</span></div><div class="vc-wrap">${kebab("vd",[["Edit card",()=>{U.vce=1;render()}],["Delete card",del,1]])}<div class="flashcard vc-sz bk">${vcBack(k,c,d,d&&d.pos?`<div class="vc-bd"><span class="vc-pos">${esc(d.pos)}</span></div>`:"")}</div></div>${edit}</div>`)}
   const td=today(),all=Object.keys(S.cards),cn={all:all.length,due:all.filter(k=>S.cards[k].due<=td).length,new:all.filter(k=>vcStat(S.cards[k])==="new").length,learning:all.filter(k=>vcStat(S.cards[k])==="learning").length,known:all.filter(k=>vcStat(S.cards[k])==="known").length},f=U.vf||"all";
   return `<div class="vchips">${[["all","All"],["due","Due"],["new","New"],["learning","Learning"],["known","Known"]].map(([k,l])=>`<button class="${f===k?"on":""}" ${act(()=>{U.vf=k;render()})}>${l} · ${cn[k]}</button>`).join("")}</div><input type="text" id="vq" placeholder="Search a word or meaning" value="${esc(U.vq||"")}" oninput="U.vq=this.value;document.getElementById('vlist').innerHTML=vcRows()" style="margin-bottom:10px"><div id="vlist">${vcRows()}</div>`}
 const vocabHome=add=>{const tab=U.gbusy&&add?"add":(U.vtab||"rev");const body=tab==="rev"?vocabReview():null,play=tab==="rev"&&U.vgo;return (play?"":`<h1 class="pg">Vocab & SRS</h1>`+vcTabs(tab,add))+(tab==="rev"?body:tab==="cards"?vocabCards():`<p class="muted" style="margin:0 0 10px">AI picks useful words for your topic and level. They are added straight to your review cards.</p>`+genPanel("words",(it,u)=>{addWords(it.words);u.gmsg2=it.words.length+" words added: "+it.words.map(w=>w[0]).join(", ")})+(U.gmsg2?card(`<b>${esc(U.gmsg2)}</b>`):""))};
@@ -2904,7 +2952,8 @@ function vocStep(m){
   U.vlog=U.vlog||{};
   const next=()=>{U.vlog[k]=U.vs;U.vi++;U.vs=U.vlog[U.vl[U.vi]]||null;render();scrollTo(0,0)};
   const prev=()=>{if(U.vi<1)return;U.vlog[k]=U.vs;U.vi--;U.vs=U.vlog[U.vl[U.vi]]||null;render();scrollTo(0,0)};
-  return card(`<div class="progress-track"><div class="progress-fill" style="width:${Math.round(U.vi/n*100)}%"></div></div><p class="muted" style="margin:8px 0 12px;font-size:.82rem">Word ${U.vi+1} of ${n} · from this module</p>`+vcFace(k,c,{next,easy:0,rated})+(U.vi>0?`<p style="text-align:center;margin:12px 0 0">${btn("‹ Previous word",prev,"btn-sm")}</p>`:""))}
+  const head=()=>`<div class="vc-top"><div class="vc-prog"><i style="width:${Math.round((U.vi+(U.vs&&U.vs.ph==="b"?1:0))/n*100)}%"></i></div><div class="vc-hrow"><span>Card ${U.vi+1} / ${n}</span></div></div>`;
+  return card(vcFace(k,c,{next,easy:0,rated,head})+(U.vi>0?`<p style="text-align:center;margin:12px 0 0">${btn("‹ Previous word",prev,"btn-sm")}</p>`:""))}
 const _v={};["reading","listening","shadowing","grammar","vocab"].forEach(k=>{_v[k]=VIEWS[k];VIEWS[k]=()=>S.mode==="ai"?AIV[k]():(BIV[k]?BIV[k]():_v[k]())});
 const _ex=VIEWS.exam;VIEWS.exam=()=>S.mode==="ai"?AIV.quiz():_ex();
 
@@ -3270,14 +3319,26 @@ function backupNudge(){const days=Object.keys(S.log||{}).filter(d=>S.log[d]>0).s
   return `<div class="nudge"><span>💾 ${S.lastBackup?"Last backup was "+ago+" days ago.":"You have not backed up yet."}</span><span>${btn("Back up",()=>{backupDownload();S.bkSnooze=today();save();render()},"btn-sm btn-primary")}<button class="nx" title="Not now" ${act(()=>{S.bkSnooze=today();save();render()})}>✕</button></span></div>`}
 /* ---- back navigation (in-app Back button + phone back gesture) ---- */
 const HIST=[];
-const hOpen=()=>{const b=document.getElementById("gback");if(b)b.style.display=(HIST.length&&V!=="home")?"inline-flex":"none"};
-function hPush(){HIST.push({V,U,y:scrollY});if(HIST.length>30)HIST.shift();try{history.pushState({e:1},"")}catch(e){}}
-go=(function(g){return function(v){if(v!==V)hPush();g(v);hOpen()}})(go);
-nav=(function(n){return function(v,u){if(v!==V)hPush();n(v,u);hOpen()}})(nav);
+const hOpen=()=>{const b=document.getElementById("gback");if(b)b.style.display=(HIST.length&&V!=="home"&&!(V==="vocab"&&U.vgo))?"inline-flex":"none"};
+/* DEPTH = our position in the browser history (stored in every state), so the app can walk back to the first entry and exit */
+let DEPTH=1,ARM=0,ARMT=0,EXITING=0;
+function hPush(){HIST.push({V,U,y:scrollY});if(HIST.length>30)HIST.shift();try{history.pushState({e:1,d:DEPTH+1},"");DEPTH++}catch(e){}}
+/* Home is a root: opening it by tapping Home forgets the screens before it */
+go=(function(g){return function(v){if(v==="home")HIST.length=0;else if(v!==V)hPush();g(v);hOpen()}})(go);
+nav=(function(n){return function(v,u){if(v==="home")HIST.length=0;else if(v!==V)hPush();n(v,u);hOpen()}})(nav);
+render=(function(r){return function(){r.apply(this,arguments);hOpen()}})(render);
 function hBack(){if(!HIST.length)return;try{history.back()}catch(e){hRestore()}}
 function hRestore(){const e=HIST.pop();if(!e)return;spStop();V=e.V;U=e.U;if(U.sp&&!U.sp.over){U.sp.phase="idle";U.sp.hands=false}stopVoice();const sb=document.getElementById("sidebar");sb&&sb.classList.remove("open");render();scrollTo(0,e.y||0);hOpen()}
-window.addEventListener("popstate",()=>{if(HIST.length)hRestore()});
-try{history.replaceState({r:1},"")}catch(e){}
+function hExit(d){if(d>0){EXITING=1;history.go(-d)}else{EXITING=0;history.back()}}
+window.addEventListener("popstate",e=>{const d=(e.state&&typeof e.state.d==="number")?e.state.d:0;DEPTH=d;
+  if(EXITING){hExit(d);return}
+  if(HIST.length){hRestore();return}
+  const keep=()=>{if(DEPTH<1){try{history.pushState({e:1,d:1},"");DEPTH=1}catch(x){}}};
+  if(V!=="home"){nav("home");keep();return}
+  if(ARM){ARM=0;clearTimeout(ARMT);hExit(d);return}
+  ARM=1;clearTimeout(ARMT);ARMT=setTimeout(()=>{ARM=0},2200);vcToast("Press back again to exit");
+  try{history.pushState({e:1,d:d+1},"");DEPTH=d+1}catch(x){}});
+try{history.replaceState({r:1,d:0},"");history.pushState({e:1,d:1},"")}catch(e){}
 document.addEventListener("DOMContentLoaded",hOpen);setTimeout(hOpen,0);
 
 /* ---- premium line icons replace emoji ---- */
