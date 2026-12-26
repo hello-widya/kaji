@@ -2409,7 +2409,10 @@ async function judgeCore(q,val,lv,force){
     const rule=q.t==="d"?"The learner listened to a sentence and typed what they heard. TARGET sentence: "+tg+"\nLearner typed: "+val+"\nAccept (accepted=true) when the learner typed the same words in the same order as the target. Ignore capital letters, punctuation, spacing, contractions versus full forms, digits versus spelled-out numbers (10 = ten), and the interchangeable greetings hi / hey / hello and ok / okay. Reject when a different word, a missing word, an extra word or a clear misspelling appears.":"The learner put scrambled words into order to make a sentence. TARGET sentence: "+tg+"\nLearner's sentence: "+val+"\nAccept (accepted=true) when the learner's sentence uses exactly the same words and is correct, natural English with the same meaning, even if the word order differs from the target. Reject when it is ungrammatical, unnatural or changes the meaning.";
     const d=await aiJudge("You are a fair English teacher. Reply with a single JSON object only.",rule+"\nReturn {\"accepted\":true or false,\"feedback\":\"if rejected: casual Indonesian, one short line per problem, form: ✗ \\\"learner's words\\\" → ✓ \\\"target words\\\" : short reason. If accepted: one short line of praise.\"}",800,"low");
     if(!(d&&typeof d.accepted==="boolean"))return null;
-    const o={accepted:d.accepted,feedback:String(d.feedback||""),v:0};S.jc[jk]=o;save();return o}
+    const same=l=>{const q=[...l.matchAll(/["“‘']([^"”’'\n]{1,60})["”’']/g)].map(m=>loose(m[1]));return q.length>=2&&q[0]===q[1]};
+    let fbk=String(d.feedback||"").split("\n").filter(l=>!same(l)).join("\n");
+    if(!d.accepted&&!fbk.trim())d.accepted=loose(val)===loose(tg);
+    const o={accepted:d.accepted,feedback:fbk,v:0};S.jc[jk]=o;save();return o}
   const task=q.t==="t"?"Task: translate this Indonesian sentence into English.\nIndonesian: "+q.q:q.t==="x"?"Task: fix the mistakes in this English sentence.\nOriginal sentence: "+q.s:"Task: fill in the blank.\nSentence: "+q.q,refs=String(q.a).split("|").join(" / ");
   const jk="k"+hash(judgeModel()+"|"+(q.t||"")+"|"+(q.q||q.s||"")+"|"+norm(val));S.jc=S.jc||{};
   let d=force?null:S.jc[jk];
@@ -2569,7 +2572,7 @@ const lemma=w=>{w=String(w).trim();let x=w;if(/ies$/.test(w))x=w.slice(0,-3)+"y"
 function fixFill(q){const m=String(q.q).match(/\s*\(([^)]*)\)\s*$/);if(!m)return q;const h=m[1].trim(),keys=String(q.a).split("|").map(norm);let nh=h;
   if(/;;|\|/.test(h))nh="";else if(keys.includes(norm(h))){const b=lemma(h);nh=norm(b)!==norm(h)?b:""}
   if(nh===h)return q;const base=String(q.q).slice(0,m.index);return Object.assign({},q,{q:base+(nh?" ("+nh+")":"")})}
-function wdiff(a,b){const X=String(a).trim().split(/\s+/).filter(Boolean),Y=String(b).trim().split(/\s+/).filter(Boolean),nx=X.map(w=>norm(w)),ny=Y.map(w=>norm(w));
+function wdiff(a,b){const X=String(a).trim().split(/\s+/).filter(Boolean),Y=String(b).trim().split(/\s+/).filter(Boolean),nx=X.map(w=>loose(w)),ny=Y.map(w=>loose(w));
   const n=X.length,m=Y.length,D=Array.from({length:n+1},()=>new Array(m+1).fill(0));
   for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)D[i][j]=nx[i]===ny[j]?D[i+1][j+1]+1:Math.max(D[i+1][j],D[i][j+1]);
   const segs=[];let i=0,j=0,cur=null;const flush=()=>{if(cur){segs.push(cur);cur=null}};
